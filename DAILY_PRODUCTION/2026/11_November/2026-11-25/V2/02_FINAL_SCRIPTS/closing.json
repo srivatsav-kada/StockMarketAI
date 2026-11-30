@@ -1,0 +1,182 @@
+﻿{
+    "brand":  {
+                  "name":  "MARKET PULSE",
+                  "handle":  "@marketpulse"
+              },
+    "video":  {
+                  "id":  "closing",
+                  "kicker":  "CLOSING BELL",
+                  "accent":  "closing",
+                  "dateLabel":  "25 NOV 2026"
+              },
+    "snapshot":  "market_snapshot.json",
+    "voice":  {
+                  "engine":  "kokoro",
+                  "voice":  "am_michael",
+                  "speed":  1.0
+              },
+    "max_seconds":  45,
+    "allowed_numbers":  [
+                            26000
+                        ],
+    "scenes":  [
+                   {
+                       "type":  "hook",
+                       "narration":  "Nifty just erased Monday\u0027s entire crash, in a single day.",
+                       "data":  {
+                                    "headline":  "Nifty erases **Monday\u0027s crash** in one day",
+                                    "label":  "NIFTY 50",
+                                    "from":  "@nifty.prev_close",
+                                    "value":  "@nifty.close",
+                                    "change":  "@nifty.change",
+                                    "changePct":  "@nifty.change_pct"
+                                }
+                   },
+                   {
+                       "type":  "indexCards",
+                       "narration":  "Up 470 points. Sensex and Bank Nifty rallied too.",
+                       "data":  {
+                                    "title":  "Closing **scorecard**",
+                                    "items":  [
+                                                  {
+                                                      "name":  "NIFTY 50",
+                                                      "cue":  "Up",
+                                                      "close":  "@nifty.close",
+                                                      "change":  "@nifty.change",
+                                                      "changePct":  "@nifty.change_pct",
+                                                      "spark":  "@nifty.closes[-10:]"
+                                                  },
+                                                  {
+                                                      "name":  "SENSEX",
+                                                      "cue":  "Sensex",
+                                                      "close":  "@sensex.close",
+                                                      "change":  "@sensex.change",
+                                                      "changePct":  "@sensex.change_pct",
+                                                      "spark":  "@sensex.closes[-10:]"
+                                                  },
+                                                  {
+                                                      "name":  "BANK NIFTY",
+                                                      "cue":  "Bank",
+                                                      "close":  "@banknifty.close",
+                                                      "change":  "@banknifty.change",
+                                                      "changePct":  "@banknifty.change_pct",
+                                                      "spark":  "@banknifty.closes[-10:]"
+                                                  }
+                                              ]
+                                }
+                   },
+                   {
+                       "type":  "chart",
+                       "narration":  "But look closer. Nifty touched 25,951, and got rejected right below 26,000. Again.",
+                       "data":  {
+                                    "title":  "26,000 says **no. Again.**",
+                                    "close":  "@nifty.close",
+                                    "change":  "@nifty.change",
+                                    "changePct":  "@nifty.change_pct",
+                                    "bars":  "@nifty.bars[-10:]",
+                                    "levels":  [
+                                                   {
+                                                       "price":  26000,
+                                                       "label":  "26,000 WALL",
+                                                       "kind":  "key",
+                                                       "cue":  "26,000"
+                                                   },
+                                                   {
+                                                       "price":  "@nifty.high",
+                                                       "label":  "TODAY\u0027S HIGH",
+                                                       "kind":  "resistance",
+                                                       "cue":  "touched",
+                                                       "labelBelow":  true
+                                                   }
+                                               ]
+                                }
+                   },
+                   {
+                       "type":  "movers",
+                       "narration":  "Banks did the heavy lifting. HDFC Bank and ICICI Bank rose about 3.5 percent each.",
+                       "data":  {
+                                    "title":  "Banks did the **heavy lifting**",
+                                    "items":  [
+                                                  {
+                                                      "name":  "HDFC Bank",
+                                                      "cue":  "HDFC",
+                                                      "pct":  "@HDFC Bank.change_pct"
+                                                  },
+                                                  {
+                                                      "name":  "ICICI Bank",
+                                                      "cue":  "ICICI",
+                                                      "pct":  "@ICICI Bank.change_pct"
+                                                  },
+                                                  {
+                                                      "name":  "Bajaj Finance",
+                                                      "cue":  "rose",
+                                                      "pct":  "@Bajaj Finance.change_pct"
+                                                  },
+                                                  {
+                                                      "name":  "ITC",
+                                                      "cue":  "about",
+                                                      "pct":  "@ITC.change_pct"
+                                                  },
+                                                  {
+                                                      "name":  "Infosys",
+                                                      "cue":  "percent",
+                                                      "pct":  "@Infosys.change_pct"
+                                                  },
+                                                  {
+                                                      "name":  "Bharti Airtel",
+                                                      "cue":  "each",
+                                                      "pct":  "@Bharti Airtel.change_pct"
+                                                  }
+                                              ]
+                                }
+                   },
+                   {
+                       "type":  "reasons",
+                       "narration":  "Why? India was catching up with Asia\u0027s rally after Tuesday\u0027s holiday, and bargain hunters stepped in.",
+                       "data":  {
+                                    "title":  "Why it **bounced**",
+                                    "items":  [
+                                                  {
+                                                      "cue":  "catching",
+                                                      "text":  "Catching up with Asia",
+                                                      "detail":  "Tue: Nikkei +3.9% · KOSPI +6.3% (India shut)"
+                                                  },
+                                                  {
+                                                      "cue":  "bargain",
+                                                      "text":  "Bargain buying",
+                                                      "detail":  "After Monday\u0027s 451-point fall"
+                                                  },
+                                                  {
+                                                      "cue":  "stepped",
+                                                      "text":  "Firmer rupee",
+                                                      "detail":  "USD/INR 92.22 · Brent easing"
+                                                  }
+                                              ]
+                                }
+                   },
+                   {
+                       "type":  "outro",
+                       "narration":  "Levels for tomorrow, tonight at 8. Follow so you don\u0027t miss it.",
+                       "data":  {
+                                    "time":  "8 PM",
+                                    "headline":  "Tomorrow\u0027s **key levels**",
+                                    "sub":  "Nifty · Bank Nifty · Sensex",
+                                    "cta":  "FOLLOW FOR PART 2"
+                                }
+                   }
+               ],
+    "publishing":  {
+                       "title":  "Nifty Erases Monday\u0027s Crash in ONE Day 📈 | Closing Bell 25 Nov",
+                       "description":  "Nifty +470 (+1.85%) to 25,819, erasing Monday\u0027s 451-point fall. Sensex +1,502, Bank Nifty +1.79%. Banks led; 26,000 rejected again.\n\nLevels to watch at 8 PM.\n\nEducational content only. Not investment advice. Data: NSE/BSE via Yahoo Finance.",
+                       "instagram":  "Nifty erased Monday\u0027s crash in a single day 📈\n\n✅ Nifty +470\n✅ Sensex +1,502\n✅ Banks led\n❌ 26,000 rejected again\n\nLevels at 8 PM 🔔\nEducational only · Not investment advice",
+                       "hashtags":  [
+                                        "#Nifty",
+                                        "#Sensex",
+                                        "#BankNifty",
+                                        "#StockMarketIndia",
+                                        "#ClosingBell",
+                                        "#Shorts"
+                                    ],
+                       "status":  "READY FOR HUMAN REVIEW"
+                   }
+}

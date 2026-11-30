@@ -1,0 +1,670 @@
+{
+  "brand": {
+    "name": "MARKET PULSE",
+    "handle": "@marketpulse"
+  },
+  "video": {
+    "id": "closing",
+    "kicker": "CLOSING BELL",
+    "accent": "closing",
+    "dateLabel": "25 NOV 2026"
+  },
+  "fps": 30,
+  "scenes": [
+    {
+      "type": "hook",
+      "durationInFrames": 156,
+      "audio": "runs/2026-11-25/closing_v2/scene01.wav",
+      "words": [
+        {
+          "text": "Nifty",
+          "start": 0.4,
+          "end": 0.8
+        },
+        {
+          "text": "just",
+          "start": 0.8,
+          "end": 1.025
+        },
+        {
+          "text": "erased",
+          "start": 1.025,
+          "end": 1.462
+        },
+        {
+          "text": "Monday's",
+          "start": 1.462,
+          "end": 1.975
+        },
+        {
+          "text": "entire",
+          "start": 1.975,
+          "end": 2.513
+        },
+        {
+          "text": "crash,",
+          "start": 2.513,
+          "end": 3.25
+        },
+        {
+          "text": "in",
+          "start": 3.375,
+          "end": 3.487
+        },
+        {
+          "text": "a",
+          "start": 3.487,
+          "end": 3.587
+        },
+        {
+          "text": "single",
+          "start": 3.587,
+          "end": 3.975
+        },
+        {
+          "text": "day.",
+          "start": 3.975,
+          "end": 4.7
+        }
+      ],
+      "data": {
+        "headline": "Nifty erases **Monday's crash** in one day",
+        "label": "NIFTY 50",
+        "from": 25349.65,
+        "value": 25819.25,
+        "change": 469.6,
+        "changePct": 1.85
+      }
+    },
+    {
+      "type": "indexCards",
+      "durationInFrames": 165,
+      "audio": "runs/2026-11-25/closing_v2/scene02.wav",
+      "words": [
+        {
+          "text": "Up",
+          "start": 0.35,
+          "end": 0.537
+        },
+        {
+          "text": "470",
+          "start": 0.537,
+          "end": 1.475
+        },
+        {
+          "text": "points.",
+          "start": 1.475,
+          "end": 2.2
+        },
+        {
+          "text": "Sensex",
+          "start": 2.35,
+          "end": 3.0
+        },
+        {
+          "text": "and",
+          "start": 3.0,
+          "end": 3.125
+        },
+        {
+          "text": "Bank",
+          "start": 3.125,
+          "end": 3.462
+        },
+        {
+          "text": "Nifty",
+          "start": 3.462,
+          "end": 3.888
+        },
+        {
+          "text": "rallied",
+          "start": 3.888,
+          "end": 4.35
+        },
+        {
+          "text": "too.",
+          "start": 4.35,
+          "end": 5.025
+        }
+      ],
+      "data": {
+        "title": "Closing **scorecard**",
+        "items": [
+          {
+            "name": "NIFTY 50",
+            "cue": "Up",
+            "close": 25819.25,
+            "change": 469.6,
+            "changePct": 1.85,
+            "spark": [
+              25255.05,
+              25299.35,
+              25144.3,
+              25291.1,
+              25387.4,
+              25227.95,
+              25514.3,
+              25800.6,
+              25349.65,
+              25819.25
+            ],
+            "at": 0.35
+          },
+          {
+            "name": "SENSEX",
+            "cue": "Sensex",
+            "close": 83938.28,
+            "change": 1502.29,
+            "changePct": 1.82,
+            "spark": [
+              81879.4,
+              81911.01,
+              81592.45,
+              82104.79,
+              82532.19,
+              82031.81,
+              83021.75,
+              83919.71,
+              82435.99,
+              83938.28
+            ],
+            "at": 2.35
+          },
+          {
+            "name": "BANK NIFTY",
+            "cue": "Bank",
+            "close": 63703.25,
+            "change": 1117.9,
+            "changePct": 1.79,
+            "spark": [
+              60792.4,
+              61518.5,
+              61034.1,
+              61575.9,
+              62273.25,
+              62038.65,
+              63063.0,
+              64635.2,
+              62585.35,
+              63703.25
+            ],
+            "at": 3.125
+          }
+        ]
+      }
+    },
+    {
+      "type": "chart",
+      "durationInFrames": 296,
+      "audio": "runs/2026-11-25/closing_v2/scene03.wav",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.325,
+          "end": 0.45
+        },
+        {
+          "text": "look",
+          "start": 0.45,
+          "end": 0.662
+        },
+        {
+          "text": "closer.",
+          "start": 0.662,
+          "end": 1.55
+        },
+        {
+          "text": "Nifty",
+          "start": 1.7,
+          "end": 2.138
+        },
+        {
+          "text": "touched",
+          "start": 2.138,
+          "end": 2.538
+        },
+        {
+          "text": "25,951,",
+          "start": 2.538,
+          "end": 5.15
+        },
+        {
+          "text": "and",
+          "start": 5.25,
+          "end": 5.375
+        },
+        {
+          "text": "got",
+          "start": 5.375,
+          "end": 5.6
+        },
+        {
+          "text": "rejected",
+          "start": 5.6,
+          "end": 6.175
+        },
+        {
+          "text": "right",
+          "start": 6.175,
+          "end": 6.525
+        },
+        {
+          "text": "below",
+          "start": 6.525,
+          "end": 6.888
+        },
+        {
+          "text": "26,000.",
+          "start": 6.888,
+          "end": 8.4
+        },
+        {
+          "text": "Again.",
+          "start": 8.537,
+          "end": 9.375
+        }
+      ],
+      "data": {
+        "title": "26,000 says **no. Again.**",
+        "close": 25819.25,
+        "change": 469.6,
+        "changePct": 1.85,
+        "bars": [
+          {
+            "date": "2026-11-11",
+            "open": 25337.8,
+            "high": 25424.35,
+            "low": 25095.35,
+            "close": 25255.05
+          },
+          {
+            "date": "2026-11-12",
+            "open": 25213.5,
+            "high": 25384.8,
+            "low": 25142.95,
+            "close": 25299.35
+          },
+          {
+            "date": "2026-11-13",
+            "open": 25209.85,
+            "high": 25246.35,
+            "low": 25054.4,
+            "close": 25144.3
+          },
+          {
+            "date": "2026-11-16",
+            "open": 25206.15,
+            "high": 25337.6,
+            "low": 25172.1,
+            "close": 25291.1
+          },
+          {
+            "date": "2026-11-17",
+            "open": 25277.3,
+            "high": 25501.35,
+            "low": 25267.3,
+            "close": 25387.4
+          },
+          {
+            "date": "2026-11-18",
+            "open": 25323.15,
+            "high": 25390.8,
+            "low": 25141.8,
+            "close": 25227.95
+          },
+          {
+            "date": "2026-11-19",
+            "open": 25186.8,
+            "high": 25514.3,
+            "low": 25104.8,
+            "close": 25514.3
+          },
+          {
+            "date": "2026-11-20",
+            "open": 25368.0,
+            "high": 25808.8,
+            "low": 25345.2,
+            "close": 25800.6
+          },
+          {
+            "date": "2026-11-23",
+            "open": 25929.15,
+            "high": 25992.6,
+            "low": 25343.85,
+            "close": 25349.65
+          },
+          {
+            "date": "2026-11-25",
+            "open": 25658.35,
+            "high": 25951.65,
+            "low": 25619.0,
+            "close": 25819.25
+          }
+        ],
+        "levels": [
+          {
+            "price": 26000,
+            "label": "26,000 WALL",
+            "kind": "key",
+            "cue": "26,000",
+            "at": 6.888
+          },
+          {
+            "price": 25951.65,
+            "label": "TODAY'S HIGH",
+            "kind": "resistance",
+            "cue": "touched",
+            "labelBelow": true,
+            "at": 2.138
+          }
+        ]
+      }
+    },
+    {
+      "type": "movers",
+      "durationInFrames": 248,
+      "audio": "runs/2026-11-25/closing_v2/scene04.wav",
+      "words": [
+        {
+          "text": "Banks",
+          "start": 0.4,
+          "end": 0.75
+        },
+        {
+          "text": "did",
+          "start": 0.75,
+          "end": 0.887
+        },
+        {
+          "text": "the",
+          "start": 0.887,
+          "end": 0.975
+        },
+        {
+          "text": "heavy",
+          "start": 0.975,
+          "end": 1.25
+        },
+        {
+          "text": "lifting.",
+          "start": 1.25,
+          "end": 2.05
+        },
+        {
+          "text": "HDFC",
+          "start": 2.188,
+          "end": 3.15
+        },
+        {
+          "text": "Bank",
+          "start": 3.15,
+          "end": 3.475
+        },
+        {
+          "text": "and",
+          "start": 3.475,
+          "end": 3.612
+        },
+        {
+          "text": "ICICI",
+          "start": 3.612,
+          "end": 4.6
+        },
+        {
+          "text": "Bank",
+          "start": 4.6,
+          "end": 5.075
+        },
+        {
+          "text": "rose",
+          "start": 5.075,
+          "end": 5.412
+        },
+        {
+          "text": "about",
+          "start": 5.412,
+          "end": 5.75
+        },
+        {
+          "text": "3.5",
+          "start": 5.75,
+          "end": 6.675
+        },
+        {
+          "text": "percent",
+          "start": 6.675,
+          "end": 7.088
+        },
+        {
+          "text": "each.",
+          "start": 7.088,
+          "end": 7.775
+        }
+      ],
+      "data": {
+        "title": "Banks did the **heavy lifting**",
+        "items": [
+          {
+            "name": "HDFC Bank",
+            "cue": "HDFC",
+            "pct": 3.47,
+            "at": 2.188
+          },
+          {
+            "name": "ICICI Bank",
+            "cue": "ICICI",
+            "pct": 3.44,
+            "at": 3.612
+          },
+          {
+            "name": "Bajaj Finance",
+            "cue": "rose",
+            "pct": 3.27,
+            "at": 5.075
+          },
+          {
+            "name": "ITC",
+            "cue": "about",
+            "pct": 2.74,
+            "at": 5.412
+          },
+          {
+            "name": "Infosys",
+            "cue": "percent",
+            "pct": 2.41,
+            "at": 6.675
+          },
+          {
+            "name": "Bharti Airtel",
+            "cue": "each",
+            "pct": -0.52,
+            "at": 7.088
+          }
+        ]
+      }
+    },
+    {
+      "type": "reasons",
+      "durationInFrames": 230,
+      "audio": "runs/2026-11-25/closing_v2/scene05.wav",
+      "words": [
+        {
+          "text": "Why?",
+          "start": 0.425,
+          "end": 0.875
+        },
+        {
+          "text": "India",
+          "start": 1.038,
+          "end": 1.475
+        },
+        {
+          "text": "was",
+          "start": 1.475,
+          "end": 1.663
+        },
+        {
+          "text": "catching",
+          "start": 1.663,
+          "end": 2.062
+        },
+        {
+          "text": "up",
+          "start": 2.062,
+          "end": 2.237
+        },
+        {
+          "text": "with",
+          "start": 2.237,
+          "end": 2.413
+        },
+        {
+          "text": "Asia's",
+          "start": 2.413,
+          "end": 2.888
+        },
+        {
+          "text": "rally",
+          "start": 2.888,
+          "end": 3.325
+        },
+        {
+          "text": "after",
+          "start": 3.325,
+          "end": 3.638
+        },
+        {
+          "text": "Tuesday's",
+          "start": 3.638,
+          "end": 4.237
+        },
+        {
+          "text": "holiday,",
+          "start": 4.237,
+          "end": 5.075
+        },
+        {
+          "text": "and",
+          "start": 5.2,
+          "end": 5.338
+        },
+        {
+          "text": "bargain",
+          "start": 5.338,
+          "end": 5.75
+        },
+        {
+          "text": "hunters",
+          "start": 5.75,
+          "end": 6.15
+        },
+        {
+          "text": "stepped",
+          "start": 6.15,
+          "end": 6.525
+        },
+        {
+          "text": "in.",
+          "start": 6.525,
+          "end": 7.175
+        }
+      ],
+      "data": {
+        "title": "Why it **bounced**",
+        "items": [
+          {
+            "cue": "catching",
+            "text": "Catching up with Asia",
+            "detail": "Tue: Nikkei +3.9% \u00b7 KOSPI +6.3% (India shut)",
+            "at": 1.663
+          },
+          {
+            "cue": "bargain",
+            "text": "Bargain buying",
+            "detail": "After Monday's 451-point fall",
+            "at": 5.338
+          },
+          {
+            "cue": "stepped",
+            "text": "Firmer rupee",
+            "detail": "USD/INR 92.22 \u00b7 Brent easing",
+            "at": 6.15
+          }
+        ]
+      }
+    },
+    {
+      "type": "outro",
+      "durationInFrames": 144,
+      "audio": "runs/2026-11-25/closing_v2/scene06.wav",
+      "words": [
+        {
+          "text": "Levels",
+          "start": 0.4,
+          "end": 0.775
+        },
+        {
+          "text": "for",
+          "start": 0.775,
+          "end": 0.9
+        },
+        {
+          "text": "tomorrow,",
+          "start": 0.9,
+          "end": 1.45
+        },
+        {
+          "text": "tonight",
+          "start": 1.525,
+          "end": 1.85
+        },
+        {
+          "text": "at",
+          "start": 1.85,
+          "end": 1.962
+        },
+        {
+          "text": "8.",
+          "start": 1.962,
+          "end": 2.525
+        },
+        {
+          "text": "Follow",
+          "start": 2.675,
+          "end": 3.05
+        },
+        {
+          "text": "so",
+          "start": 3.05,
+          "end": 3.25
+        },
+        {
+          "text": "you",
+          "start": 3.25,
+          "end": 3.337
+        },
+        {
+          "text": "don't",
+          "start": 3.337,
+          "end": 3.575
+        },
+        {
+          "text": "miss",
+          "start": 3.575,
+          "end": 3.862
+        },
+        {
+          "text": "it.",
+          "start": 3.862,
+          "end": 4.325
+        }
+      ],
+      "data": {
+        "time": "8 PM",
+        "headline": "Tomorrow's **key levels**",
+        "sub": "Nifty \u00b7 Bank Nifty \u00b7 Sensex",
+        "cta": "FOLLOW FOR PART 2"
+      }
+    }
+  ]
+}

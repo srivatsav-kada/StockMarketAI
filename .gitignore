@@ -1,0 +1,24 @@
+# Environments and dependencies (reinstall: see HOW_IT_WORKS.md)
+.venv/
+VIDEO_ENGINE/node_modules/
+__pycache__/
+*.pyc
+
+# Generated media: rendered videos, voice clips, frames (too large for git)
+*.mp4
+*.mp3
+*.wav
+*.png
+*.jpg
+VIDEO_ENGINE/public/runs/
+VIDEO_ENGINE/out/
+
+# Keep the voice comparison samples
+!ASSETS/voice_samples/*.mp3
+!ASSETS/voice_samples/*.wav
+
+# Junk and local-only files
+_TO_DELETE/
+.claude/settings.local.json
+.env
+*.log

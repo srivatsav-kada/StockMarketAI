@@ -1,0 +1,715 @@
+{
+  "brand": {
+    "name": "THE MARKET GOSSIPS",
+    "handle": "@themarketgossips"
+  },
+  "video": {
+    "id": "welcome",
+    "kicker": "WELCOME",
+    "accent": "closing",
+    "dateLabel": "THU \u00b7 26 NOV 2026"
+  },
+  "fps": 30,
+  "scenes": [
+    {
+      "type": "hook",
+      "durationInFrames": 212,
+      "audio": "runs/2026-11-26/welcome_v2/scene01.wav",
+      "words": [
+        {
+          "text": "Welcome",
+          "start": 0.094,
+          "end": 0.521
+        },
+        {
+          "text": "to",
+          "start": 0.521,
+          "end": 0.598
+        },
+        {
+          "text": "The",
+          "start": 0.598,
+          "end": 0.708
+        },
+        {
+          "text": "Market",
+          "start": 0.708,
+          "end": 1.114
+        },
+        {
+          "text": "Gossips.",
+          "start": 1.136,
+          "end": 1.618
+        },
+        {
+          "text": "The",
+          "start": 2.379,
+          "end": 2.522
+        },
+        {
+          "text": "Indian",
+          "start": 2.599,
+          "end": 2.95
+        },
+        {
+          "text": "stock",
+          "start": 2.95,
+          "end": 3.268
+        },
+        {
+          "text": "market,",
+          "start": 3.268,
+          "end": 3.739
+        },
+        {
+          "text": "explained",
+          "start": 4.035,
+          "end": 4.583
+        },
+        {
+          "text": "in",
+          "start": 4.649,
+          "end": 4.792
+        },
+        {
+          "text": "under",
+          "start": 4.857,
+          "end": 5.164
+        },
+        {
+          "text": "a",
+          "start": 5.23,
+          "end": 5.296
+        },
+        {
+          "text": "minute,",
+          "start": 5.296,
+          "end": 5.658
+        },
+        {
+          "text": "every",
+          "start": 5.899,
+          "end": 6.239
+        },
+        {
+          "text": "single",
+          "start": 6.239,
+          "end": 6.612
+        },
+        {
+          "text": "day.",
+          "start": 6.612,
+          "end": 6.82
+        }
+      ],
+      "data": {
+        "headline": "Welcome to **The Market Gossips**",
+        "label": "NIFTY 50 \u00b7 TODAY'S CLOSE",
+        "from": 25819.25,
+        "value": 25884.5,
+        "change": 65.25,
+        "changePct": 0.25,
+        "badge": "Started Thursday \u00b7 26 November 2026"
+      }
+    },
+    {
+      "type": "reasons",
+      "durationInFrames": 457,
+      "audio": "runs/2026-11-26/welcome_v2/scene02.wav",
+      "words": [
+        {
+          "text": "We",
+          "start": 0.094,
+          "end": 0.225
+        },
+        {
+          "text": "post",
+          "start": 0.28,
+          "end": 0.62
+        },
+        {
+          "text": "three",
+          "start": 0.686,
+          "end": 0.927
+        },
+        {
+          "text": "quick",
+          "start": 0.949,
+          "end": 1.212
+        },
+        {
+          "text": "updates",
+          "start": 1.267,
+          "end": 1.804
+        },
+        {
+          "text": "every",
+          "start": 1.87,
+          "end": 2.199
+        },
+        {
+          "text": "trading",
+          "start": 2.21,
+          "end": 2.594
+        },
+        {
+          "text": "day.",
+          "start": 2.605,
+          "end": 2.846
+        },
+        {
+          "text": "Pre-market:",
+          "start": 3.629,
+          "end": 4.178
+        },
+        {
+          "text": "what",
+          "start": 4.32,
+          "end": 4.594
+        },
+        {
+          "text": "to",
+          "start": 4.594,
+          "end": 4.704
+        },
+        {
+          "text": "watch",
+          "start": 4.704,
+          "end": 5.033
+        },
+        {
+          "text": "before",
+          "start": 5.044,
+          "end": 5.439
+        },
+        {
+          "text": "the",
+          "start": 5.439,
+          "end": 5.592
+        },
+        {
+          "text": "opening",
+          "start": 5.647,
+          "end": 6.02
+        },
+        {
+          "text": "bell.",
+          "start": 6.02,
+          "end": 6.36
+        },
+        {
+          "text": "Post-market:",
+          "start": 7.083,
+          "end": 7.774
+        },
+        {
+          "text": "the",
+          "start": 7.939,
+          "end": 8.037
+        },
+        {
+          "text": "closing",
+          "start": 8.037,
+          "end": 8.476
+        },
+        {
+          "text": "bell,",
+          "start": 8.476,
+          "end": 8.838
+        },
+        {
+          "text": "what",
+          "start": 8.925,
+          "end": 9.211
+        },
+        {
+          "text": "moved",
+          "start": 9.211,
+          "end": 9.561
+        },
+        {
+          "text": "and",
+          "start": 9.638,
+          "end": 9.868
+        },
+        {
+          "text": "why.",
+          "start": 9.868,
+          "end": 10.164
+        },
+        {
+          "text": "And",
+          "start": 10.91,
+          "end": 11.129
+        },
+        {
+          "text": "overnight:",
+          "start": 11.206,
+          "end": 11.776
+        },
+        {
+          "text": "what",
+          "start": 11.941,
+          "end": 12.193
+        },
+        {
+          "text": "happened",
+          "start": 12.193,
+          "end": 12.577
+        },
+        {
+          "text": "overseas,",
+          "start": 12.653,
+          "end": 13.257
+        },
+        {
+          "text": "and",
+          "start": 13.553,
+          "end": 13.739
+        },
+        {
+          "text": "what",
+          "start": 13.739,
+          "end": 13.991
+        },
+        {
+          "text": "it",
+          "start": 14.002,
+          "end": 14.123
+        },
+        {
+          "text": "means",
+          "start": 14.123,
+          "end": 14.507
+        },
+        {
+          "text": "for",
+          "start": 14.528,
+          "end": 14.693
+        },
+        {
+          "text": "us.",
+          "start": 14.693,
+          "end": 14.978
+        }
+      ],
+      "data": {
+        "title": "**3 updates** every trading day",
+        "items": [
+          {
+            "icon": "AM",
+            "cue": "Pre-market",
+            "text": "Pre-market",
+            "detail": "What to watch before the opening bell",
+            "at": 3.629
+          },
+          {
+            "icon": "PM",
+            "cue": "Post-market",
+            "text": "Post-market \u00b7 Closing bell",
+            "detail": "What moved today, and why",
+            "at": 7.083
+          },
+          {
+            "icon": "US",
+            "cue": "overnight",
+            "text": "Overnight \u00b7 Overseas",
+            "detail": "Global moves and what they mean for India",
+            "at": 11.206
+          }
+        ]
+      }
+    },
+    {
+      "type": "tradePlan",
+      "durationInFrames": 442,
+      "audio": "runs/2026-11-26/welcome_v2/scene03.wav",
+      "words": [
+        {
+          "text": "Every",
+          "start": 0.094,
+          "end": 0.379
+        },
+        {
+          "text": "day,",
+          "start": 0.379,
+          "end": 0.631
+        },
+        {
+          "text": "you",
+          "start": 0.905,
+          "end": 1.037
+        },
+        {
+          "text": "also",
+          "start": 1.103,
+          "end": 1.443
+        },
+        {
+          "text": "get",
+          "start": 1.443,
+          "end": 1.662
+        },
+        {
+          "text": "a",
+          "start": 1.717,
+          "end": 1.782
+        },
+        {
+          "text": "clear",
+          "start": 1.782,
+          "end": 2.133
+        },
+        {
+          "text": "Nifty",
+          "start": 2.133,
+          "end": 2.462
+        },
+        {
+          "text": "plan.",
+          "start": 2.506,
+          "end": 2.857
+        },
+        {
+          "text": "Resistance",
+          "start": 3.607,
+          "end": 4.156
+        },
+        {
+          "text": "on",
+          "start": 4.221,
+          "end": 4.408
+        },
+        {
+          "text": "top,",
+          "start": 4.408,
+          "end": 4.77
+        },
+        {
+          "text": "support",
+          "start": 4.945,
+          "end": 5.395
+        },
+        {
+          "text": "below.",
+          "start": 5.395,
+          "end": 5.757
+        },
+        {
+          "text": "The",
+          "start": 6.546,
+          "end": 6.645
+        },
+        {
+          "text": "breakout",
+          "start": 6.645,
+          "end": 7.138
+        },
+        {
+          "text": "and",
+          "start": 7.204,
+          "end": 7.412
+        },
+        {
+          "text": "breakdown",
+          "start": 7.412,
+          "end": 8.004
+        },
+        {
+          "text": "levels",
+          "start": 8.004,
+          "end": 8.388
+        },
+        {
+          "text": "to",
+          "start": 8.421,
+          "end": 8.509
+        },
+        {
+          "text": "watch.",
+          "start": 8.509,
+          "end": 8.893
+        },
+        {
+          "text": "And",
+          "start": 9.671,
+          "end": 9.868
+        },
+        {
+          "text": "the",
+          "start": 9.868,
+          "end": 10.0
+        },
+        {
+          "text": "no-trade",
+          "start": 10.0,
+          "end": 10.504
+        },
+        {
+          "text": "zone,",
+          "start": 10.504,
+          "end": 10.921
+        },
+        {
+          "text": "where",
+          "start": 11.097,
+          "end": 11.382
+        },
+        {
+          "text": "it's",
+          "start": 11.436,
+          "end": 11.634
+        },
+        {
+          "text": "smarter",
+          "start": 11.678,
+          "end": 12.171
+        },
+        {
+          "text": "to",
+          "start": 12.171,
+          "end": 12.303
+        },
+        {
+          "text": "just",
+          "start": 12.303,
+          "end": 12.61
+        },
+        {
+          "text": "wait.",
+          "start": 12.61,
+          "end": 12.961
+        }
+      ],
+      "data": {
+        "title": "Daily **Nifty plan**",
+        "sub": "Sample \u00b7 levels for Friday 27 Nov",
+        "resistance": {
+          "cue": "Resistance",
+          "items": [
+            {
+              "price": 26000,
+              "label": "Round number"
+            },
+            {
+              "price": 25992.6,
+              "label": "Monday's high"
+            },
+            {
+              "price": 25974.95,
+              "label": "Today's high"
+            }
+          ],
+          "at": 3.607
+        },
+        "support": {
+          "cue": "support",
+          "items": [
+            {
+              "price": 25733.5,
+              "label": "Today's low"
+            },
+            {
+              "price": 25619.0,
+              "label": "Wed's low"
+            },
+            {
+              "price": 25343.85,
+              "label": "Monday's low"
+            }
+          ],
+          "at": 4.945
+        },
+        "triggers": {
+          "cue": "breakout",
+          "above": 25974.95,
+          "below": 25733.5,
+          "at": 6.645
+        },
+        "zone": {
+          "cue": "no-trade",
+          "from": 25733.5,
+          "to": 25974.95,
+          "note": "Inside today's range: wait for a clean break",
+          "at": 10.0
+        },
+        "footnote": "Observed price levels from real NSE data \u00b7 Educational, not a buy/sell recommendation"
+      }
+    },
+    {
+      "type": "chart",
+      "durationInFrames": 159,
+      "audio": "runs/2026-11-26/welcome_v2/scene04.wav",
+      "words": [
+        {
+          "text": "No",
+          "start": 0.094,
+          "end": 0.269
+        },
+        {
+          "text": "noise.",
+          "start": 0.28,
+          "end": 0.719
+        },
+        {
+          "text": "Just",
+          "start": 1.48,
+          "end": 1.765
+        },
+        {
+          "text": "verified",
+          "start": 1.82,
+          "end": 2.379
+        },
+        {
+          "text": "numbers",
+          "start": 2.379,
+          "end": 2.917
+        },
+        {
+          "text": "and",
+          "start": 3.026,
+          "end": 3.235
+        },
+        {
+          "text": "clean",
+          "start": 3.268,
+          "end": 3.596
+        },
+        {
+          "text": "charts.",
+          "start": 3.596,
+          "end": 4.035
+        }
+      ],
+      "data": {
+        "title": "Real data. **Real charts.**",
+        "close": 25884.5,
+        "change": 65.25,
+        "changePct": 0.25,
+        "bars": [
+          {
+            "date": "2026-11-09",
+            "open": 25076.4,
+            "high": 25084.05,
+            "low": 24838.75,
+            "close": 25044.65
+          },
+          {
+            "date": "2026-11-11",
+            "open": 25337.8,
+            "high": 25424.35,
+            "low": 25095.35,
+            "close": 25255.05
+          },
+          {
+            "date": "2026-11-12",
+            "open": 25213.5,
+            "high": 25384.8,
+            "low": 25142.95,
+            "close": 25299.35
+          },
+          {
+            "date": "2026-11-13",
+            "open": 25209.85,
+            "high": 25246.35,
+            "low": 25054.4,
+            "close": 25144.3
+          },
+          {
+            "date": "2026-11-16",
+            "open": 25206.15,
+            "high": 25337.6,
+            "low": 25172.1,
+            "close": 25291.1
+          },
+          {
+            "date": "2026-11-17",
+            "open": 25277.3,
+            "high": 25501.35,
+            "low": 25267.3,
+            "close": 25387.4
+          },
+          {
+            "date": "2026-11-18",
+            "open": 25323.15,
+            "high": 25390.8,
+            "low": 25141.8,
+            "close": 25227.95
+          },
+          {
+            "date": "2026-11-19",
+            "open": 25186.8,
+            "high": 25514.3,
+            "low": 25104.8,
+            "close": 25514.3
+          },
+          {
+            "date": "2026-11-20",
+            "open": 25368.0,
+            "high": 25808.8,
+            "low": 25345.2,
+            "close": 25800.6
+          },
+          {
+            "date": "2026-11-23",
+            "open": 25929.15,
+            "high": 25992.6,
+            "low": 25343.85,
+            "close": 25349.65
+          },
+          {
+            "date": "2026-11-25",
+            "open": 25658.35,
+            "high": 25951.65,
+            "low": 25619.0,
+            "close": 25819.25
+          },
+          {
+            "date": "2026-11-26",
+            "open": 25873.2,
+            "high": 25974.95,
+            "low": 25733.5,
+            "close": 25884.5
+          }
+        ],
+        "levels": [
+          {
+            "price": 26000,
+            "label": "26,000",
+            "kind": "key",
+            "cue": "verified",
+            "at": 1.82
+          }
+        ]
+      }
+    },
+    {
+      "type": "outro",
+      "durationInFrames": 115,
+      "audio": "runs/2026-11-26/welcome_v2/scene05.wav",
+      "words": [
+        {
+          "text": "Follow",
+          "start": 0.094,
+          "end": 0.412
+        },
+        {
+          "text": "for",
+          "start": 0.423,
+          "end": 0.675
+        },
+        {
+          "text": "more.",
+          "start": 0.675,
+          "end": 0.96
+        }
+      ],
+      "data": {
+        "headline": "Follow for **more**",
+        "sub": "Pre-market \u00b7 Post-market \u00b7 Overnight",
+        "cta": "FOLLOW"
+      }
+    }
+  ]
+}
