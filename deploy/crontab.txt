@@ -1,25 +1,24 @@
-# The Market Gossips: daily schedule (server clock must be Asia/Kolkata: `timedatectl` shows IST).
-# Install or update with:  crontab ~/StockMarketAI/deploy/crontab.txt     Check with: crontab -l
-# Mon-Fri only; daily.py also skips NSE holidays (NSE_HOLIDAYS in ENGINE/market_snapshot.py).
+# The Market Gossips: daily schedule. Don't install this file directly: run  bash deploy/install_cron.sh
+# It fills in __APP__ / __USER__ / __HOME__ and saves it as /etc/cron.d/market-gossips, so other apps on
+# this server keep their own schedule files and never overwrite this one.
+# The server clock must be Asia/Kolkata (setup_server.sh sets it). Mon-Fri; daily.py also skips NSE holidays.
 # "make" = Claude writes + checks the script, then it renders. It skips if the video already exists,
 # so the second make line is a free retry. "post" = upload to YouTube + Instagram, no approval step.
 
 SHELL=/bin/bash
-PATH=/home/ubuntu/.local/bin:/usr/local/bin:/usr/bin:/bin
-APP=/home/ubuntu/StockMarketAI
-PY=/home/ubuntu/StockMarketAI/.venv/bin/python
+PATH=__HOME__/.local/bin:/usr/local/bin:/usr/bin:/bin
 
 # Morning (overnight cues): make 6:15, retry 6:50, post 7:30 AM
-15 6 * * 1-5   cd $APP && $PY ENGINE/daily.py make morning >> logs/cron.log 2>&1
-50 6 * * 1-5   cd $APP && $PY ENGINE/daily.py make morning >> logs/cron.log 2>&1
-30 7 * * 1-5   cd $APP && $PY ENGINE/daily.py post morning >> logs/cron.log 2>&1
+15 6 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make morning >> logs/cron.log 2>&1
+50 6 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make morning >> logs/cron.log 2>&1
+30 7 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post morning >> logs/cron.log 2>&1
 
 # Closing bell (post-market): make 4:10 PM, retry 5:15 PM, post 6:00 PM
-10 16 * * 1-5  cd $APP && $PY ENGINE/daily.py make closing >> logs/cron.log 2>&1
-15 17 * * 1-5  cd $APP && $PY ENGINE/daily.py make closing >> logs/cron.log 2>&1
-0 18 * * 1-5   cd $APP && $PY ENGINE/daily.py post closing >> logs/cron.log 2>&1
+10 16 * * 1-5  __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make closing >> logs/cron.log 2>&1
+15 17 * * 1-5  __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make closing >> logs/cron.log 2>&1
+0 18 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post closing >> logs/cron.log 2>&1
 
 # Levels (next session): make 5:00 PM (waits for closing to finish), retry 7:00 PM, post 8:00 PM
-0 17 * * 1-5   cd $APP && $PY ENGINE/daily.py make levels >> logs/cron.log 2>&1
-0 19 * * 1-5   cd $APP && $PY ENGINE/daily.py make levels >> logs/cron.log 2>&1
-0 20 * * 1-5   cd $APP && $PY ENGINE/daily.py post levels >> logs/cron.log 2>&1
+0 17 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make levels >> logs/cron.log 2>&1
+0 19 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make levels >> logs/cron.log 2>&1
+0 20 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post levels >> logs/cron.log 2>&1

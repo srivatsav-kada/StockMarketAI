@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Server setup for Ubuntu 24.04 (safe to re-run after every git pull).
-#   cd ~/StockMarketAI && bash deploy/setup_server.sh
+#   cd ~/apps/StockMarketAI && bash deploy/setup_server.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 echo "== Setting up $(pwd)"
@@ -37,4 +37,4 @@ echo "claude:  $(command -v claude >/dev/null && claude --version || echo 'NOT F
 [ -f SECRETS/youtube_token.json ] && echo "youtube: login file present" || echo "youtube: MISSING SECRETS/youtube_token.json (copy it from the laptop)"
 [ -f .env ] && grep -q '^IG_ACCESS_TOKEN=.\+' .env && echo "insta:   token present" || echo "insta:   MISSING .env with IG_ACCESS_TOKEN (copy it from the laptop)"
 [ -f .env ] && grep -q '^CLAUDE_CODE_OAUTH_TOKEN=.\+' .env && echo "claude:  automation token present" || echo "claude:  add CLAUDE_CODE_OAUTH_TOKEN to .env (run: claude setup-token)"
-echo "== Done. Next: crontab deploy/crontab.txt"
+echo "== Done. When the checks above are all OK, turn the schedule on: bash deploy/install_cron.sh"

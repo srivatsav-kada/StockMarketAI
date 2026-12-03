@@ -17,7 +17,7 @@ English-language YouTube Shorts + Instagram Reels about the Indian stock market.
 | `morning` | 7:30 AM | teal | US close, Asia open, crude, rupee, what it means for India |
 
 ## Server automation (owner decision, 4 Dec 2026)
-The AWS server (Ubuntu, `ssh gossips`, repo at `~/StockMarketAI`) makes and posts all three videos with no human approval. `deploy/crontab.txt` runs `ENGINE/daily.py`, Mon–Fri, skipping NSE holidays:
+The AWS server (Ubuntu, `ssh gossips`, repo at `~/apps/StockMarketAI`; each future app gets its own `~/apps/<name>`) makes and posts all three videos with no human approval. `deploy/install_cron.sh` installs `deploy/crontab.txt` as `/etc/cron.d/market-gossips` (one file per app, so apps never overwrite each other's schedules; `--off` removes it). It runs `ENGINE/daily.py`, Mon–Fri, skipping NSE holidays:
 - `make <slot>` (morning 6:15, closing 4:10 PM, levels 5:00 PM; one retry each) runs headless `claude -p "/produce <slot> <date> unattended"` (see `.claude/commands/produce.md`), then renders.
 - `post <slot>` (7:30 AM, 6:00 PM, 8:00 PM) runs `publish.py --approve --override-status`.
 - Claude is denied `publish.py` during production; only the scheduled post step posts.
