@@ -1,0 +1,605 @@
+{
+  "brand": {
+    "name": "THE MARKET GOSSIPS",
+    "handle": "@themarketgossips",
+    "logo": "brand/logo.png"
+  },
+  "video": {
+    "id": "morning",
+    "kicker": "OVERNIGHT CUES",
+    "accent": "morning",
+    "dateLabel": "THU \u00b7 03 DEC 2026"
+  },
+  "fps": 30,
+  "scenes": [
+    {
+      "type": "hook",
+      "durationInFrames": 221,
+      "audio": "runs/2026-12-03/morning_v2/scene01.wav",
+      "words": [
+        {
+          "text": "Wall Street",
+          "start": 0.094,
+          "end": 0.774
+        },
+        {
+          "text": "split",
+          "start": 0.774,
+          "end": 1.125
+        },
+        {
+          "text": "overnight",
+          "start": 1.19,
+          "end": 1.76
+        },
+        {
+          "text": "The",
+          "start": 2.533,
+          "end": 2.61
+        },
+        {
+          "text": "Dow",
+          "start": 2.61,
+          "end": 2.829
+        },
+        {
+          "text": "rose",
+          "start": 2.829,
+          "end": 3.136
+        },
+        {
+          "text": "for",
+          "start": 3.158,
+          "end": 3.333
+        },
+        {
+          "text": "a",
+          "start": 3.333,
+          "end": 3.377
+        },
+        {
+          "text": "seventh",
+          "start": 3.377,
+          "end": 3.783
+        },
+        {
+          "text": "straight",
+          "start": 3.805,
+          "end": 4.189
+        },
+        {
+          "text": "day",
+          "start": 4.232,
+          "end": 4.507
+        },
+        {
+          "text": "but",
+          "start": 4.868,
+          "end": 5.088
+        },
+        {
+          "text": "chip",
+          "start": 5.099,
+          "end": 5.351
+        },
+        {
+          "text": "stocks",
+          "start": 5.351,
+          "end": 5.757
+        },
+        {
+          "text": "dragged",
+          "start": 5.789,
+          "end": 6.129
+        },
+        {
+          "text": "the",
+          "start": 6.151,
+          "end": 6.283
+        },
+        {
+          "text": "Nasdaq",
+          "start": 6.283,
+          "end": 6.743
+        },
+        {
+          "text": "lower",
+          "start": 6.743,
+          "end": 7.116
+        }
+      ],
+      "data": {
+        "headline": "Wall Street **splits**",
+        "label": "DOW JONES",
+        "from": 50935.33,
+        "value": 51257.32,
+        "change": 321.99,
+        "changePct": 0.63,
+        "badge": "US close \u00b7 Wednesday 2 Dec"
+      }
+    },
+    {
+      "type": "movers",
+      "durationInFrames": 183,
+      "audio": "runs/2026-12-03/morning_v2/scene02.wav",
+      "words": [
+        {
+          "text": "In",
+          "start": 0.094,
+          "end": 0.214
+        },
+        {
+          "text": "Asia",
+          "start": 0.302,
+          "end": 0.686
+        },
+        {
+          "text": "this",
+          "start": 0.697,
+          "end": 0.927
+        },
+        {
+          "text": "morning,",
+          "start": 0.927,
+          "end": 1.377
+        },
+        {
+          "text": "Japan",
+          "start": 1.629,
+          "end": 2.089
+        },
+        {
+          "text": "and",
+          "start": 2.166,
+          "end": 2.375
+        },
+        {
+          "text": "Korea",
+          "start": 2.375,
+          "end": 2.813
+        },
+        {
+          "text": "are",
+          "start": 2.912,
+          "end": 3.131
+        },
+        {
+          "text": "higher,",
+          "start": 3.131,
+          "end": 3.515
+        },
+        {
+          "text": "while",
+          "start": 3.855,
+          "end": 4.129
+        },
+        {
+          "text": "Hong",
+          "start": 4.129,
+          "end": 4.425
+        },
+        {
+          "text": "Kong",
+          "start": 4.458,
+          "end": 4.732
+        },
+        {
+          "text": "is",
+          "start": 4.798,
+          "end": 4.973
+        },
+        {
+          "text": "slightly",
+          "start": 5.017,
+          "end": 5.532
+        },
+        {
+          "text": "lower.",
+          "start": 5.532,
+          "end": 5.85
+        }
+      ],
+      "data": {
+        "title": "Global **scoreboard**",
+        "sub": "Overnight + Asia this morning \u00b7 % change",
+        "items": [
+          {
+            "name": "Dow Jones",
+            "pct": 0.63
+          },
+          {
+            "name": "S&P 500",
+            "pct": -0.04
+          },
+          {
+            "name": "Nasdaq",
+            "pct": -0.45
+          },
+          {
+            "name": "Nikkei 225",
+            "pct": 1.38,
+            "cue": "Japan",
+            "at": 1.629
+          },
+          {
+            "name": "KOSPI",
+            "pct": 2.38,
+            "cue": "Korea",
+            "at": 2.375
+          },
+          {
+            "name": "Hang Seng",
+            "pct": -0.54,
+            "cue": "Hong",
+            "at": 4.129
+          }
+        ]
+      }
+    },
+    {
+      "type": "reasons",
+      "durationInFrames": 232,
+      "audio": "runs/2026-12-03/morning_v2/scene03.wav",
+      "words": [
+        {
+          "text": "Watch",
+          "start": 0.094,
+          "end": 0.401
+        },
+        {
+          "text": "two",
+          "start": 0.423,
+          "end": 0.554
+        },
+        {
+          "text": "things",
+          "start": 0.554,
+          "end": 0.861
+        },
+        {
+          "text": "today.",
+          "start": 0.861,
+          "end": 1.19
+        },
+        {
+          "text": "US",
+          "start": 1.985,
+          "end": 2.325
+        },
+        {
+          "text": "bond",
+          "start": 2.325,
+          "end": 2.632
+        },
+        {
+          "text": "yields",
+          "start": 2.632,
+          "end": 3.048
+        },
+        {
+          "text": "are",
+          "start": 3.114,
+          "end": 3.322
+        },
+        {
+          "text": "still",
+          "start": 3.322,
+          "end": 3.64
+        },
+        {
+          "text": "above",
+          "start": 3.673,
+          "end": 4.002
+        },
+        {
+          "text": "5",
+          "start": 4.002,
+          "end": 4.309
+        },
+        {
+          "text": "percent,",
+          "start": 4.309,
+          "end": 4.77
+        },
+        {
+          "text": "and",
+          "start": 5.132,
+          "end": 5.274
+        },
+        {
+          "text": "the",
+          "start": 5.274,
+          "end": 5.428
+        },
+        {
+          "text": "RBI",
+          "start": 5.482,
+          "end": 6.02
+        },
+        {
+          "text": "decision",
+          "start": 6.02,
+          "end": 6.557
+        },
+        {
+          "text": "is",
+          "start": 6.667,
+          "end": 6.853
+        },
+        {
+          "text": "due",
+          "start": 6.853,
+          "end": 7.039
+        },
+        {
+          "text": "tomorrow.",
+          "start": 7.039,
+          "end": 7.478
+        }
+      ],
+      "data": {
+        "title": "Two things to **watch**",
+        "items": [
+          {
+            "cue": "yields",
+            "text": "US 10-year yield above 5%",
+            "detail": "5.08% at Wednesday's close",
+            "at": 2.632
+          },
+          {
+            "cue": "RBI",
+            "text": "RBI policy decision tomorrow",
+            "detail": "Announcement due Friday, 4 Dec",
+            "at": 5.482
+          }
+        ]
+      }
+    },
+    {
+      "type": "tradePlan",
+      "durationInFrames": 358,
+      "audio": "runs/2026-12-03/morning_v2/scene04.wav",
+      "words": [
+        {
+          "text": "Nifty",
+          "start": 0.094,
+          "end": 0.489
+        },
+        {
+          "text": "has",
+          "start": 0.489,
+          "end": 0.763
+        },
+        {
+          "text": "fallen",
+          "start": 0.763,
+          "end": 1.103
+        },
+        {
+          "text": "two",
+          "start": 1.103,
+          "end": 1.212
+        },
+        {
+          "text": "days",
+          "start": 1.212,
+          "end": 1.574
+        },
+        {
+          "text": "in",
+          "start": 1.64,
+          "end": 1.771
+        },
+        {
+          "text": "a",
+          "start": 1.782,
+          "end": 1.837
+        },
+        {
+          "text": "row.",
+          "start": 1.837,
+          "end": 2.089
+        },
+        {
+          "text": "Above",
+          "start": 2.895,
+          "end": 3.213
+        },
+        {
+          "text": "yesterday's",
+          "start": 3.213,
+          "end": 3.849
+        },
+        {
+          "text": "high",
+          "start": 3.849,
+          "end": 4.134
+        },
+        {
+          "text": "is",
+          "start": 4.189,
+          "end": 4.331
+        },
+        {
+          "text": "a",
+          "start": 4.353,
+          "end": 4.408
+        },
+        {
+          "text": "breakout.",
+          "start": 4.408,
+          "end": 4.956
+        },
+        {
+          "text": "Below",
+          "start": 5.724,
+          "end": 6.02
+        },
+        {
+          "text": "yesterday's",
+          "start": 6.02,
+          "end": 6.678
+        },
+        {
+          "text": "low",
+          "start": 6.678,
+          "end": 6.952
+        },
+        {
+          "text": "is",
+          "start": 6.996,
+          "end": 7.149
+        },
+        {
+          "text": "a",
+          "start": 7.182,
+          "end": 7.237
+        },
+        {
+          "text": "breakdown.",
+          "start": 7.237,
+          "end": 7.873
+        },
+        {
+          "text": "In",
+          "start": 8.629,
+          "end": 8.75
+        },
+        {
+          "text": "between,",
+          "start": 8.761,
+          "end": 9.276
+        },
+        {
+          "text": "it's",
+          "start": 9.496,
+          "end": 9.693
+        },
+        {
+          "text": "smarter",
+          "start": 9.737,
+          "end": 10.208
+        },
+        {
+          "text": "to",
+          "start": 10.208,
+          "end": 10.34
+        },
+        {
+          "text": "wait.",
+          "start": 10.34,
+          "end": 10.68
+        }
+      ],
+      "data": {
+        "title": "Nifty plan \u00b7 **Thu 3 Dec**",
+        "sub": "Observed levels from Wednesday's session",
+        "resistance": {
+          "cue": "Nifty",
+          "items": [
+            {
+              "price": 25864.35,
+              "label": "Tuesday's low"
+            },
+            {
+              "price": 25813.85,
+              "label": "Wednesday's high"
+            }
+          ],
+          "at": 0.094
+        },
+        "support": {
+          "cue": "fallen",
+          "items": [
+            {
+              "price": 25536.8,
+              "label": "Wednesday's low"
+            },
+            {
+              "price": 25500,
+              "label": "Round number"
+            }
+          ],
+          "at": 0.763
+        },
+        "triggers": {
+          "cue": "breakout",
+          "above": 25813.85,
+          "below": 25536.8,
+          "at": 4.408
+        },
+        "zone": {
+          "cue": "wait",
+          "from": 25536.8,
+          "to": 25813.85,
+          "note": "Between Wednesday's low and high: wait for a clean break",
+          "at": 10.34
+        },
+        "footnote": "Observed price levels from real NSE data \u00b7 Educational, not a buy/sell recommendation"
+      }
+    },
+    {
+      "type": "outro",
+      "durationInFrames": 147,
+      "audio": "runs/2026-12-03/morning_v2/scene05.wav",
+      "words": [
+        {
+          "text": "Closing",
+          "start": 0.094,
+          "end": 0.478
+        },
+        {
+          "text": "analysis",
+          "start": 0.511,
+          "end": 1.125
+        },
+        {
+          "text": "right",
+          "start": 1.179,
+          "end": 1.486
+        },
+        {
+          "text": "after",
+          "start": 1.552,
+          "end": 1.925
+        },
+        {
+          "text": "the",
+          "start": 1.925,
+          "end": 2.046
+        },
+        {
+          "text": "bell.",
+          "start": 2.046,
+          "end": 2.386
+        },
+        {
+          "text": "Follow",
+          "start": 3.103,
+          "end": 3.443
+        },
+        {
+          "text": "for",
+          "start": 3.443,
+          "end": 3.717
+        },
+        {
+          "text": "daily",
+          "start": 3.717,
+          "end": 4.035
+        },
+        {
+          "text": "updates.",
+          "start": 4.079,
+          "end": 4.638
+        }
+      ],
+      "data": {
+        "time": "4:30 PM",
+        "headline": "Closing bell **analysis**",
+        "sub": "Why the market moved today",
+        "cta": "FOLLOW FOR DAILY UPDATES"
+      }
+    }
+  ]
+}

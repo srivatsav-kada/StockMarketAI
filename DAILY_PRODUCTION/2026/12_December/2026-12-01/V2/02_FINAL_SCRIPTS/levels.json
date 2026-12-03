@@ -1,0 +1,80 @@
+{
+  "video": { "id": "levels", "kicker": "LEVELS FOR WED", "accent": "levels", "dateLabel": "TUE · 01 DEC 2026" },
+  "snapshot": "market_snapshot.json",
+  "voice": { "engine": "edge", "voice": "en-IN-PrabhatNeural", "rate": "+14%", "trail": 0.12 },
+  "max_seconds": 45,
+  "scene_gap": 0.12,
+  "allowed_numbers": [26000, 8],
+  "scenes": [
+    {
+      "type": "hook",
+      "narration": "Nifty slipped back under 26,000 today. Can the bulls win it back tomorrow? Here are the levels.",
+      "data": {
+        "headline": "Can Nifty **win back 26,000**?",
+        "label": "NIFTY 50 · TODAY'S CLOSE",
+        "from": "@nifty.prev_close",
+        "value": "@nifty.close",
+        "change": "@nifty.change",
+        "changePct": "@nifty.change_pct"
+      }
+    },
+    {
+      "type": "chart",
+      "hold": 0.6,
+      "narration": "That round number is now the wall above, with Monday's high further up. Today's low is the first support, and Monday's low sits deeper.",
+      "data": {
+        "title": "**Nifty**: the map for Wednesday",
+        "close": "@nifty.close",
+        "change": "@nifty.change",
+        "changePct": "@nifty.change_pct",
+        "bars": "@nifty.bars[-12:]",
+        "levels": [
+          { "price": "@nifty.prev_high", "label": "MONDAY'S HIGH", "kind": "resistance", "cue": "high" },
+          { "price": 26000, "label": "ROUND NUMBER", "kind": "key", "cue": "wall" },
+          { "price": "@nifty.low", "label": "TODAY'S LOW", "kind": "support", "cue": "Today's", "labelBelow": true },
+          { "price": "@nifty.prev_low", "label": "MONDAY'S LOW", "kind": "support", "cue": "deeper", "labelBelow": true }
+        ]
+      }
+    },
+    {
+      "type": "tradePlan",
+      "hold": 1.5,
+      "narration": "Tomorrow's plan. Resistance on top, support below. A move back above 26,000 is a breakout. Below today's low is a breakdown. In between is the no-trade zone, where it's smarter to wait.",
+      "data": {
+        "title": "Nifty plan · **Wed 2 Dec**",
+        "sub": "Observed levels from today's session",
+        "resistance": {
+          "cue": "Resistance",
+          "items": [
+            { "price": "@nifty.prev_high", "label": "Monday's high" },
+            { "price": "@nifty.high", "label": "Today's high" },
+            { "price": 26000, "label": "Round number" }
+          ]
+        },
+        "support": {
+          "cue": "support",
+          "items": [
+            { "price": "@nifty.low", "label": "Today's low" },
+            { "price": 25800, "label": "Round number" },
+            { "price": "@nifty.prev_low", "label": "Monday's low" }
+          ]
+        },
+        "triggers": { "cue": "breakout", "above": 26000, "below": "@nifty.low" },
+        "zone": { "cue": "no-trade", "from": "@nifty.low", "to": 26000, "note": "Between today's low and 26,000: wait for a clean break" },
+        "footnote": "Observed price levels from real NSE data · Educational, not a buy/sell recommendation"
+      }
+    },
+    {
+      "type": "outro",
+      "narration": "Pre-market update at 8 AM. Follow so you don't miss it.",
+      "data": { "time": "8 AM", "headline": "Tomorrow's **pre-market**", "sub": "Global cues · what to watch", "cta": "FOLLOW" }
+    }
+  ],
+  "publishing": {
+    "title": "Nifty Below 26,000: Can It Win It Back? 📊 Levels for 2 Dec 2026 #Shorts",
+    "description": "Nifty slipped back below 26,000 to close at 25,893.25 (-0.98%), near the day's low. Here are the observed levels for Wednesday, 2 Dec.\n\n🔴 Resistance: 26,000 (round number) · 26,077.15 (today's high) · 26,150.55 (Monday's high)\n🟢 Support: 25,864.35 (today's low) · 25,800 (round number) · 25,729.65 (Monday's low)\n⬆️ Breakout above: 26,000\n⬇️ Breakdown below: 25,864.35\n🟡 No-trade zone: 25,864.35 – 26,000\n\n🔔 Pre-market update at 8 AM. Follow The Market Gossips for 3 updates every trading day.\n\nThese are observed price levels from real NSE data, for education only. Not investment advice or a buy/sell recommendation. We are not SEBI-registered advisers.\n\n#Nifty #NiftyLevels #SupportResistance #StockMarketIndia #TheMarketGossips #Shorts",
+    "instagram": "Nifty below 26,000: can it win it back? 📊\nLevels for Wed, 2 Dec\n\n🔴 Resistance: 26,000 · 26,077.15 · 26,150.55\n🟢 Support: 25,864.35 · 25,800 · 25,729.65\n⬆️ Breakout above 26,000\n⬇️ Breakdown below 25,864.35\n🟡 No-trade zone: 25,864.35 – 26,000\n\nPre-market update at 8 AM 🔔 Follow @themarketgossips\n\nObserved levels from NSE data · Educational only · Not investment advice · Not SEBI-registered\n\n#Nifty #NiftyLevels #StockMarketIndia #TheMarketGossips #Reels",
+    "hashtags": ["#Nifty", "#NiftyLevels", "#SupportResistance", "#StockMarketIndia", "#TheMarketGossips", "#Shorts"],
+    "status": "HOLD: levels format awaiting SEBI/legal review (compliance rule)"
+  }
+}

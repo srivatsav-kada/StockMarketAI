@@ -42,11 +42,30 @@ def moved(pct, live=False):
 
 
 VERSION = next((a.split("=", 1)[1].lower() for a in sys.argv if a.startswith("--version=")), "")
-V2_VOICE = {"engine": "kokoro", "voice": "am_michael", "speed": 1.0}
+V2_VOICE = {"engine": "edge", "voice": "en-IN-PrabhatNeural", "rate": "+14%", "trail": 0.12}  # owner's choice (CLAUDE.md)
 
 
-def build_v2_scenes(m, mood, headline, us_day, us_date, asia_live, date_str):
-    """V2: ~70-90 words, one comparison chart instead of tile grids, no number-reading marathons."""
+def crude_suspect(brent):
+    """Yahoo's BZ=F jumps to the next futures contract around month-end, and the % change is then
+    measured against the expired contract (1 Dec 2026: "-7.33%" when oil actually rose).
+    Returns a reason string if today's Brent bar looks like a rollover or a broken bar, else None."""
+    bars = brent.get("bars") or []
+    if len(bars) < 2:
+        return None
+    last, prev_close = bars[-1], bars[-2]["close"]
+    gap = (last["open"] / prev_close - 1) * 100
+    if abs(gap) > 3:
+        return f"bar opens {gap:+.1f}% from the prior close ({prev_close:.2f} -> {last['open']:.2f}), likely a futures rollover"
+    if not (last["low"] - 0.01 <= last["close"] <= last["high"] + 0.01):
+        return f"close {last['close']:.2f} is outside the bar's range {last['low']:.2f}-{last['high']:.2f}"
+    if abs(brent["change_pct"]) > 5:
+        return f"move of {brent['change_pct']:+.2f}% is unusually large"
+    return None
+
+
+def build_v2_scenes(m, mood, headline, us_day, us_date, asia_live, date_str, crude_bad=False):
+    """V2: ~70-90 words, one comparison chart instead of tile grids, no number-reading marathons.
+    crude_bad: Brent data failed crude_suspect(); crude is left out of narration and screen."""
     dow, ndq, spx, brent, usdinr = m["dow"], m["nasdaq"], m["sp500"], m["brent"], m["usdinr"]
     hook = {"positive": "Wall Street closed higher overnight.", "negative": "Wall Street closed in the red overnight.",
             "mixed": "Mixed signals from Wall Street overnight."}[mood]
@@ -71,20 +90,30 @@ def build_v2_scenes(m, mood, headline, us_day, us_date, asia_live, date_str):
         narr += f" Asia is {'higher' if m[k]['change_pct'] > 0 else 'lower'} this morning."
     scenes.append({"type": "movers", "narration": narr, "data": {"title": "Global **scoreboard**", "sub": "Overnight · % change", "items": items}})
 
-    crude_dir = "down" if brent["change_pct"] < 0 else "up"
     rupee = "firmer" if usdinr["change_pct"] < -0.05 else "weaker" if usdinr["change_pct"] > 0.05 else "steady"
-    scenes.append({"type": "globalGrid",
-                   "narration": f"Crude is {crude_dir} {abs(brent['change_pct']):.1f} percent near {brent['close']:.0f} dollars, and the rupee is {rupee} at {usdinr['close']:.2f}.",
-                   "data": {"title": "Crude **& rupee**", "groups": [
-                       {"label": "COMMODITIES", "items": [
-                           {"name": "Brent crude $", "value": "@brent.close", "pct": "@brent.change_pct", "cue": "Crude"},
-                           {"name": "Gold $", "value": "@gold.close", "pct": "@gold.change_pct", "decimals": 0, "cue": "dollars"}]},
-                       {"label": "CURRENCY", "items": [
-                           {"name": "USD/INR", "value": "@usdinr.close", "pct": "@usdinr.change_pct", "cue": "rupee"},
-                           {"name": "Dollar index", "value": "@dxy.close", "pct": "@dxy.change_pct", "cue": "at"}]}]}})
+    if crude_bad:
+        scenes.append({"type": "globalGrid",
+                       "narration": f"The rupee is {rupee} at {usdinr['close']:.2f} to the dollar.",
+                       "data": {"title": "Rupee **& dollar**", "groups": [
+                           {"label": "CURRENCY", "items": [
+                               {"name": "USD/INR", "value": "@usdinr.close", "pct": "@usdinr.change_pct", "cue": "rupee"},
+                               {"name": "Dollar index", "value": "@dxy.close", "pct": "@dxy.change_pct", "cue": "dollar"}]}]}})
+    else:
+        crude_dir = "down" if brent["change_pct"] < 0 else "up"
+        scenes.append({"type": "globalGrid",
+                       "narration": f"Crude is {crude_dir} {abs(brent['change_pct']):.1f} percent near {brent['close']:.0f} dollars, and the rupee is {rupee} at {usdinr['close']:.2f}.",
+                       "data": {"title": "Crude **& rupee**", "groups": [
+                           {"label": "COMMODITIES", "items": [
+                               {"name": "Brent crude $", "value": "@brent.close", "pct": "@brent.change_pct", "cue": "Crude"},
+                               {"name": "Gold $", "value": "@gold.close", "pct": "@gold.change_pct", "decimals": 0, "cue": "dollars"}]},
+                           {"label": "CURRENCY", "items": [
+                               {"name": "USD/INR", "value": "@usdinr.close", "pct": "@usdinr.change_pct", "cue": "rupee"},
+                               {"name": "Dollar index", "value": "@dxy.close", "pct": "@dxy.change_pct", "cue": "at"}]}]}})
 
     take, items2 = [], []
-    if brent["change_pct"] <= -0.3:
+    if crude_bad:
+        pass
+    elif brent["change_pct"] <= -0.3:
         take.append("For us, cheaper crude helps.")
         items2.append({"cue": "crude", "text": "Cheaper crude helps India", "detail": "India imports most of its oil"})
     elif brent["change_pct"] >= 0.3:
@@ -159,6 +188,9 @@ def main():
 
     # Macro
     brent, usdinr = m["brent"], m["usdinr"]
+    crude_issue = crude_suspect(brent)
+    if crude_issue:
+        preview.append(f"Brent data looks wrong ({crude_issue}); crude left out of the video. Check oil news before adding it back")
     rupee = "stronger" if usdinr["change_pct"] < -0.05 else "weaker" if usdinr["change_pct"] > 0.05 else "steady"
     crude_move = "flat" if abs(brent["change_pct"]) < 0.05 else f"{'up' if brent['change_pct'] > 0 else 'down'} {abs(brent['change_pct']):.1f} percent"
     narr = (f"Brent crude is near {brent['close']:.0f} dollars, {crude_move}, "
@@ -201,7 +233,7 @@ def main():
                    "data": {"time": "4:30 PM", "headline": "Closing bell **analysis**", "sub": "Why the market moved today", "cta": "FOLLOW FOR DAILY UPDATES"}})
 
     if VERSION == "v2":
-        scenes = build_v2_scenes(m, mood, headline, us_day, us_date, asia_live, date_str)
+        scenes = build_v2_scenes(m, mood, headline, us_day, us_date, asia_live, date_str, crude_bad=bool(crude_issue))
 
     status = "READY FOR HUMAN REVIEW (check GIFT Nifty manually before posting)"
     if preview:
@@ -225,6 +257,7 @@ def main():
     }
     if VERSION == "v2":
         script["voice"] = V2_VOICE
+        script["scene_gap"] = 0.12
         script["max_seconds"] = 45
         script["allowed_numbers"] = [500]
     out = (dd / VERSION.upper() if VERSION else dd) / "02_FINAL_SCRIPTS"

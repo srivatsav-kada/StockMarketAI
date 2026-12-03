@@ -2,6 +2,7 @@ import React from "react";
 import {
   AbsoluteFill,
   Audio,
+  Img,
   Sequence,
   interpolate,
   spring,
@@ -77,7 +78,11 @@ const Header: React.FC<{ props: ShortProps; accent: string; total: number }> = (
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <Logo accent={accent} size={44} />
+          {props.brand.logo ? (
+            <Img src={staticFile(props.brand.logo)} style={{ width: 72, height: 72, borderRadius: 36, boxShadow: `0 0 18px ${C.gold}55` }} />
+          ) : (
+            <Logo accent={accent} size={44} />
+          )}
           <span style={{ color: C.text, fontWeight: 900, fontSize: 36, letterSpacing: 2 }}>{props.brand.name}</span>
         </div>
         <span
@@ -109,7 +114,11 @@ const Header: React.FC<{ props: ShortProps; accent: string; total: number }> = (
           alignItems: "center",
         }}
       >
-        <span style={{ fontFamily: mono, fontWeight: 700, fontSize: 24, color: C.dim }}>{props.video.dateLabel}</span>
+        {/* date: big and bright with a "live" dot, so viewers see this is the latest update */}
+        <span style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <span style={{ width: 16, height: 16, borderRadius: 8, background: C.up, boxShadow: `0 0 ${8 + 10 * (0.5 + 0.5 * Math.sin(f / 6))}px ${C.up}` }} />
+          <span style={{ fontFamily: mono, fontWeight: 800, fontSize: 36, color: C.text, letterSpacing: 1 }}>{props.video.dateLabel}</span>
+        </span>
         <span style={{ fontFamily: inter, fontWeight: 600, fontSize: 22, color: C.faint }}>Educational · Not investment advice</span>
       </div>
     </>

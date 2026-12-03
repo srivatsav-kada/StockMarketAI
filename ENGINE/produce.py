@@ -19,6 +19,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from retention import cleanup
+
 import edge_tts
 from mutagen.mp3 import MP3
 
@@ -265,6 +267,8 @@ def build_srt(scenes):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     date_str, slot = args[0], args[1]
+    if "--keep-all" not in sys.argv:
+        cleanup(date_str)  # keep only this day + the previous production day (ENGINE/retention.py)
     skip_render = "--no-render" in sys.argv
     version = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--version=")), "")
     dd = day_dir(date_str)
@@ -366,7 +370,7 @@ def main():
     brand = script.get("brand", {})
     if version:
         b = json.loads((ROOT / "ENGINE" / "brand.json").read_text(encoding="utf-8-sig"))
-        brand = {"name": b["name"], "handle": b["handle"]}
+        brand = {"name": b["name"], "handle": b["handle"], "logo": b.get("logo")}
     props = {"brand": brand, "video": script["video"], "fps": FPS, "scenes": scenes}
     sb = base / "03_STORYBOARD"
     sb.mkdir(exist_ok=True)

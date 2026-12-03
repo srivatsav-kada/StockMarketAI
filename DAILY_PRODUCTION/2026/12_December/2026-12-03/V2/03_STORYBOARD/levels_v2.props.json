@@ -1,0 +1,639 @@
+{
+  "brand": {
+    "name": "THE MARKET GOSSIPS",
+    "handle": "@themarketgossips",
+    "logo": "brand/logo.png"
+  },
+  "video": {
+    "id": "levels",
+    "kicker": "LEVELS FOR FRI",
+    "accent": "levels",
+    "dateLabel": "THU \u00b7 03 DEC 2026"
+  },
+  "fps": 30,
+  "scenes": [
+    {
+      "type": "hook",
+      "durationInFrames": 203,
+      "audio": "runs/2026-12-03/levels_v2/scene01.wav",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.094,
+          "end": 0.214
+        },
+        {
+          "text": "RBI",
+          "start": 0.291,
+          "end": 0.85
+        },
+        {
+          "text": "decides",
+          "start": 0.85,
+          "end": 1.366
+        },
+        {
+          "text": "on",
+          "start": 1.432,
+          "end": 1.607
+        },
+        {
+          "text": "rates",
+          "start": 1.607,
+          "end": 1.958
+        },
+        {
+          "text": "tomorrow,",
+          "start": 1.958,
+          "end": 2.429
+        },
+        {
+          "text": "and",
+          "start": 2.66,
+          "end": 2.868
+        },
+        {
+          "text": "Nifty",
+          "start": 2.89,
+          "end": 3.339
+        },
+        {
+          "text": "is",
+          "start": 3.394,
+          "end": 3.581
+        },
+        {
+          "text": "boxed",
+          "start": 3.581,
+          "end": 3.899
+        },
+        {
+          "text": "in.",
+          "start": 3.943,
+          "end": 4.184
+        },
+        {
+          "text": "Here",
+          "start": 4.934,
+          "end": 5.208
+        },
+        {
+          "text": "are",
+          "start": 5.285,
+          "end": 5.493
+        },
+        {
+          "text": "the",
+          "start": 5.493,
+          "end": 5.614
+        },
+        {
+          "text": "levels",
+          "start": 5.614,
+          "end": 6.02
+        },
+        {
+          "text": "to",
+          "start": 6.053,
+          "end": 6.14
+        },
+        {
+          "text": "watch.",
+          "start": 6.14,
+          "end": 6.524
+        }
+      ],
+      "data": {
+        "headline": "RBI day: **Nifty boxed in**",
+        "label": "NIFTY 50 \u00b7 TODAY'S CLOSE",
+        "from": 25670.0,
+        "value": 25648.5,
+        "change": -21.5,
+        "changePct": -0.08
+      }
+    },
+    {
+      "type": "chart",
+      "durationInFrames": 225,
+      "audio": "runs/2026-12-03/levels_v2/scene02.wav",
+      "words": [
+        {
+          "text": "Today's",
+          "start": 0.094,
+          "end": 0.467
+        },
+        {
+          "text": "high",
+          "start": 0.467,
+          "end": 0.73
+        },
+        {
+          "text": "is",
+          "start": 0.785,
+          "end": 0.916
+        },
+        {
+          "text": "the",
+          "start": 0.916,
+          "end": 1.037
+        },
+        {
+          "text": "ceiling,",
+          "start": 1.037,
+          "end": 1.508
+        },
+        {
+          "text": "and",
+          "start": 1.695,
+          "end": 1.87
+        },
+        {
+          "text": "today's",
+          "start": 1.87,
+          "end": 2.309
+        },
+        {
+          "text": "low",
+          "start": 2.309,
+          "end": 2.605
+        },
+        {
+          "text": "is",
+          "start": 2.649,
+          "end": 2.78
+        },
+        {
+          "text": "the",
+          "start": 2.813,
+          "end": 2.923
+        },
+        {
+          "text": "floor.",
+          "start": 2.923,
+          "end": 3.274
+        },
+        {
+          "text": "Wednesday's",
+          "start": 4.057,
+          "end": 4.748
+        },
+        {
+          "text": "low",
+          "start": 4.748,
+          "end": 4.989
+        },
+        {
+          "text": "sits",
+          "start": 4.989,
+          "end": 5.307
+        },
+        {
+          "text": "just",
+          "start": 5.351,
+          "end": 5.669
+        },
+        {
+          "text": "above",
+          "start": 5.724,
+          "end": 6.064
+        },
+        {
+          "text": "that",
+          "start": 6.064,
+          "end": 6.316
+        },
+        {
+          "text": "floor.",
+          "start": 6.316,
+          "end": 6.656
+        }
+      ],
+      "data": {
+        "title": "**Nifty**: the map for Friday",
+        "close": 25648.5,
+        "change": -21.5,
+        "changePct": -0.08,
+        "bars": [
+          {
+            "date": "2026-11-17",
+            "open": 25277.3,
+            "high": 25501.35,
+            "low": 25267.3,
+            "close": 25387.4
+          },
+          {
+            "date": "2026-11-18",
+            "open": 25323.15,
+            "high": 25390.8,
+            "low": 25141.8,
+            "close": 25227.95
+          },
+          {
+            "date": "2026-11-19",
+            "open": 25186.8,
+            "high": 25514.3,
+            "low": 25104.8,
+            "close": 25514.3
+          },
+          {
+            "date": "2026-11-20",
+            "open": 25368.0,
+            "high": 25808.8,
+            "low": 25345.2,
+            "close": 25800.6
+          },
+          {
+            "date": "2026-11-23",
+            "open": 25929.15,
+            "high": 25992.6,
+            "low": 25343.85,
+            "close": 25349.65
+          },
+          {
+            "date": "2026-11-25",
+            "open": 25658.35,
+            "high": 25951.65,
+            "low": 25619.0,
+            "close": 25819.25
+          },
+          {
+            "date": "2026-11-26",
+            "open": 25873.2,
+            "high": 25974.95,
+            "low": 25733.5,
+            "close": 25884.5
+          },
+          {
+            "date": "2026-11-27",
+            "open": 25839.25,
+            "high": 25909.15,
+            "low": 25565.9,
+            "close": 25607.2
+          },
+          {
+            "date": "2026-11-30",
+            "open": 25785.7,
+            "high": 26150.55,
+            "low": 25729.65,
+            "close": 26150.55
+          },
+          {
+            "date": "2026-12-01",
+            "open": 26032.95,
+            "high": 26077.15,
+            "low": 25864.35,
+            "close": 25893.25
+          },
+          {
+            "date": "2026-12-02",
+            "open": 25800.7,
+            "high": 25813.85,
+            "low": 25536.8,
+            "close": 25670.0
+          },
+          {
+            "date": "2026-12-03",
+            "open": 25779.85,
+            "high": 25820.0,
+            "low": 25480.75,
+            "close": 25648.5
+          }
+        ],
+        "levels": [
+          {
+            "price": 25820.0,
+            "label": "TODAY'S HIGH",
+            "kind": "resistance",
+            "cue": "ceiling",
+            "at": 1.037
+          },
+          {
+            "price": 25536.8,
+            "label": "WEDNESDAY'S LOW",
+            "kind": "key",
+            "cue": "Wednesday's",
+            "at": 4.057
+          },
+          {
+            "price": 25480.75,
+            "label": "TODAY'S LOW",
+            "kind": "support",
+            "cue": "floor",
+            "labelBelow": true,
+            "at": 2.923
+          }
+        ]
+      }
+    },
+    {
+      "type": "tradePlan",
+      "durationInFrames": 555,
+      "audio": "runs/2026-12-03/levels_v2/scene03.wav",
+      "words": [
+        {
+          "text": "Tomorrow's",
+          "start": 0.094,
+          "end": 0.565
+        },
+        {
+          "text": "plan.",
+          "start": 0.565,
+          "end": 0.949
+        },
+        {
+          "text": "Resistance",
+          "start": 1.722,
+          "end": 2.27
+        },
+        {
+          "text": "on",
+          "start": 2.336,
+          "end": 2.522
+        },
+        {
+          "text": "top,",
+          "start": 2.522,
+          "end": 2.884
+        },
+        {
+          "text": "support",
+          "start": 3.059,
+          "end": 3.509
+        },
+        {
+          "text": "below.",
+          "start": 3.509,
+          "end": 3.871
+        },
+        {
+          "text": "Above",
+          "start": 4.66,
+          "end": 4.989
+        },
+        {
+          "text": "today's",
+          "start": 4.989,
+          "end": 5.428
+        },
+        {
+          "text": "high",
+          "start": 5.428,
+          "end": 5.691
+        },
+        {
+          "text": "is",
+          "start": 5.746,
+          "end": 5.888
+        },
+        {
+          "text": "a",
+          "start": 5.91,
+          "end": 5.965
+        },
+        {
+          "text": "breakout.",
+          "start": 5.965,
+          "end": 6.513
+        },
+        {
+          "text": "Below",
+          "start": 7.303,
+          "end": 7.577
+        },
+        {
+          "text": "today's",
+          "start": 7.599,
+          "end": 8.037
+        },
+        {
+          "text": "low",
+          "start": 8.037,
+          "end": 8.3
+        },
+        {
+          "text": "is",
+          "start": 8.344,
+          "end": 8.487
+        },
+        {
+          "text": "a",
+          "start": 8.52,
+          "end": 8.575
+        },
+        {
+          "text": "breakdown.",
+          "start": 8.575,
+          "end": 9.21
+        },
+        {
+          "text": "In",
+          "start": 9.978,
+          "end": 10.099
+        },
+        {
+          "text": "between",
+          "start": 10.11,
+          "end": 10.614
+        },
+        {
+          "text": "is",
+          "start": 10.68,
+          "end": 10.822
+        },
+        {
+          "text": "the",
+          "start": 10.844,
+          "end": 10.965
+        },
+        {
+          "text": "no-trade",
+          "start": 10.965,
+          "end": 11.447
+        },
+        {
+          "text": "zone.",
+          "start": 11.447,
+          "end": 11.875
+        },
+        {
+          "text": "With",
+          "start": 12.632,
+          "end": 12.818
+        },
+        {
+          "text": "the",
+          "start": 12.818,
+          "end": 12.95
+        },
+        {
+          "text": "RBI",
+          "start": 13.004,
+          "end": 13.542
+        },
+        {
+          "text": "decision",
+          "start": 13.542,
+          "end": 14.002
+        },
+        {
+          "text": "due,",
+          "start": 14.002,
+          "end": 14.265
+        },
+        {
+          "text": "it's",
+          "start": 14.594,
+          "end": 14.781
+        },
+        {
+          "text": "smarter",
+          "start": 14.825,
+          "end": 15.318
+        },
+        {
+          "text": "to",
+          "start": 15.318,
+          "end": 15.45
+        },
+        {
+          "text": "wait",
+          "start": 15.45,
+          "end": 15.768
+        },
+        {
+          "text": "for",
+          "start": 15.768,
+          "end": 15.998
+        },
+        {
+          "text": "a",
+          "start": 15.998,
+          "end": 16.031
+        },
+        {
+          "text": "clean",
+          "start": 16.042,
+          "end": 16.371
+        },
+        {
+          "text": "break.",
+          "start": 16.371,
+          "end": 16.732
+        }
+      ],
+      "data": {
+        "title": "Nifty plan \u00b7 **Fri 4 Dec**",
+        "sub": "Observed levels from today's session \u00b7 RBI policy day",
+        "resistance": {
+          "cue": "Resistance",
+          "items": [
+            {
+              "price": 26000,
+              "label": "Round number"
+            },
+            {
+              "price": 25820.0,
+              "label": "Today's high"
+            }
+          ],
+          "at": 1.722
+        },
+        "support": {
+          "cue": "support",
+          "items": [
+            {
+              "price": 25536.8,
+              "label": "Wednesday's low"
+            },
+            {
+              "price": 25500,
+              "label": "Round number"
+            },
+            {
+              "price": 25480.75,
+              "label": "Today's low"
+            }
+          ],
+          "at": 3.059
+        },
+        "triggers": {
+          "cue": "breakout",
+          "above": 25820.0,
+          "below": 25480.75,
+          "at": 5.965
+        },
+        "zone": {
+          "cue": "no-trade",
+          "from": 25480.75,
+          "to": 25820.0,
+          "note": "Between today's low and high: wait for a clean break after the RBI decision",
+          "at": 10.965
+        },
+        "footnote": "Observed price levels from real NSE data \u00b7 Educational, not a buy/sell recommendation"
+      }
+    },
+    {
+      "type": "outro",
+      "durationInFrames": 139,
+      "audio": "runs/2026-12-03/levels_v2/scene04.wav",
+      "words": [
+        {
+          "text": "Overnight",
+          "start": 0.094,
+          "end": 0.609
+        },
+        {
+          "text": "update",
+          "start": 0.664,
+          "end": 1.114
+        },
+        {
+          "text": "at",
+          "start": 1.179,
+          "end": 1.377
+        },
+        {
+          "text": "8 AM",
+          "start": 1.443,
+          "end": 2.144
+        },
+        {
+          "text": "Follow",
+          "start": 2.895,
+          "end": 3.213
+        },
+        {
+          "text": "so",
+          "start": 3.213,
+          "end": 3.465
+        },
+        {
+          "text": "you",
+          "start": 3.465,
+          "end": 3.607
+        },
+        {
+          "text": "don't",
+          "start": 3.607,
+          "end": 3.925
+        },
+        {
+          "text": "miss",
+          "start": 3.925,
+          "end": 4.178
+        },
+        {
+          "text": "it",
+          "start": 4.178,
+          "end": 4.364
+        }
+      ],
+      "data": {
+        "time": "8 AM",
+        "headline": "Tomorrow's **overnight cues**",
+        "sub": "Global cues \u00b7 what to watch",
+        "cta": "FOLLOW"
+      }
+    }
+  ]
+}

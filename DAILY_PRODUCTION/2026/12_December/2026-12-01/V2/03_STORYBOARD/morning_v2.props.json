@@ -1,0 +1,659 @@
+{
+  "brand": {
+    "name": "THE MARKET GOSSIPS",
+    "handle": "@themarketgossips",
+    "logo": "brand/logo.png"
+  },
+  "video": {
+    "id": "morning",
+    "kicker": "MORNING CUES",
+    "accent": "morning",
+    "dateLabel": "TUE \u00b7 01 DEC 2026"
+  },
+  "fps": 30,
+  "scenes": [
+    {
+      "type": "hook",
+      "durationInFrames": 241,
+      "audio": "runs/2026-12-01/morning_v2/scene01.wav",
+      "words": [
+        {
+          "text": "Crude",
+          "start": 0.094,
+          "end": 0.368
+        },
+        {
+          "text": "crashed",
+          "start": 0.379,
+          "end": 0.763
+        },
+        {
+          "text": "7.3",
+          "start": 0.818,
+          "end": 1.793
+        },
+        {
+          "text": "percent",
+          "start": 1.859,
+          "end": 2.232
+        },
+        {
+          "text": "overnight,",
+          "start": 2.309,
+          "end": 2.868
+        },
+        {
+          "text": "and",
+          "start": 3.208,
+          "end": 3.394
+        },
+        {
+          "text": "Wall Street",
+          "start": 3.394,
+          "end": 4.03
+        },
+        {
+          "text": "closed",
+          "start": 4.085,
+          "end": 4.403
+        },
+        {
+          "text": "higher",
+          "start": 4.403,
+          "end": 4.776
+        },
+        {
+          "text": "Here's",
+          "start": 5.57,
+          "end": 5.921
+        },
+        {
+          "text": "what",
+          "start": 5.965,
+          "end": 6.228
+        },
+        {
+          "text": "it",
+          "start": 6.239,
+          "end": 6.349
+        },
+        {
+          "text": "means",
+          "start": 6.36,
+          "end": 6.743
+        },
+        {
+          "text": "for",
+          "start": 6.765,
+          "end": 6.985
+        },
+        {
+          "text": "India",
+          "start": 7.061,
+          "end": 7.401
+        },
+        {
+          "text": "today",
+          "start": 7.412,
+          "end": 7.763
+        }
+      ],
+      "data": {
+        "headline": "Crude **crashes**, Wall Street **up**",
+        "label": "BRENT CRUDE \u00b7 $ PER BARREL",
+        "from": 95.44,
+        "value": 88.44,
+        "change": -7.0,
+        "changePct": -7.33,
+        "badge": "Overnight \u00b7 Monday 30 Nov"
+      }
+    },
+    {
+      "type": "movers",
+      "durationInFrames": 217,
+      "audio": "runs/2026-12-01/morning_v2/scene02.wav",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.094,
+          "end": 0.182
+        },
+        {
+          "text": "Nasdaq",
+          "start": 0.182,
+          "end": 0.686
+        },
+        {
+          "text": "led",
+          "start": 0.686,
+          "end": 0.982
+        },
+        {
+          "text": "the",
+          "start": 0.982,
+          "end": 1.125
+        },
+        {
+          "text": "gains.",
+          "start": 1.125,
+          "end": 1.563
+        },
+        {
+          "text": "Asia",
+          "start": 2.336,
+          "end": 2.697
+        },
+        {
+          "text": "is",
+          "start": 2.785,
+          "end": 2.961
+        },
+        {
+          "text": "mixed",
+          "start": 2.961,
+          "end": 3.268
+        },
+        {
+          "text": "this",
+          "start": 3.333,
+          "end": 3.575
+        },
+        {
+          "text": "morning,",
+          "start": 3.575,
+          "end": 4.024
+        },
+        {
+          "text": "with",
+          "start": 4.265,
+          "end": 4.474
+        },
+        {
+          "text": "Korea",
+          "start": 4.518,
+          "end": 4.846
+        },
+        {
+          "text": "strong",
+          "start": 4.846,
+          "end": 5.296
+        },
+        {
+          "text": "and",
+          "start": 5.373,
+          "end": 5.592
+        },
+        {
+          "text": "Hong",
+          "start": 5.592,
+          "end": 5.855
+        },
+        {
+          "text": "Kong",
+          "start": 5.877,
+          "end": 6.129
+        },
+        {
+          "text": "slightly",
+          "start": 6.129,
+          "end": 6.656
+        },
+        {
+          "text": "lower.",
+          "start": 6.656,
+          "end": 6.985
+        }
+      ],
+      "data": {
+        "title": "Global **scoreboard**",
+        "sub": "Overnight \u00b7 % change",
+        "items": [
+          {
+            "name": "Dow Jones",
+            "pct": 0.1
+          },
+          {
+            "name": "S&P 500",
+            "pct": 0.65
+          },
+          {
+            "name": "Nasdaq",
+            "pct": 1.45,
+            "cue": "Nasdaq",
+            "at": 0.182
+          },
+          {
+            "name": "Nikkei 225",
+            "pct": 0.58,
+            "cue": "Asia",
+            "at": 2.336
+          },
+          {
+            "name": "KOSPI",
+            "pct": 2.38,
+            "cue": "Korea",
+            "at": 4.518
+          },
+          {
+            "name": "Hang Seng",
+            "pct": -0.78,
+            "cue": "Hong",
+            "at": 5.592
+          }
+        ]
+      }
+    },
+    {
+      "type": "globalGrid",
+      "durationInFrames": 187,
+      "audio": "runs/2026-12-01/morning_v2/scene03.wav",
+      "words": [
+        {
+          "text": "Cheaper",
+          "start": 0.094,
+          "end": 0.412
+        },
+        {
+          "text": "oil",
+          "start": 0.5,
+          "end": 0.73
+        },
+        {
+          "text": "is",
+          "start": 0.796,
+          "end": 0.96
+        },
+        {
+          "text": "good",
+          "start": 0.96,
+          "end": 1.179
+        },
+        {
+          "text": "news",
+          "start": 1.179,
+          "end": 1.508
+        },
+        {
+          "text": "for",
+          "start": 1.508,
+          "end": 1.706
+        },
+        {
+          "text": "India,",
+          "start": 1.782,
+          "end": 2.144
+        },
+        {
+          "text": "which",
+          "start": 2.407,
+          "end": 2.638
+        },
+        {
+          "text": "imports",
+          "start": 2.693,
+          "end": 3.186
+        },
+        {
+          "text": "most",
+          "start": 3.219,
+          "end": 3.559
+        },
+        {
+          "text": "of",
+          "start": 3.581,
+          "end": 3.734
+        },
+        {
+          "text": "its",
+          "start": 3.734,
+          "end": 3.921
+        },
+        {
+          "text": "crude,",
+          "start": 3.932,
+          "end": 4.271
+        },
+        {
+          "text": "and",
+          "start": 4.513,
+          "end": 4.666
+        },
+        {
+          "text": "the",
+          "start": 4.666,
+          "end": 4.809
+        },
+        {
+          "text": "rupee",
+          "start": 4.809,
+          "end": 5.116
+        },
+        {
+          "text": "is",
+          "start": 5.182,
+          "end": 5.368
+        },
+        {
+          "text": "firmer",
+          "start": 5.379,
+          "end": 5.752
+        },
+        {
+          "text": "too.",
+          "start": 5.763,
+          "end": 5.971
+        }
+      ],
+      "data": {
+        "title": "Crude **& rupee**",
+        "groups": [
+          {
+            "label": "COMMODITIES",
+            "items": [
+              {
+                "name": "Brent crude $",
+                "value": 88.44,
+                "pct": -7.33,
+                "cue": "oil",
+                "at": 0.5
+              },
+              {
+                "name": "Gold $",
+                "value": 3629.8,
+                "pct": -0.27,
+                "decimals": 0,
+                "cue": "imports",
+                "at": 2.693
+              }
+            ]
+          },
+          {
+            "label": "CURRENCY",
+            "items": [
+              {
+                "name": "USD/INR",
+                "value": 92.29,
+                "pct": -0.75,
+                "cue": "rupee",
+                "at": 4.809
+              },
+              {
+                "name": "Dollar index",
+                "value": 104.38,
+                "pct": 0.36,
+                "cue": "firmer",
+                "at": 5.379
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "tradePlan",
+      "durationInFrames": 427,
+      "audio": "runs/2026-12-01/morning_v2/scene04.wav",
+      "words": [
+        {
+          "text": "Now,",
+          "start": 0.094,
+          "end": 0.39
+        },
+        {
+          "text": "Nifty",
+          "start": 0.565,
+          "end": 0.949
+        },
+        {
+          "text": "levels",
+          "start": 0.971,
+          "end": 1.289
+        },
+        {
+          "text": "to",
+          "start": 1.311,
+          "end": 1.388
+        },
+        {
+          "text": "watch.",
+          "start": 1.388,
+          "end": 1.782
+        },
+        {
+          "text": "Nifty",
+          "start": 2.544,
+          "end": 2.873
+        },
+        {
+          "text": "closed",
+          "start": 2.873,
+          "end": 3.257
+        },
+        {
+          "text": "right",
+          "start": 3.311,
+          "end": 3.607
+        },
+        {
+          "text": "at",
+          "start": 3.662,
+          "end": 3.86
+        },
+        {
+          "text": "its",
+          "start": 3.86,
+          "end": 4.057
+        },
+        {
+          "text": "high.",
+          "start": 4.057,
+          "end": 4.353
+        },
+        {
+          "text": "A",
+          "start": 5.099,
+          "end": 5.132
+        },
+        {
+          "text": "move",
+          "start": 5.132,
+          "end": 5.417
+        },
+        {
+          "text": "above",
+          "start": 5.45,
+          "end": 5.8
+        },
+        {
+          "text": "that",
+          "start": 5.8,
+          "end": 6.042
+        },
+        {
+          "text": "high",
+          "start": 6.042,
+          "end": 6.338
+        },
+        {
+          "text": "is",
+          "start": 6.393,
+          "end": 6.535
+        },
+        {
+          "text": "a",
+          "start": 6.557,
+          "end": 6.612
+        },
+        {
+          "text": "breakout.",
+          "start": 6.612,
+          "end": 7.171
+        },
+        {
+          "text": "Below",
+          "start": 7.961,
+          "end": 8.246
+        },
+        {
+          "text": "26,000",
+          "start": 8.246,
+          "end": 9.287
+        },
+        {
+          "text": "is",
+          "start": 9.331,
+          "end": 9.474
+        },
+        {
+          "text": "a",
+          "start": 9.485,
+          "end": 9.539
+        },
+        {
+          "text": "breakdown.",
+          "start": 9.539,
+          "end": 10.153
+        },
+        {
+          "text": "In",
+          "start": 10.91,
+          "end": 11.031
+        },
+        {
+          "text": "between,",
+          "start": 11.042,
+          "end": 11.557
+        },
+        {
+          "text": "it's",
+          "start": 11.776,
+          "end": 11.974
+        },
+        {
+          "text": "smarter",
+          "start": 12.018,
+          "end": 12.489
+        },
+        {
+          "text": "to",
+          "start": 12.489,
+          "end": 12.621
+        },
+        {
+          "text": "wait.",
+          "start": 12.621,
+          "end": 12.961
+        }
+      ],
+      "data": {
+        "title": "Nifty plan \u00b7 **Tue 1 Dec**",
+        "sub": "Observed levels from Monday's session",
+        "resistance": {
+          "cue": "Nifty",
+          "items": [
+            {
+              "price": 26200,
+              "label": "Round number"
+            },
+            {
+              "price": 26150.55,
+              "label": "Monday's high"
+            }
+          ],
+          "at": 0.565
+        },
+        "support": {
+          "cue": "levels",
+          "items": [
+            {
+              "price": 26000,
+              "label": "Old wall"
+            },
+            {
+              "price": 25729.65,
+              "label": "Monday's low"
+            }
+          ],
+          "at": 0.971
+        },
+        "triggers": {
+          "cue": "breakout",
+          "above": 26150.55,
+          "below": 26000,
+          "at": 6.612
+        },
+        "zone": {
+          "cue": "wait",
+          "from": 26000,
+          "to": 26150.55,
+          "note": "Between 26,000 and Monday's high: wait for a clean break",
+          "at": 12.621
+        },
+        "footnote": "Observed price levels from real NSE data \u00b7 Educational, not a buy/sell recommendation"
+      }
+    },
+    {
+      "type": "outro",
+      "durationInFrames": 147,
+      "audio": "runs/2026-12-01/morning_v2/scene05.wav",
+      "words": [
+        {
+          "text": "Closing",
+          "start": 0.094,
+          "end": 0.478
+        },
+        {
+          "text": "analysis",
+          "start": 0.511,
+          "end": 1.125
+        },
+        {
+          "text": "right",
+          "start": 1.179,
+          "end": 1.486
+        },
+        {
+          "text": "after",
+          "start": 1.552,
+          "end": 1.925
+        },
+        {
+          "text": "the",
+          "start": 1.925,
+          "end": 2.046
+        },
+        {
+          "text": "bell.",
+          "start": 2.046,
+          "end": 2.386
+        },
+        {
+          "text": "Follow",
+          "start": 3.103,
+          "end": 3.443
+        },
+        {
+          "text": "for",
+          "start": 3.443,
+          "end": 3.717
+        },
+        {
+          "text": "daily",
+          "start": 3.717,
+          "end": 4.035
+        },
+        {
+          "text": "updates.",
+          "start": 4.079,
+          "end": 4.638
+        }
+      ],
+      "data": {
+        "time": "4:30 PM",
+        "headline": "Closing bell **analysis**",
+        "sub": "Why the market moved today",
+        "cta": "FOLLOW FOR DAILY UPDATES"
+      }
+    }
+  ]
+}

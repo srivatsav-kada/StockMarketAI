@@ -1,7 +1,8 @@
 {
   "brand": {
     "name": "THE MARKET GOSSIPS",
-    "handle": "@themarketgossips"
+    "handle": "@themarketgossips",
+    "logo": "brand/logo.png"
   },
   "video": {
     "id": "closing",

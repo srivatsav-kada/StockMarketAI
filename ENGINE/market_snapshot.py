@@ -11,6 +11,8 @@ import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+from retention import cleanup
+
 import yfinance as yf
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -143,8 +145,11 @@ def summarize(bars):
 
 
 def main():
-    date_str = sys.argv[1] if len(sys.argv) > 1 else datetime.now(IST).strftime("%Y-%m-%d")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    date_str = args[0] if args else datetime.now(IST).strftime("%Y-%m-%d")
     d = datetime.strptime(date_str, "%Y-%m-%d")
+    if "--keep-all" not in sys.argv:
+        cleanup(date_str)  # keep only this day + the previous production day
     out_dir = ROOT / "DAILY_PRODUCTION" / str(d.year) / month_folder(d) / date_str / "01_RESEARCH_VALIDATION"
     out_dir.mkdir(parents=True, exist_ok=True)
 

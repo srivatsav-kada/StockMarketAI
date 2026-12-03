@@ -1,0 +1,96 @@
+{
+  "video": {
+    "id": "morning",
+    "kicker": "OVERNIGHT CUES",
+    "accent": "morning",
+    "dateLabel": "WED · 02 DEC 2026"
+  },
+  "snapshot": "market_snapshot.json",
+  "voice": { "engine": "edge", "voice": "en-IN-PrabhatNeural", "rate": "+14%", "trail": 0.12 },
+  "max_seconds": 45,
+  "scene_gap": 0.12,
+  "allowed_numbers": [2008, 5, 26000],
+  "scenes": [
+    {
+      "type": "hook",
+      "narration": "Wall Street just shook off its worst November since 2008, and tech led the way. Here's what it means for India.",
+      "data": {
+        "headline": "Wall Street **bounces back**",
+        "label": "NASDAQ COMPOSITE",
+        "from": "@nasdaq.prev_close",
+        "value": "@nasdaq.close",
+        "change": "@nasdaq.change",
+        "changePct": "@nasdaq.change_pct",
+        "badge": "US close · Tuesday 1 Dec"
+      }
+    },
+    {
+      "type": "movers",
+      "narration": "The Nasdaq led as chip and AI stocks rebounded. The S&P and the Dow rose too.",
+      "data": {
+        "title": "US **scoreboard**",
+        "sub": "Tuesday's close · % change",
+        "items": [
+          { "name": "Nasdaq", "pct": "@nasdaq.change_pct", "cue": "Nasdaq" },
+          { "name": "S&P 500", "pct": "@sp500.change_pct", "cue": "S&P" },
+          { "name": "Dow Jones", "pct": "@dow.change_pct", "cue": "Dow" }
+        ]
+      }
+    },
+    {
+      "type": "reasons",
+      "narration": "But watch three things today. US bond yields are back above 5 percent, oil prices rose, and the RBI's policy meeting begins, with the decision on Friday.",
+      "data": {
+        "title": "Three things to **watch**",
+        "items": [
+          { "cue": "yields", "text": "US 10-year yield above 5%", "detail": "5.05% at Tuesday's close, from 4.92%" },
+          { "cue": "oil", "text": "Oil prices rose", "detail": "Costlier crude is a worry for India (news reports)" },
+          { "cue": "RBI", "text": "RBI policy meeting begins", "detail": "Decision due Friday, 4 Dec" }
+        ]
+      }
+    },
+    {
+      "type": "tradePlan",
+      "hold": 1.0,
+      "narration": "For Nifty, a move back above 26,000 is a breakout. Below yesterday's low is a breakdown. In between, it's smarter to wait.",
+      "data": {
+        "title": "Nifty plan · **Wed 2 Dec**",
+        "sub": "Observed levels from Tuesday's session",
+        "resistance": {
+          "cue": "Nifty",
+          "items": [
+            { "price": "@nifty.high", "label": "Tuesday's high" },
+            { "price": 26000, "label": "Round number" }
+          ]
+        },
+        "support": {
+          "cue": "move",
+          "items": [
+            { "price": "@nifty.low", "label": "Tuesday's low" },
+            { "price": "@nifty.prev_low", "label": "Monday's low" }
+          ]
+        },
+        "triggers": { "cue": "breakout", "above": 26000, "below": "@nifty.low" },
+        "zone": { "cue": "wait", "from": "@nifty.low", "to": 26000, "note": "Between Tuesday's low and 26,000: wait for a clean break" },
+        "footnote": "Observed price levels from real NSE data · Educational, not a buy/sell recommendation"
+      }
+    },
+    {
+      "type": "outro",
+      "narration": "Closing analysis right after the bell. Follow for daily updates.",
+      "data": {
+        "time": "4:30 PM",
+        "headline": "Closing bell **analysis**",
+        "sub": "Why the market moved today",
+        "cta": "FOLLOW FOR DAILY UPDATES"
+      }
+    }
+  ],
+  "publishing": {
+    "title": "Wall Street Bounces Back, US Yields Top 5%: What It Means for Nifty ☀️ 2 Dec #Shorts",
+    "description": "Overnight: Wall Street shook off its worst November since 2008. Nasdaq +1.31%, S&P 500 +0.81%, Dow +0.22%, led by chip and AI stocks.\n\n⚠️ Watch today:\n📈 US 10-year yield back above 5% (5.05%)\n🛢️ Oil prices rose\n🏦 RBI policy meeting begins; decision on Friday, 4 Dec\n\n📊 Nifty levels (observed from Tuesday's session)\n🔴 Resistance: 26,000 (round number) · 26,077.15 (Tuesday's high)\n🟢 Support: 25,864.35 (Tuesday's low) · 25,729.65 (Monday's low)\n⬆️ Breakout above: 26,000\n⬇️ Breakdown below: 25,864.35\n🟡 No-trade zone: 25,864.35 – 26,000\n\n🔔 Closing bell analysis at 4:30 PM. Follow The Market Gossips for 3 updates every trading day.\n\nObserved price levels from real NSE data, for education only. Not investment advice or a buy/sell recommendation. We are not SEBI-registered advisers. Data via Yahoo Finance.\n\n#StockMarket #Nifty #WallStreet #GlobalMarkets #RBIPolicy #StockMarketIndia #TheMarketGossips #Shorts",
+    "instagram": "☀️ Overnight cues + Nifty levels · Wed 02 Dec\n\n🇺🇸 Wall Street bounces back after its worst November since 2008\nNasdaq +1.31% · S&P 500 +0.81% · Dow +0.22%\n\n⚠️ Watch today\n📈 US 10-year yield back above 5%\n🛢️ Oil prices up\n🏦 RBI policy meeting begins (decision Friday)\n\n📊 Nifty levels (observed)\n🔴 Resistance: 26,000 · 26,077.15\n🟢 Support: 25,864.35 · 25,729.65\n⬆️ Breakout above 26,000\n⬇️ Breakdown below 25,864.35\n\nClosing bell analysis at 4:30 PM 🔔 Follow @themarketgossips\n\nEducational only · Not investment advice · Not SEBI-registered\n\n#Nifty #StockMarketIndia #WallStreet #RBIPolicy #TheMarketGossips #Reels",
+    "hashtags": ["#StockMarket", "#Nifty", "#WallStreet", "#GlobalMarkets", "#RBIPolicy", "#StockMarketIndia", "#TheMarketGossips", "#Shorts"],
+    "status": "READY FOR HUMAN REVIEW: check GIFT Nifty before posting; includes Nifty plan card (observed levels only)"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "video": { "id": "levels", "kicker": "LEVELS FOR FRI", "accent": "levels", "dateLabel": "THU · 03 DEC 2026" },
+  "snapshot": "market_snapshot.json",
+  "voice": { "engine": "edge", "voice": "en-IN-PrabhatNeural", "rate": "+14%", "trail": 0.12 },
+  "max_seconds": 45,
+  "scene_gap": 0.12,
+  "allowed_numbers": [8],
+  "scenes": [
+    {
+      "type": "hook",
+      "narration": "The RBI decides on rates tomorrow, and Nifty is boxed in. Here are the levels to watch.",
+      "data": {
+        "headline": "RBI day: **Nifty boxed in**",
+        "label": "NIFTY 50 · TODAY'S CLOSE",
+        "from": "@nifty.prev_close",
+        "value": "@nifty.close",
+        "change": "@nifty.change",
+        "changePct": "@nifty.change_pct"
+      }
+    },
+    {
+      "type": "chart",
+      "hold": 0.6,
+      "narration": "Today's high is the ceiling, and today's low is the floor. Wednesday's low sits just above that floor.",
+      "data": {
+        "title": "**Nifty**: the map for Friday",
+        "close": "@nifty.close",
+        "change": "@nifty.change",
+        "changePct": "@nifty.change_pct",
+        "bars": "@nifty.bars[-12:]",
+        "levels": [
+          { "price": "@nifty.high", "label": "TODAY'S HIGH", "kind": "resistance", "cue": "ceiling" },
+          { "price": "@nifty.prev_low", "label": "WEDNESDAY'S LOW", "kind": "key", "cue": "Wednesday's" },
+          { "price": "@nifty.low", "label": "TODAY'S LOW", "kind": "support", "cue": "floor", "labelBelow": true }
+        ]
+      }
+    },
+    {
+      "type": "tradePlan",
+      "hold": 1.5,
+      "narration": "Tomorrow's plan. Resistance on top, support below. Above today's high is a breakout. Below today's low is a breakdown. In between is the no-trade zone. With the RBI decision due, it's smarter to wait for a clean break.",
+      "data": {
+        "title": "Nifty plan · **Fri 4 Dec**",
+        "sub": "Observed levels from today's session · RBI policy day",
+        "resistance": {
+          "cue": "Resistance",
+          "items": [
+            { "price": 26000, "label": "Round number" },
+            { "price": "@nifty.high", "label": "Today's high" }
+          ]
+        },
+        "support": {
+          "cue": "support",
+          "items": [
+            { "price": "@nifty.prev_low", "label": "Wednesday's low" },
+            { "price": 25500, "label": "Round number" },
+            { "price": "@nifty.low", "label": "Today's low" }
+          ]
+        },
+        "triggers": { "cue": "breakout", "above": "@nifty.high", "below": "@nifty.low" },
+        "zone": { "cue": "no-trade", "from": "@nifty.low", "to": "@nifty.high", "note": "Between today's low and high: wait for a clean break after the RBI decision" },
+        "footnote": "Observed price levels from real NSE data · Educational, not a buy/sell recommendation"
+      }
+    },
+    {
+      "type": "outro",
+      "narration": "Overnight update at 8 AM. Follow so you don't miss it.",
+      "data": { "time": "8 AM", "headline": "Tomorrow's **overnight cues**", "sub": "Global cues · what to watch", "cta": "FOLLOW" }
+    }
+  ],
+  "publishing": {
+    "title": "RBI Day: Nifty Boxed In 📊 Levels to Watch for 4 Dec 2026 #Shorts",
+    "description": "The RBI announces its policy decision tomorrow, and Nifty is boxed between today's high and low after swinging 300+ points and closing flat at 25,648.50 (-0.08%). Here are the observed levels for Friday, 4 Dec.\n\n🔴 Resistance: 25,820.00 (today's high) · 26,000 (round number)\n🟢 Support: 25,536.80 (Wednesday's low) · 25,500 (round number) · 25,480.75 (today's low)\n⬆️ Breakout above: 25,820.00\n⬇️ Breakdown below: 25,480.75\n🟡 No-trade zone: 25,480.75 – 25,820.00\n\nRBI policy days can bring sharp moves. These levels are a map, not a prediction.\n\n🔔 Overnight update at 8 AM. Follow The Market Gossips for daily updates.\n\nThese are observed price levels from real NSE data, for education only. Not investment advice or a buy/sell recommendation. We are not SEBI-registered advisers.\n\n#Nifty #NiftyLevels #RBIPolicy #SupportResistance #StockMarketIndia #TheMarketGossips #Shorts",
+    "instagram": "RBI day: Nifty boxed in 📊\nLevels for Fri, 4 Dec\n\n🔴 Resistance: 25,820.00 · 26,000\n🟢 Support: 25,536.80 · 25,500 · 25,480.75\n⬆️ Breakout above 25,820.00\n⬇️ Breakdown below 25,480.75\n🟡 No-trade zone: 25,480.75 – 25,820.00\n\nRBI days can move fast. A map, not a prediction 🗺️\n\nOvernight update at 8 AM 🔔 Follow @themarketgossips\n\nObserved levels from NSE data · Educational only · Not investment advice · Not SEBI-registered\n\n#Nifty #NiftyLevels #RBIPolicy #StockMarketIndia #TheMarketGossips #Reels",
+    "hashtags": ["#Nifty", "#NiftyLevels", "#RBIPolicy", "#SupportResistance", "#StockMarketIndia", "#TheMarketGossips", "#Shorts"],
+    "status": "HOLD: levels format awaiting SEBI/legal review (compliance rule)"
+  }
+}

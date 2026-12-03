@@ -9,7 +9,7 @@ export type Scene = {
 };
 
 export type ShortProps = {
-  brand: { name: string; handle: string };
+  brand: { name: string; handle: string; logo?: string }; // logo: path under /public
   video: { id: string; kicker: string; accent: string; dateLabel: string };
   fps: number;
   scenes: Scene[];

@@ -1,5 +1,7 @@
 {
   "name": "THE MARKET GOSSIPS",
   "spoken": "The Market Gossips",
-  "handle": "@themarketgossips"
+  "handle": "@themarketgossips",
+  "logo": "brand/logo.png",
+  "logo_master": "ASSETS/brand/the_market_gossips_logo_master.png"
 }

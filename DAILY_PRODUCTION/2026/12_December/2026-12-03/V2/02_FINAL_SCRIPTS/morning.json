@@ -1,0 +1,88 @@
+{
+  "video": { "id": "morning", "kicker": "OVERNIGHT CUES", "accent": "morning", "dateLabel": "THU · 03 DEC 2026" },
+  "snapshot": "market_snapshot.json",
+  "voice": { "engine": "edge", "voice": "en-IN-PrabhatNeural", "rate": "+14%", "trail": 0.12 },
+  "max_seconds": 45,
+  "scene_gap": 0.12,
+  "allowed_numbers": [5],
+  "scenes": [
+    {
+      "type": "hook",
+      "narration": "Wall Street split overnight. The Dow rose for a seventh straight day, but chip stocks dragged the Nasdaq lower.",
+      "data": {
+        "headline": "Wall Street **splits**",
+        "label": "DOW JONES",
+        "from": "@dow.prev_close",
+        "value": "@dow.close",
+        "change": "@dow.change",
+        "changePct": "@dow.change_pct",
+        "badge": "US close · Wednesday 2 Dec"
+      }
+    },
+    {
+      "type": "movers",
+      "narration": "In Asia this morning, Japan and Korea are higher, while Hong Kong is slightly lower.",
+      "data": {
+        "title": "Global **scoreboard**",
+        "sub": "Overnight + Asia this morning · % change",
+        "items": [
+          { "name": "Dow Jones", "pct": "@dow.change_pct" },
+          { "name": "S&P 500", "pct": "@sp500.change_pct" },
+          { "name": "Nasdaq", "pct": "@nasdaq.change_pct" },
+          { "name": "Nikkei 225", "pct": "@nikkei.change_pct", "cue": "Japan" },
+          { "name": "KOSPI", "pct": "@kospi.change_pct", "cue": "Korea" },
+          { "name": "Hang Seng", "pct": "@hangseng.change_pct", "cue": "Hong" }
+        ]
+      }
+    },
+    {
+      "type": "reasons",
+      "narration": "Watch two things today. US bond yields are still above 5 percent, and the RBI decision is due tomorrow.",
+      "data": {
+        "title": "Two things to **watch**",
+        "items": [
+          { "cue": "yields", "text": "US 10-year yield above 5%", "detail": "5.08% at Wednesday's close" },
+          { "cue": "RBI", "text": "RBI policy decision tomorrow", "detail": "Announcement due Friday, 4 Dec" }
+        ]
+      }
+    },
+    {
+      "type": "tradePlan",
+      "hold": 1.0,
+      "narration": "Nifty has fallen two days in a row. Above yesterday's high is a breakout. Below yesterday's low is a breakdown. In between, it's smarter to wait.",
+      "data": {
+        "title": "Nifty plan · **Thu 3 Dec**",
+        "sub": "Observed levels from Wednesday's session",
+        "resistance": {
+          "cue": "Nifty",
+          "items": [
+            { "price": "@nifty.prev_low", "label": "Tuesday's low" },
+            { "price": "@nifty.high", "label": "Wednesday's high" }
+          ]
+        },
+        "support": {
+          "cue": "fallen",
+          "items": [
+            { "price": "@nifty.low", "label": "Wednesday's low" },
+            { "price": 25500, "label": "Round number" }
+          ]
+        },
+        "triggers": { "cue": "breakout", "above": "@nifty.high", "below": "@nifty.low" },
+        "zone": { "cue": "wait", "from": "@nifty.low", "to": "@nifty.high", "note": "Between Wednesday's low and high: wait for a clean break" },
+        "footnote": "Observed price levels from real NSE data · Educational, not a buy/sell recommendation"
+      }
+    },
+    {
+      "type": "outro",
+      "narration": "Closing analysis right after the bell. Follow for daily updates.",
+      "data": { "time": "4:30 PM", "headline": "Closing bell **analysis**", "sub": "Why the market moved today", "cta": "FOLLOW FOR DAILY UPDATES" }
+    }
+  ],
+  "publishing": {
+    "title": "Wall Street Splits, Asia Up: Nifty Cues + Levels for Today ☀️ 3 Dec #Shorts",
+    "description": "Overnight: Wall Street split. The Dow rose for a seventh straight day (+0.63%), the S&P 500 was flat (-0.04%), and the Nasdaq fell 0.45% as chip stocks slipped.\n\n🌏 Asia this morning: Nikkei +1.38% · KOSPI +2.38% · Hang Seng -0.54%\n\n⚠️ Watch today:\n📈 US 10-year yield still above 5% (5.08%)\n🏦 RBI policy decision tomorrow, Friday 4 Dec\n\n📊 Nifty levels (observed from Wednesday's session)\n🔴 Resistance: 25,813.85 (Wednesday's high) · 25,864.35 (Tuesday's low)\n🟢 Support: 25,536.80 (Wednesday's low) · 25,500 (round number)\n⬆️ Breakout above: 25,813.85\n⬇️ Breakdown below: 25,536.80\n🟡 No-trade zone: 25,536.80 – 25,813.85\n\n🔔 Closing bell analysis at 4:30 PM. Follow The Market Gossips for daily updates.\n\nObserved price levels from real NSE data, for education only. Not investment advice or a buy/sell recommendation. We are not SEBI-registered advisers. Data via Yahoo Finance.\n\n#StockMarket #Nifty #WallStreet #GlobalMarkets #RBIPolicy #StockMarketIndia #TheMarketGossips #Shorts",
+    "instagram": "☀️ Overnight cues + Nifty levels · Thu 03 Dec\n\n🇺🇸 Wall Street splits\nDow +0.63% (7th straight gain) · S&P 500 -0.04% · Nasdaq -0.45%\n\n🌏 Asia this morning\nNikkei +1.38% · KOSPI +2.38% · Hang Seng -0.54%\n\n⚠️ Watch today\n📈 US 10-year yield still above 5%\n🏦 RBI decision tomorrow\n\n📊 Nifty levels (observed)\n🔴 Resistance: 25,813.85 · 25,864.35\n🟢 Support: 25,536.80 · 25,500\n⬆️ Breakout above 25,813.85\n⬇️ Breakdown below 25,536.80\n🟡 No-trade zone: 25,536.80 – 25,813.85\n\nClosing bell analysis at 4:30 PM 🔔 Follow @themarketgossips\n\nEducational only · Not investment advice · Not SEBI-registered\n\n#Nifty #StockMarketIndia #WallStreet #RBIPolicy #TheMarketGossips #Reels",
+    "hashtags": ["#StockMarket", "#Nifty", "#WallStreet", "#GlobalMarkets", "#RBIPolicy", "#StockMarketIndia", "#TheMarketGossips", "#Shorts"],
+    "status": "READY FOR HUMAN REVIEW: check GIFT Nifty before posting; includes Nifty plan card (observed levels only)"
+  }
+}

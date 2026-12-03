@@ -1,8 +1,8 @@
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from "remotion";
+import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 import { C, L, chgStr, fmt, inter, mono, pctStr, tone } from "./theme";
 
-type SceneProps = { data: any; accent: string; frames: number; brand?: { name: string; handle: string } };
+type SceneProps = { data: any; accent: string; frames: number; brand?: { name: string; handle: string; logo?: string } };
 
 const TOP = 250; // V1 scenes (candles, ladder) only
 const LEFT = L.side;
@@ -142,6 +142,9 @@ const Spark: React.FC<{ values: number[]; color: string; w: number; h: number; p
     </svg>
   );
 };
+
+/** price level: round numbers without decimals (26,000), others with two (25,909.15) */
+const fmtLevel = (p: number) => fmt(p, Number.isInteger(p) ? 0 : 2);
 
 const card: React.CSSProperties = { background: "rgba(255,255,255,0.045)", border: `2px solid ${C.panelBorder}`, borderRadius: 22 };
 
@@ -451,6 +454,26 @@ const Outro: React.FC<SceneProps> = ({ data, accent, brand }) => {
   const a = useSpring(0, 12);
   const b = useSpring(14, 12);
   const glow = 0.5 + 0.5 * Math.sin(f / 6);
+  if (brand?.logo) {
+    // channel logo as the closing image; the time box (next-slot teaser) sits under it
+    return (
+      <div style={{ position: "absolute", top: 700, left: LEFT, right: RIGHT, display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <Img src={staticFile(brand.logo)} style={{ width: data.time ? 300 : 380, height: data.time ? 300 : 380, borderRadius: "50%", opacity: a, transform: `scale(${0.8 + 0.2 * a})`,
+          boxShadow: `0 0 ${30 + glow * 40}px ${C.gold}55` }} />
+        {data.time ? (
+          <div style={{ marginTop: 34, opacity: b, fontFamily: mono, fontWeight: 800, fontSize: 76, color: accent, border: `5px solid ${accent}`, borderRadius: 26, padding: "4px 36px", boxShadow: `0 0 ${20 + glow * 30}px ${accent}55` }}>
+            {data.time}
+          </div>
+        ) : null}
+        {data.sub ? <div style={{ marginTop: 24, opacity: b, fontFamily: inter, fontWeight: 600, fontSize: 32, color: C.dim }}>{data.sub}</div> : null}
+        {data.cta ? (
+          <div style={{ marginTop: 40, opacity: b, transform: `translateY(${(1 - b) * 30}px)` }}>
+            <span style={{ fontFamily: inter, fontWeight: 900, fontSize: 38, letterSpacing: 2, color: C.bg, background: accent, padding: "18px 46px", borderRadius: 60, boxShadow: `0 0 ${20 + glow * 30}px ${accent}66` }}>{data.cta}</span>
+          </div>
+        ) : null}
+      </div>
+    );
+  }
   return (
     <>
       <div style={{ position: "absolute", top: 760, left: LEFT, right: RIGHT, textAlign: "center", opacity: a, transform: `scale(${0.85 + 0.15 * a})` }}>
@@ -646,7 +669,7 @@ const TradePlan: React.FC<SceneProps> = ({ data, accent }) => {
   const trigger = (label: string, price: number, col: string, arrow: string) => (
     <div style={{ flex: 1, opacity: t, transform: `scale(${0.9 + 0.1 * t})`, background: `${col}1A`, border: `2px solid ${col}88`, borderRadius: 20, padding: "10px 20px" }}>
       <div style={{ fontFamily: inter, fontWeight: 900, fontSize: 23, letterSpacing: 2, color: col }}>{arrow} {label}</div>
-      <div style={{ fontFamily: mono, fontWeight: 800, fontSize: 42, color: C.text }}>{fmt(price)}</div>
+      <div style={{ fontFamily: mono, fontWeight: 800, fontSize: 42, color: C.text }}>{fmtLevel(price)}</div>
     </div>
   );
   return (
@@ -664,7 +687,7 @@ const TradePlan: React.FC<SceneProps> = ({ data, accent }) => {
           boxShadow: `0 0 ${12 + zPulse * 22}px ${C.gold}44` }}>
           <div style={{ fontFamily: inter, fontWeight: 900, fontSize: 28, letterSpacing: 5, color: C.gold }}>NO-TRADE ZONE</div>
           <div style={{ fontFamily: mono, fontWeight: 800, fontSize: 52, color: C.text, margin: "2px 0" }}>
-            {fmt(data.zone.from)} – {fmt(data.zone.to)}
+            {fmtLevel(data.zone.from)} – {fmtLevel(data.zone.to)}
           </div>
           <div style={{ fontFamily: inter, fontWeight: 700, fontSize: 23, color: C.dim }}>{data.zone.note}</div>
         </div>

@@ -1,0 +1,92 @@
+{
+  "video": { "id": "closing", "kicker": "CLOSING BELL", "accent": "closing", "dateLabel": "TUE · 01 DEC 2026" },
+  "snapshot": "market_snapshot.json",
+  "voice": { "engine": "edge", "voice": "en-IN-PrabhatNeural", "rate": "+14%", "trail": 0.12 },
+  "max_seconds": 45,
+  "scene_gap": 0.12,
+  "allowed_numbers": [26000, 8],
+  "scenes": [
+    {
+      "type": "hook",
+      "narration": "Nifty gave up 26,000 just one day after breaking above it.",
+      "data": {
+        "headline": "Nifty **slips below 26,000**",
+        "label": "NIFTY 50 · TODAY'S CLOSE",
+        "from": "@nifty.prev_close",
+        "value": "@nifty.close",
+        "change": "@nifty.change",
+        "changePct": "@nifty.change_pct"
+      }
+    },
+    {
+      "type": "indexCards",
+      "narration": "Down 257 points, almost a full percent. Sensex and Bank Nifty slipped too.",
+      "data": {
+        "title": "Closing **scorecard**",
+        "items": [
+          { "name": "NIFTY 50", "cue": "Down", "close": "@nifty.close", "change": "@nifty.change", "changePct": "@nifty.change_pct", "spark": "@nifty.closes[-10:]" },
+          { "name": "SENSEX", "cue": "Sensex", "close": "@sensex.close", "change": "@sensex.change", "changePct": "@sensex.change_pct", "spark": "@sensex.closes[-10:]" },
+          { "name": "BANK NIFTY", "cue": "Bank", "close": "@banknifty.close", "change": "@banknifty.change", "changePct": "@banknifty.change_pct", "spark": "@banknifty.closes[-10:]" }
+        ]
+      }
+    },
+    {
+      "type": "chart",
+      "narration": "It opened lower, and sellers kept pressing all session, so it closed near the day's low.",
+      "data": {
+        "title": "Back **under the wall**",
+        "close": "@nifty.close",
+        "change": "@nifty.change",
+        "changePct": "@nifty.change_pct",
+        "bars": "@nifty.bars[-12:]",
+        "levels": [
+          { "price": 26000, "label": "26,000 WALL", "kind": "key", "cue": "opened" },
+          { "price": "@nifty.low", "label": "TODAY'S LOW", "kind": "support", "cue": "low", "labelBelow": true }
+        ]
+      }
+    },
+    {
+      "type": "movers",
+      "narration": "Among the heavyweights, SBI, ICICI Bank and Airtel fell the most, while Kotak and Axis Bank bucked the trend.",
+      "data": {
+        "title": "Big names **split**",
+        "items": [
+          { "name": "SBI", "cue": "SBI", "pct": "@SBI.change_pct" },
+          { "name": "ICICI Bank", "cue": "ICICI", "pct": "@ICICI Bank.change_pct" },
+          { "name": "Bharti Airtel", "cue": "Airtel", "pct": "@Bharti Airtel.change_pct" },
+          { "name": "L&T", "cue": "most", "pct": "@L&T.change_pct" },
+          { "name": "Axis Bank", "cue": "Axis", "pct": "@Axis Bank.change_pct" },
+          { "name": "Kotak Bank", "cue": "Kotak", "pct": "@Kotak Bank.change_pct" }
+        ]
+      }
+    },
+    {
+      "type": "reasons",
+      "narration": "Why? Profit-booking after Monday's big rally, and caution before Friday's RBI policy decision.",
+      "data": {
+        "title": "Why it **slipped**",
+        "items": [
+          { "cue": "Profit", "text": "Profit-booking", "detail": "After Monday's 2% rally (news reports)" },
+          { "cue": "RBI", "text": "RBI policy on Friday", "detail": "Decision due 4 Dec · traders cautious" }
+        ]
+      }
+    },
+    {
+      "type": "outro",
+      "narration": "Tomorrow's levels are coming up at 8. Follow so you don't miss them.",
+      "data": {
+        "time": "8 PM",
+        "headline": "Tomorrow's **levels**",
+        "sub": "Support · resistance · no-trade zone",
+        "cta": "FOLLOW"
+      }
+    }
+  ],
+  "publishing": {
+    "title": "Nifty Slips Below 26,000 📉 Sensex -538 | Closing Bell 1 Dec 2026 #Shorts",
+    "description": "One day after breaking 26,000, Nifty slipped back below it.\n\n📉 Nifty 50: 25,893.25 (-257.30, -0.98%)\n📉 Sensex: 84,483.08 (-537.94, -0.63%)\n📉 Bank Nifty: 64,168.05 (-0.96%)\n\nAmong heavyweights: SBI -2.47%, ICICI Bank -2.32%, Bharti Airtel -2.28%. Kotak Bank +1.59% and Axis Bank +1.39% bucked the trend.\n\nWhy: profit-booking after Monday's 2% rally and caution ahead of the RBI policy decision on Friday, 4 Dec (news reports).\n\n🔔 Tomorrow's levels at 8 PM. Follow The Market Gossips for 3 updates every trading day.\n\nEducational content only. Not investment advice or a buy/sell recommendation. Data: NSE/BSE via Yahoo Finance.\n\n#Nifty #Sensex #BankNifty #StockMarketIndia #ClosingBell #TheMarketGossips #Shorts",
+    "instagram": "Nifty slips back below 26,000 📉\n\n🔻 Nifty -0.98% · 25,893.25\n🔻 Sensex -538\n🔻 Bank Nifty -0.96%\n🏦 SBI -2.47% · ICICI Bank -2.32%\n✅ Kotak +1.59% · Axis +1.39%\n\nWhy: profit-booking after Monday's rally + caution before Friday's RBI policy\n\nTomorrow's levels at 8 PM 🔔 Follow @themarketgossips\nEducational only · Not investment advice\n\n#Nifty #Sensex #StockMarketIndia #ClosingBell #TheMarketGossips #Reels",
+    "hashtags": ["#Nifty", "#Sensex", "#BankNifty", "#StockMarketIndia", "#ClosingBell", "#TheMarketGossips", "#Shorts"],
+    "status": "READY FOR HUMAN REVIEW"
+  }
+}
