@@ -7,7 +7,8 @@ still there) and delete every older day folder. Nothing is archived.
 Safety:
 - Runs only when the date being produced is the newest one, so re-making an old date
   never deletes newer work.
-- Only touches DAILY_PRODUCTION/<yyyy>/<mm_Month>/<yyyy-mm-dd>/ folders. DATA_CACHE is never
+- Only touches DAILY_PRODUCTION/<yyyy>/<mm_Month>/<yyyy-mm-dd>/ folders and the renderer's voice
+  copies in VIDEO_ENGINE/public/runs/<yyyy-mm-dd>/. DATA_CACHE is never
   touched (it keeps every price bar, so old snapshots aren't needed).
 - A folder that can't be deleted (e.g. a video open in a player) is reported and skipped;
   it never stops production.
@@ -22,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROD = ROOT / "DAILY_PRODUCTION"
+RUNS = ROOT / "VIDEO_ENGINE" / "public" / "runs"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 KEEP_DAYS = 2
 
@@ -40,6 +42,10 @@ def cleanup(current_date: str, keep: int = KEEP_DAYS, dry_run: bool = False) -> 
         print(f"Cleanup skipped: {current_date} is older than existing day(s) {', '.join(newer)}")
         return []
     keep_set = set(sorted(set(folders) | {current_date}, reverse=True)[:keep])
+    if not dry_run:  # the renderer's copies of old voice clips (VIDEO_ENGINE/public/runs/<date>)
+        for run in (RUNS.iterdir() if RUNS.exists() else []):
+            if run.is_dir() and DATE_RE.match(run.name) and run.name not in keep_set:
+                shutil.rmtree(run, ignore_errors=True)
     doomed = sorted(d for d in folders if d not in keep_set)
     if not doomed:
         return []

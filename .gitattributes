@@ -1,0 +1,4 @@
+# Server files must keep Linux line endings (CRLF breaks bash and cron)
+*.sh text eol=lf
+deploy/* text eol=lf
+*.py text eol=lf

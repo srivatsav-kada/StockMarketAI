@@ -12,9 +12,17 @@ English-language YouTube Shorts + Instagram Reels about the Indian stock market.
 
 | Slot | Publish (IST) | Accent | Content |
 |---|---|---|---|
-| `closing` | ~4:30 PM | blue | What moved today and why; teaser for 8 PM |
+| `closing` | 6:00 PM | blue | What moved today and why; teaser for 8 PM |
 | `levels` | 8:00 PM | amber | Observed levels to watch for next session (see compliance) |
-| `morning` | 8:00 AM | teal | US close, Asia open, crude, rupee, what it means for India |
+| `morning` | 7:30 AM | teal | US close, Asia open, crude, rupee, what it means for India |
+
+## Server automation (owner decision, 4 Dec 2026)
+The AWS server (Ubuntu, `ssh gossips`, repo at `~/StockMarketAI`) makes and posts all three videos with no human approval. `deploy/crontab.txt` runs `ENGINE/daily.py`, Mon–Fri, skipping NSE holidays:
+- `make <slot>` (morning 6:15, closing 4:10 PM, levels 5:00 PM; one retry each) runs headless `claude -p "/produce <slot> <date> unattended"` (see `.claude/commands/produce.md`), then renders.
+- `post <slot>` (7:30 AM, 6:00 PM, 8:00 PM) runs `publish.py --approve --override-status`.
+- Claude is denied `publish.py` during production; only the scheduled post step posts.
+- Logs: `logs/<date>_<slot>.log`. Check a day with `python ENGINE/daily.py status`.
+- Setup and update: `bash deploy/setup_server.sh`. Secrets (`.env`, `SECRETS/`) are copied from the laptop by hand and never committed. The repo is public.
 
 ## Daily commands
 ```
@@ -33,8 +41,9 @@ Outputs land in `DAILY_PRODUCTION/<yyyy>/<mm_Month>/<date>/` (e.g. `2026/11_Nove
    - Visual data uses references like `"@nifty.close"`, `"@nifty.bars[-10:]"`, `"@banknifty.closes[-3]"`, `"@HDFC Bank.change_pct"`, so on-screen numbers always come from the snapshot.
    - `"cue": "word"` on any item makes it appear when that word is spoken.
 3. `ENGINE/produce.py <date> <slot> --version=v2 [--no-render]`: number check â†’ voice from the script's `voice` block (Kokoro by default in V2) with word timings â†’ loudness normalise â†’ 45 s gate â†’ `V2/03_STORYBOARD/<slot>_v2.props.json`, `07_SUBTITLES/`, `09_QUALITY_REPORT/<slot>_v2_quality.md`, `10_PUBLISHING/` â†’ Remotion render to `V2/08_RENDERED_VIDEOS/<slot>_v2.mp4`. Without `--version` it runs the old V1 path (Edge voice, no gate). Don't use that path.
-4. `VIDEO_ENGINE/` is the Remotion project. `src/scenes.tsx` holds the scene types: hook, indexCards, chart (V2 candlesticks), movers, reasons, globalGrid, outro. Candles and ladder are V1 only.
-5. **Layout** (`L` in `src/theme.ts`, modelled on an owner-supplied reference reel, 27 Nov 2026): header (brand + topic chip) at y≈200, clear of the platform top icons, with a thin progress line and a date/disclaimer row under it. The **sentence being spoken is the big headline** (y 372–672; hook scenes use large left-aligned "hero" text), The whole sentence shows at once and the word being spoken gets a filled accent box (owner's preference). The scene title's `**accent**` words and numbers are coloured. All data sits in **one fixed card** (y 700–1440) that persists across consecutive data scenes. Below y 1440 stays empty for the platforms' username/caption overlay. One layout for both platforms, no separate versions.
+4. **Posting:** `ENGINE/publish.py <date> <slot>` previews; add `--approve` (after a human has watched the video) to post to YouTube (`social/youtube.py`, Data API v3) and Instagram (`social/instagram.py`, Graph API Reels). The text posted is exactly the reviewed `10_PUBLISHING/<slot>_v2.md`. It refuses HOLD/PREVIEW statuses unless `--override-status`, logs each post to `<slot>_v2_posted.json` so re-runs never double-post, and posts the pinned-comment text as a comment (pin by hand; neither API can pin). Credentials live in `SECRETS/` (YouTube OAuth client + token) and `.env` (`IG_USER_ID`, `IG_ACCESS_TOKEN`), both git-ignored. One-time YouTube login: `python ENGINE/publish.py youtube-auth`.
+5. `VIDEO_ENGINE/` is the Remotion project. `src/scenes.tsx` holds the scene types: hook, indexCards, chart (V2 candlesticks), movers, reasons, globalGrid, outro. Candles and ladder are V1 only.
+6. **Layout** (`L` in `src/theme.ts`, modelled on an owner-supplied reference reel, 27 Nov 2026): header (brand + topic chip) at y≈200, clear of the platform top icons, with a thin progress line and a date/disclaimer row under it. The **sentence being spoken is the big headline** (y 372–672; hook scenes use large left-aligned "hero" text), The whole sentence shows at once and the word being spoken gets a filled accent box (owner's preference). The scene title's `**accent**` words and numbers are coloured. All data sits in **one fixed card** (y 700–1440) that persists across consecutive data scenes. Below y 1440 stays empty for the platforms' username/caption overlay. One layout for both platforms, no separate versions.
 
 Python: `.venv\Scripts\python.exe`. Node 18 works with Remotion 4.0.290; Remotion bundles its own FFmpeg (`npx remotion ffmpeg ...`).
 
@@ -42,10 +51,10 @@ Python: `.venv\Scripts\python.exe`. Node 18 works with Remotion 4.0.290; Remotio
 - **Every spoken number must pass the number check** (`09_QUALITY_REPORT`). Context numbers (round levels like 26,000) go in `allowed_numbers`. Never invent or "estimate" a market figure.
 - Other creators' videos (Telugu Trader Shyam etc.) are inputs only: never copy their script, and never publish their levels/targets as ours. Where data disagrees with a source, the data wins; note the disagreement in the research log.
 - Claims about *why* the market moved must be supported by data or a cited news source. If neither, leave it out.
-- **Compliance:** owner/creators are not confirmed SEBI-registered. `levels` videos show only observed prices (session/prior high-low, round numbers, prior close). No targets, entries, stop-loss prices or buy/sell calls. Every `levels` video stays on HOLD until SEBI/legal review clears the format.
+- **Compliance:** owner/creators are not confirmed SEBI-registered. `levels` videos show only observed prices (session/prior high-low, round numbers, prior close). No targets, entries, stop-loss prices or buy/sell calls. `levels` videos are still marked HOLD (SEBI/legal review not done), but the owner decided on 4 Dec 2026 to post them anyway, so these wording rules are the only safeguard.
 - Keep videos 35â€“45 s (V2 gate). Spoken 5-digit numbers cost ~2.5 s each, so speak at most 2â€“3 numbers per video.
-- Nothing is published without human approval. Use IST throughout.
-- Holidays: update `NSE_HOLIDAYS` (market_snapshot.py) and `US_HOLIDAYS` (build_morning.py) each year.
+- Publishing is automatic on the server (owner decision, 4 Dec 2026, see Server automation), so the script must be right before it's rendered: there is no human check after it. Use IST throughout.
+- Holidays: update `NSE_HOLIDAYS` (market_snapshot.py) and `US_HOLIDAYS` (build_morning.py) each year. The server's schedule skips the days in `NSE_HOLIDAYS`, so add the 2027 list before January.
 
 ## Project layout (everything else is junk)
 `ENGINE/` (Python pipeline) Â· `VIDEO_ENGINE/` (Remotion) Â· `DATA_CACHE/` (market bars; don't delete) Â· `DAILY_PRODUCTION/` (outputs) Â· `00_INPUT/` (owner's notes inbox) Â· `ASSETS/` (voice samples, `brand/` master logo; the render copy is `VIDEO_ENGINE/public/brand/logo.png`, set in brand.json, shown in the header and on the outro; the date row is large with a live dot so viewers see it's the latest) Â· `.venv/` Â· `.claude/commands/`.

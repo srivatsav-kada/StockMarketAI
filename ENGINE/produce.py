@@ -387,7 +387,8 @@ def main():
     (pubd / f"{slot}{suffix}.md").write_text(
         f"# {meta.get('title', '')}\n\n## YouTube description\n{meta.get('description', '')}\n\n"
         f"## Instagram caption\n{meta.get('instagram', '')}\n\n## Hashtags\n{' '.join(meta.get('hashtags', []))}\n\n"
-        f"## Status\n{meta.get('status', 'NEEDS HUMAN APPROVAL')}\n",
+        f"## Status\n{meta.get('status', 'NEEDS HUMAN APPROVAL')}\n"
+        + (f"\n## Pinned comment (YouTube + Instagram)\n{meta['pinned_comment']}\n" if meta.get("pinned_comment") else ""),
         encoding="utf-8",
     )
 
@@ -401,7 +402,7 @@ def main():
     out = out_dir / f"{slot}{suffix}.mp4"
     cmd = ["npx", "remotion", "render", "src/index.ts", "Short", str(out), f"--props={props_path}", "--codec=h264", "--crf=18", "--concurrency=2"]
     print("Rendering", out)
-    subprocess.run(cmd, cwd=ENGINE_DIR, check=True, shell=True)
+    subprocess.run(cmd, cwd=ENGINE_DIR, check=True, shell=(sys.platform == "win32"))  # npx is npx.cmd on Windows
     print("Done:", out)
 
 

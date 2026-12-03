@@ -13,6 +13,16 @@ __pycache__/
 VIDEO_ENGINE/public/runs/
 VIDEO_ENGINE/out/
 
+# Daily outputs, market-data cache and run logs are made on each machine (server or laptop), not shared
+DAILY_PRODUCTION/
+DATA_CACHE/
+logs/
+
+# Keep the channel logo (the renderer needs it)
+!VIDEO_ENGINE/public/brand/
+!VIDEO_ENGINE/public/brand/*.png
+!ASSETS/brand/*.png
+
 # Keep the voice comparison samples
 !ASSETS/voice_samples/*.mp3
 !ASSETS/voice_samples/*.wav
@@ -22,3 +32,8 @@ _TO_DELETE/
 .claude/settings.local.json
 .env
 *.log
+
+# Credentials: never commit (YouTube OAuth client/token, Instagram tokens, SSH keys)
+SECRETS/
+*.pem
+*_posted.json

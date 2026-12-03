@@ -1,0 +1,206 @@
+"""Unattended daily runs on the server (called by cron, see deploy/crontab.txt).
+
+  python ENGINE/daily.py make <slot> [--date=YYYY-MM-DD] [--force]   Claude makes the video, then it is rendered
+  python ENGINE/daily.py post <slot> [--date=YYYY-MM-DD] [--force]   posts it to YouTube + Instagram
+  python ENGINE/daily.py status [--date=YYYY-MM-DD]                  what exists / what was posted today
+
+Slots: morning (overnight cues), closing (post-market), levels (next session).
+The date defaults to today in IST; weekends and NSE holidays are skipped (use --force to run anyway).
+
+Owner's decision (4 Dec 2026): videos post automatically at the scheduled time with no human
+approval, HOLD/PREVIEW statuses included. Claude never posts: it only writes and checks the script
+(it is denied publish.py); posting is this script's `post` step, run by cron at the exact time.
+
+Every run appends to logs/<date>_<slot>.log.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "ENGINE"))
+from social.package import day_dir, load_env  # noqa: E402
+
+IST = timezone(timedelta(hours=5, minutes=30))
+SLOTS = ("morning", "closing", "levels")
+LOGS = ROOT / "logs"
+LOCK = LOGS / ".make.lock"
+WIN = sys.platform == "win32"
+CLAUDE_TIMEOUT_S = 40 * 60
+RENDER_TIMEOUT_S = 30 * 60
+CLAUDE_TOOLS = "Bash Read Write Edit Glob Grep WebSearch WebFetch"
+CLAUDE_DENY = "Bash(*publish.py*)"  # posting belongs to the scheduled `post` step only
+
+
+# ---------- helpers ----------
+def nse_holidays() -> set:
+    """NSE_HOLIDAYS from market_snapshot.py, read as text so this file doesn't need yfinance."""
+    src = (ROOT / "ENGINE" / "market_snapshot.py").read_text(encoding="utf-8")
+    block = src.split("NSE_HOLIDAYS = {", 1)[1].split("}", 1)[0]
+    return {line.split('"')[1] for line in block.splitlines() if line.strip().startswith('"')}
+
+
+def is_trading_day(date_str: str) -> bool:
+    return datetime.strptime(date_str, "%Y-%m-%d").weekday() < 5 and date_str not in nse_holidays()
+
+
+class Log:
+    def __init__(self, date_str, slot):
+        LOGS.mkdir(exist_ok=True)
+        self.path = LOGS / f"{date_str}_{slot}.log"
+
+    def __call__(self, msg):
+        line = f"[{datetime.now(IST):%Y-%m-%d %H:%M:%S} IST] {msg}"
+        print(line, flush=True)
+        with self.path.open("a", encoding="utf-8") as f:
+            f.write(line + "\n")
+
+
+def run(cmd, log, cwd=ROOT, timeout=None, env=None):
+    """Runs a command, copies its output into the log, returns the exit code."""
+    log("$ " + " ".join(str(c) for c in cmd[:3]) + (" ..." if len(cmd) > 3 else ""))
+    try:
+        p = subprocess.run(cmd, cwd=cwd, timeout=timeout, env=env, capture_output=True,
+                           text=True, encoding="utf-8", errors="replace", shell=WIN and cmd[0] == "npx")
+    except subprocess.TimeoutExpired:
+        log(f"TIMEOUT after {timeout // 60} min")
+        return 124
+    out = (p.stdout or "") + (p.stderr or "")
+    with log.path.open("a", encoding="utf-8") as f:
+        f.write(out if out.endswith("\n") or not out else out + "\n")
+    return p.returncode
+
+
+def claude_bin() -> str:
+    found = shutil.which("claude") or str(Path.home() / ".local" / "bin" / "claude")
+    if not Path(found).exists() and not shutil.which(found):
+        raise FileNotFoundError("Claude Code CLI not found (install it, or add ~/.local/bin to PATH)")
+    return found
+
+
+class make_lock:
+    """One make at a time: two renders at once collide in Remotion and starve the 2-vCPU server."""
+    def __init__(self, log, wait_s=50 * 60):
+        self.log, self.wait_s = log, wait_s
+
+    def __enter__(self):
+        LOGS.mkdir(exist_ok=True)
+        deadline = time.time() + self.wait_s
+        while True:
+            try:
+                fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(fd, str(os.getpid()).encode())
+                os.close(fd)
+                return self
+            except FileExistsError:
+                if time.time() - LOCK.stat().st_mtime > 2 * 3600:  # left behind by a crash
+                    LOCK.unlink(missing_ok=True)
+                    continue
+                if time.time() > deadline:
+                    raise TimeoutError("another make is still running after 50 min")
+                time.sleep(30)
+
+    def __exit__(self, *exc):
+        LOCK.unlink(missing_ok=True)
+
+
+def paths(date_str, slot):
+    base = day_dir(date_str) / "V2"
+    return {
+        "script": base / "02_FINAL_SCRIPTS" / f"{slot}.json",
+        "props": base / "03_STORYBOARD" / f"{slot}_v2.props.json",
+        "quality": base / "09_QUALITY_REPORT" / f"{slot}_v2_quality.md",
+        "md": base / "10_PUBLISHING" / f"{slot}_v2.md",
+        "video": base / "08_RENDERED_VIDEOS" / f"{slot}_v2.mp4",
+        "posted": base / "10_PUBLISHING" / f"{slot}_v2_posted.json",
+    }
+
+
+# ---------- steps ----------
+def make(date_str, slot, log, force=False) -> int:
+    p = paths(date_str, slot)
+    if p["video"].exists() and not force:
+        log(f"Already made: {p['video']} (use --force to remake)")
+        return 0
+    with make_lock(log):
+        env = {**load_env(), "CLAUDE_CODE_ENTRYPOINT": "daily-cron"}
+        if not env.get("CLAUDE_CODE_OAUTH_TOKEN") and not env.get("ANTHROPIC_API_KEY"):
+            log("WARN: no CLAUDE_CODE_OAUTH_TOKEN in .env; relying on an interactive `claude` login")
+        prompt = f"/produce {slot} {date_str} unattended"
+        log(f"Claude: {prompt}")
+        code = run([claude_bin(), "-p", prompt, "--allowedTools", CLAUDE_TOOLS, "--disallowedTools", CLAUDE_DENY,
+                    "--permission-mode", "acceptEdits", "--max-turns", "120"],
+                   log, timeout=CLAUDE_TIMEOUT_S, env=env)
+        if code != 0:
+            log(f"FAILED: Claude exited with code {code}")
+            return 1
+        missing = [k for k in ("script", "props", "quality", "md") if not p[k].exists()]
+        if missing:
+            log(f"FAILED: Claude finished but these are missing: {', '.join(missing)}")
+            return 1
+        quality = p["quality"].read_text(encoding="utf-8")
+        if "FAIL" in quality.split("## Number check", 1)[-1]:
+            log(f"FAILED: quality report has a FAIL: {p['quality']}")
+            return 1
+        p["video"].parent.mkdir(parents=True, exist_ok=True)
+        log("Rendering")
+        code = run(["npx", "remotion", "render", "src/index.ts", "Short", str(p["video"]), f"--props={p['props']}",
+                    "--codec=h264", "--crf=18", "--concurrency=2"],
+                   log, cwd=ROOT / "VIDEO_ENGINE", timeout=RENDER_TIMEOUT_S)
+        if code != 0 or not p["video"].exists() or p["video"].stat().st_size < 500_000:
+            log(f"FAILED: render exit code {code}")
+            p["video"].unlink(missing_ok=True)
+            return 1
+        log(f"MADE: {p['video']} ({p['video'].stat().st_size / 1e6:.1f} MB)")
+        return 0
+
+
+def post(date_str, slot, log) -> int:
+    p = paths(date_str, slot)
+    if not p["video"].exists():
+        log("NOT POSTED: no rendered video (check this log for the make step)")
+        return 1
+    code = run([sys.executable, str(ROOT / "ENGINE" / "publish.py"), date_str, slot, "--approve", "--override-status"],
+               log, timeout=30 * 60)
+    log("POSTED" if code == 0 else f"POST FAILED (exit {code}); see above")
+    return code
+
+
+def status(date_str):
+    print(f"{date_str} ({'trading day' if is_trading_day(date_str) else 'no session'})")
+    for slot in SLOTS:
+        p = paths(date_str, slot)
+        posted = json.loads(p["posted"].read_text(encoding="utf-8")) if p["posted"].exists() else {}
+        where = ", ".join(f"{k} {v.get('url')}" for k, v in posted.items()) or "not posted"
+        print(f"  {slot:<8} video {'yes' if p['video'].exists() else 'no ':<3} | {where}")
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    date_str = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--date=")), datetime.now(IST).strftime("%Y-%m-%d"))
+    force = "--force" in sys.argv
+    if args[:1] == ["status"]:
+        status(date_str)
+        return 0
+    if len(args) < 2 or args[0] not in ("make", "post") or args[1] not in SLOTS:
+        print(__doc__)
+        return 1
+    step, slot = args
+    log = Log(date_str, slot)
+    if not is_trading_day(date_str) and not force:
+        log(f"SKIP {step}: {date_str} is a weekend or NSE holiday")
+        return 0
+    try:
+        return make(date_str, slot, log, force) if step == "make" else post(date_str, slot, log)
+    except Exception as e:  # cron has no screen: make sure the reason lands in the log
+        log(f"ERROR in {step}: {type(e).__name__}: {e}")
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
