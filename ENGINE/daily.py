@@ -76,6 +76,49 @@ def run(cmd, log, cwd=ROOT, timeout=None, env=None):
     return p.returncode
 
 
+USAGE = LOGS / "usage.jsonl"
+
+
+def run_claude(cmd, log, date_str, slot, env) -> int:
+    """Runs headless Claude with JSON output: writes its final message to the log and appends one
+    line of token usage to logs/usage.jsonl (read by the dashboard, ENGINE/dashboard.py)."""
+    log("$ claude -p ...")
+    started = time.time()
+    try:
+        p = subprocess.run(cmd, cwd=ROOT, timeout=CLAUDE_TIMEOUT_S, env=env, capture_output=True,
+                           text=True, encoding="utf-8", errors="replace")
+        code, out, err = p.returncode, p.stdout or "", p.stderr or ""
+    except subprocess.TimeoutExpired:
+        code, out, err = 124, "", ""
+        log(f"TIMEOUT after {CLAUDE_TIMEOUT_S // 60} min")
+    try:
+        data = json.loads(out.strip().splitlines()[-1]) if out.strip() else {}
+    except (json.JSONDecodeError, IndexError):
+        data = {}
+    with log.path.open("a", encoding="utf-8") as f:
+        text = data.get("result") if data else out
+        if text:
+            f.write(text if text.endswith("\n") else text + "\n")
+        if err:
+            f.write(err if err.endswith("\n") else err + "\n")
+    u = data.get("usage") or {}
+    record = {
+        "time": datetime.now(IST).strftime("%Y-%m-%d %H:%M:%S"), "date": date_str, "slot": slot,
+        "exit": code, "ok": code == 0 and not data.get("is_error", False), "subtype": data.get("subtype"),
+        "turns": data.get("num_turns"), "seconds": round(time.time() - started),
+        "cost_usd": data.get("total_cost_usd"),
+        "input": u.get("input_tokens", 0), "output": u.get("output_tokens", 0),
+        "cache_write": u.get("cache_creation_input_tokens", 0), "cache_read": u.get("cache_read_input_tokens", 0),
+        "models": sorted((data.get("modelUsage") or {}).keys()),
+    }
+    with USAGE.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(record) + "\n")
+    total = record["input"] + record["output"] + record["cache_write"] + record["cache_read"]
+    log(f"Claude usage: {total:,} tokens ({record['output']:,} output), {record['turns']} turns, "
+        f"cost {record['cost_usd'] if record['cost_usd'] is not None else '?'} USD")
+    return 1 if code == 0 and data.get("is_error") else code
+
+
 def claude_bin() -> str:
     found = shutil.which("claude") or str(Path.home() / ".local" / "bin" / "claude")
     if not Path(found).exists() and not shutil.which(found):
@@ -133,9 +176,9 @@ def make(date_str, slot, log, force=False) -> int:
             log("WARN: no CLAUDE_CODE_OAUTH_TOKEN in .env; relying on an interactive `claude` login")
         prompt = f"/produce {slot} {date_str} unattended"
         log(f"Claude: {prompt}")
-        code = run([claude_bin(), "-p", prompt, "--allowedTools", CLAUDE_TOOLS, "--disallowedTools", CLAUDE_DENY,
-                    "--permission-mode", "acceptEdits", "--max-turns", "120"],
-                   log, timeout=CLAUDE_TIMEOUT_S, env=env)
+        code = run_claude([claude_bin(), "-p", prompt, "--allowedTools", CLAUDE_TOOLS, "--disallowedTools", CLAUDE_DENY,
+                           "--permission-mode", "acceptEdits", "--max-turns", "120", "--output-format", "json"],
+                          log, date_str, slot, env)
         if code != 0:
             log(f"FAILED: Claude exited with code {code}")
             return 1

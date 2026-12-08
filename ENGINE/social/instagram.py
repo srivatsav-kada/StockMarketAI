@@ -9,10 +9,39 @@ Needs (environment variables or .env):
 Flow: create a REELS container -> upload the video (a public URL, or a direct resumable upload
 from disk) -> wait until processing is FINISHED -> media_publish -> read the permalink.
 """
+import subprocess
+import sys
 import time
 from pathlib import Path
 
 import requests
+
+
+UPLOAD_CHUNK = 4 * 1024 * 1024
+UPLOAD_ATTEMPTS = 4
+VIDEO_ENGINE = Path(__file__).resolve().parents[2] / "VIDEO_ENGINE"
+
+
+def instagram_copy(video: Path) -> Path:
+    """A smaller copy for Instagram (about half the size; Instagram re-compresses every upload anyway),
+    so its upload server processes it faster. YouTube keeps the full-quality file. Saved next to the
+    video as <name>_ig.mp4 and reused; if it can't be made, the original is used."""
+    video = video.resolve()
+    out = video.with_name(video.stem + "_ig.mp4")
+    if out.exists() and out.stat().st_mtime >= video.stat().st_mtime and out.stat().st_size > 500_000:
+        return out
+    cmd = ["npx", "remotion", "ffmpeg", "-y", "-v", "error", "-i", str(video), "-c:v", "libx264", "-preset", "medium",
+           "-crf", "23", "-maxrate", "1400k", "-bufsize", "2800k", "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", str(out)]
+    try:
+        subprocess.run(cmd, cwd=VIDEO_ENGINE, check=True, capture_output=True, timeout=600, shell=sys.platform == "win32")
+        if out.exists() and out.stat().st_size > 500_000:
+            print(f"instagram: smaller copy {video.stat().st_size / 1e6:.1f} -> {out.stat().st_size / 1e6:.1f} MB", flush=True)
+            return out
+    except (subprocess.SubprocessError, OSError) as e:
+        print(f"instagram: WARN could not make a smaller copy ({type(e).__name__}); uploading the original", flush=True)
+    out.unlink(missing_ok=True)
+    return video
 
 
 class InstagramError(RuntimeError):
@@ -64,21 +93,40 @@ class Instagram:
             container = self._post(f"{self.user}/media", media_type="REELS", video_url=video_url,
                                    caption=caption, share_to_feed="true")["id"]
         else:
-            created = self._post(f"{self.user}/media", media_type="REELS", upload_type="resumable",
-                                 caption=caption, share_to_feed="true")
-            container = created["id"]
-            data = video.read_bytes()
-            # Use the upload address Instagram returns: a URL built with an older API version
-            # fails with ProcessingFailedError (seen 4 Dec 2026: returned uri was v27.0).
-            upload_url = created.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{self.version}/{container}"
-            self._check(requests.post(
-                upload_url,
-                headers={"Authorization": f"OAuth {self._token}", "offset": "0", "file_size": str(len(data))},
-                data=data, timeout=600))
+            container = self._upload_with_retries(instagram_copy(video), caption)
         self._wait_until_ready(container)
         media_id = self._post(f"{self.user}/media_publish", creation_id=container)["id"]
         permalink = self._get(media_id, fields="permalink").get("permalink")
         return {"id": media_id, "url": permalink}
+
+    def _upload_with_retries(self, video: Path, caption: str) -> str:
+        """Direct upload. Instagram's upload server randomly gives up with ProcessingFailedError when
+        it takes over ~33 s to process the finished file (7 Dec 2026 tests: about 1 in 3 uploads of
+        the same file failed, bigger files more often). A failed container can't be resumed, so each
+        retry starts a new one; unpublished containers expire on their own after 24 hours."""
+        data, last = video.read_bytes(), None
+        for attempt in range(1, UPLOAD_ATTEMPTS + 1):
+            created = self._post(f"{self.user}/media", media_type="REELS", upload_type="resumable",
+                                 caption=caption, share_to_feed="true")
+            # Use the upload address Instagram returns: a URL built with an older API version fails.
+            upload_url = created.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{self.version}/{created['id']}"
+            try:
+                for offset in range(0, len(data), UPLOAD_CHUNK):  # pieces; each but the last answers 206
+                    r = requests.post(
+                        upload_url,
+                        headers={"Authorization": f"OAuth {self._token}", "offset": str(offset), "file_size": str(len(data))},
+                        data=data[offset:offset + UPLOAD_CHUNK], timeout=600)
+                    if r.status_code != 206:
+                        self._check(r)
+                return created["id"]
+            except (InstagramError, requests.RequestException) as e:
+                last = e
+                if "ProcessingFailedError" not in str(e) and not isinstance(e, requests.RequestException):
+                    raise
+                print(f"instagram: upload attempt {attempt}/{UPLOAD_ATTEMPTS} failed ({str(e)[:80]}); "
+                      + ("retrying" if attempt < UPLOAD_ATTEMPTS else "giving up"), flush=True)
+                time.sleep(15)
+        raise InstagramError(f"upload failed {UPLOAD_ATTEMPTS} times: {last}")
 
     def _wait_until_ready(self, container: str, timeout_s: int = 900):
         deadline = time.time() + timeout_s

@@ -1,0 +1,15 @@
+# The Market Gossips status page. Don't install this file directly: run  bash deploy/install_dashboard.sh
+# It fills in __APP__ / __USER__ and saves it as /etc/systemd/system/market-gossips-dashboard.service.
+[Unit]
+Description=Market Gossips status dashboard
+After=network-online.target
+
+[Service]
+User=__USER__
+WorkingDirectory=__APP__
+ExecStart=__APP__/.venv/bin/python ENGINE/dashboard.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
