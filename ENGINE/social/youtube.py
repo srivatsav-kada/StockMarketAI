@@ -21,6 +21,9 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.force-ssl",  # needed to post the comment
 ]
+# Read-only YouTube Analytics (watch time, % viewed, retention), owner 20 Dec 2026. Asked for at sign-in only:
+# posting loads the token with whatever it was granted, so an older login without it keeps posting.
+ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
 CLIENT_FILE = SECRETS / "youtube_client_secret.json"
 TOKEN_FILE = SECRETS / "youtube_token.json"
 CATEGORY_EDUCATION = "27"
@@ -30,21 +33,38 @@ def authorize():
     """Interactive, one-time: opens a browser to sign in to the channel's Google account."""
     if not CLIENT_FILE.exists():
         raise FileNotFoundError(f"Put the Google OAuth client file at {CLIENT_FILE} first")
-    flow = InstalledAppFlow.from_client_secrets_file(str(CLIENT_FILE), SCOPES)
+    flow = InstalledAppFlow.from_client_secrets_file(str(CLIENT_FILE), SCOPES + [ANALYTICS_SCOPE])
     creds = flow.run_local_server(port=0, access_type="offline", prompt="consent")
     TOKEN_FILE.parent.mkdir(exist_ok=True)
     TOKEN_FILE.write_text(creds.to_json(), encoding="utf-8")
     print(f"Saved YouTube login to {TOKEN_FILE}")
 
 
-def _client():
+def _creds():
     if not TOKEN_FILE.exists():
         raise FileNotFoundError(f"No YouTube login at {TOKEN_FILE}; run: python ENGINE/publish.py youtube-auth")
-    creds = Credentials.from_authorized_user_file(str(TOKEN_FILE), SCOPES)
+    creds = Credentials.from_authorized_user_file(str(TOKEN_FILE))  # the scopes the login was granted
     if not creds.valid:
         creds.refresh(Request())
         TOKEN_FILE.write_text(creds.to_json(), encoding="utf-8")
-    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+    return creds
+
+
+def _client():
+    return build("youtube", "v3", credentials=_creds(), cache_discovery=False)
+
+
+def has_analytics() -> bool:
+    return ANALYTICS_SCOPE in (_creds().scopes or [])
+
+
+def analytics_client():
+    """YouTube Analytics API v2. Needs a login made after 20 Dec 2026 (youtube-auth asks for it)."""
+    if not has_analytics():
+        raise PermissionError("The saved YouTube login has no Analytics permission: run "
+                              "python ENGINE/publish.py youtube-auth again on a machine with a browser, "
+                              "then copy SECRETS/youtube_token.json to the server")
+    return build("youtubeAnalytics", "v2", credentials=_creds(), cache_discovery=False)
 
 
 def whoami() -> dict:
