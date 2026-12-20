@@ -14,22 +14,23 @@ PATH=__HOME__/.local/bin:/usr/local/bin:/usr/bin:/bin
 50 6 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make morning >> logs/cron.log 2>&1
 30 7 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post morning >> logs/cron.log 2>&1
 
-# Closing bell (post-market): make 4:10 PM, retry 5:15 PM, post 6:00 PM
+# Closing bell + tomorrow's levels (one evening video since 20 Dec 2026): make 4:10 PM, retry 5:15 PM, post 7:00 PM
 10 16 * * 1-5  __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make closing >> logs/cron.log 2>&1
 15 17 * * 1-5  __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make closing >> logs/cron.log 2>&1
-0 18 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post closing >> logs/cron.log 2>&1
+0 19 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post closing >> logs/cron.log 2>&1
 
-# Levels (next session): make 5:00 PM (waits for closing to finish), retry 7:00 PM, post 8:00 PM
-0 17 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make levels >> logs/cron.log 2>&1
-0 19 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make levels >> logs/cron.log 2>&1
-0 20 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post levels >> logs/cron.log 2>&1
+# Levels: PAUSED (20 Dec 2026, for reach). The closing video now carries tomorrow's levels, posted at 7 PM,
+# so the evening has one stronger video instead of two near-duplicates. Uncomment to bring levels back.
+#0 17 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make levels >> logs/cron.log 2>&1
+#0 19 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make levels >> logs/cron.log 2>&1
+#0 20 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post levels >> logs/cron.log 2>&1
 
 # Instagram catch-up (20 Dec 2026): Instagram sometimes blocks or drops an upload (14-15 Dec 2026).
 # A second post run 40 minutes later posts only to the platform that is still missing (publish.py
 # never double-posts: each success is logged in <slot>_v2_posted.json).
 10 8 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post morning >> logs/cron.log 2>&1
-40 18 * * 1-5  __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post closing >> logs/cron.log 2>&1
-40 20 * * 1-5  __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post levels >> logs/cron.log 2>&1
+40 19 * * 1-5  __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post closing >> logs/cron.log 2>&1
+#40 20 * * 1-5  __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post levels >> logs/cron.log 2>&1
 
 # Weekend videos (owner, 20 Dec 2026: no gaps on Saturday/Sunday; related content, not market updates).
 # Saturday: the week in review. make 8:00, retry 9:00, post 10:00 AM, catch-up 10:40

@@ -126,8 +126,8 @@ def build_v2_scenes(m, mood, headline, us_day, us_date, asia_live, date_str, cru
     take.append("Watch whether Nifty holds yesterday's range.")
     items2.append({"cue": "range", "text": "Watch yesterday's range", "detail": f"Nifty {m['nifty']['low']:,.0f} – {m['nifty']['high']:,.0f}"})
     scenes.append({"type": "reasons", "narration": " ".join(take), "data": {"title": "What it means for **India**", "items": items2}})
-    scenes.append({"type": "outro", "narration": "Closing analysis right after the bell. Follow for daily updates.",
-                   "data": {"time": "4:30 PM", "headline": "Closing bell **analysis**", "sub": "Why the market moved today", "cta": "FOLLOW FOR DAILY UPDATES"}})
+    scenes.append({"type": "outro", "narration": "Will Nifty end higher today? Comment yes or no. The full story drops at 7 PM.",
+                   "data": {"time": "7 PM", "headline": "Higher or lower **today**?", "sub": "Comment yes or no · closing story at 7 PM", "cta": "FOLLOW"}})
     return scenes
 
 

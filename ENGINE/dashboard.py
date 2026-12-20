@@ -306,6 +306,8 @@ def build(date_str) -> dict:
         if not runs_on(date_str, slot):
             continue
         msgs, tail = read_log(date_str, slot)
+        if not sched[slot]["post"] and not msgs:
+            continue  # paused slot (its cron lines are commented out) with nothing logged today
         tails[slot] = tail
         st = slot_state(date_str, slot, sched, msgs, now)
         slots.append(st)
