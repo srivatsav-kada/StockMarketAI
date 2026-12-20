@@ -141,6 +141,29 @@ def summarize(bars):
         "prev_low": prev["low"],
         "change": round(chg, 2),
         "change_pct": round(chg / prev["close"] * 100, 2),
+        **summarize_week(bars),
+    }
+
+
+def summarize_week(bars) -> dict:
+    """The latest bar's calendar week (Mon-Fri) vs the previous week's last close, for the weekend videos.
+    Empty when the bars don't reach back to the previous week."""
+    last = datetime.strptime(bars[-1]["date"], "%Y-%m-%d").isocalendar()[:2]
+    wk = [b for b in bars if datetime.strptime(b["date"], "%Y-%m-%d").isocalendar()[:2] == last]
+    before = bars[:len(bars) - len(wk)]
+    if not before:
+        return {}
+    base = before[-1]["close"]
+    wchg = wk[-1]["close"] - base
+    return {
+        "week_start": wk[0]["date"],
+        "week_sessions": len(wk),
+        "week_prev_close": base,
+        "week_open": wk[0]["open"],
+        "week_high": max(b["high"] for b in wk),
+        "week_low": min(b["low"] for b in wk),
+        "week_change": round(wchg, 2),
+        "week_change_pct": round(wchg / base * 100, 2),
     }
 
 
@@ -176,7 +199,7 @@ def main():
             snapshot["warnings"].append(f"{key}: {e}")
     for name, sym in STOCKS.items():
         try:
-            s = summarize(daily_bars(sym, 5))
+            s = summarize(daily_bars(sym, 12))  # 12 bars so the weekly fields reach the previous week
             if s:
                 s["symbol"] = sym
                 snapshot["stocks"][name] = s
@@ -187,7 +210,11 @@ def main():
     nifty = snapshot["markets"].get("nifty")
     if nifty:
         now = datetime.now(IST)
-        expected = date_str if (now.strftime("%Y-%m-%d") > date_str or now.hour * 60 + now.minute >= 15 * 60 + 35) else prev_nse_session(date_str)
+        no_session = datetime.strptime(date_str, "%Y-%m-%d").weekday() >= 5 or date_str in NSE_HOLIDAYS
+        if no_session:  # weekend / holiday videos use the last completed session
+            expected = prev_nse_session(date_str)
+        else:
+            expected = date_str if (now.strftime("%Y-%m-%d") > date_str or now.hour * 60 + now.minute >= 15 * 60 + 35) else prev_nse_session(date_str)
         if nifty["date"] != expected:
             snapshot["warnings"].append(f"STALE: Nifty latest bar is {nifty['date']}, expected {expected}")
         snapshot["expected_india_session"] = expected

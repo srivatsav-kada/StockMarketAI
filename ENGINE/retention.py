@@ -2,7 +2,9 @@
 
 Owner's rule (3 Dec 2026): when work on a new date starts, keep that date and the previous
 production day (on a Monday that is Friday, so the levels the morning video refers to are
-still there) and delete every older day folder. Nothing is archived.
+still there) and delete every older day folder. Nothing is archived. Since the weekend videos
+(20 Dec 2026) the Saturday/Sunday folders are kept too, until a weekday older than the current
+date is among the kept days (Monday keeps Sun, Sat and Fri).
 
 Safety:
 - Runs only when the date being produced is the newest one, so re-making an old date
@@ -19,6 +21,7 @@ Manual check: python ENGINE/retention.py 2026-12-04 --dry-run
 import re
 import shutil
 import sys
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,13 +38,29 @@ def day_folders():
     return {p.name: p for p in PROD.glob("*/*/*") if p.is_dir() and DATE_RE.match(p.name)}
 
 
+def _is_weekday(d: str) -> bool:
+    return datetime.strptime(d, "%Y-%m-%d").weekday() < 5
+
+
+def keep_dates(dates: set, current_date: str, keep: int = KEEP_DAYS) -> set:
+    """The current date, then older days newest first until `keep` days are kept AND at least one
+    weekday (production day) older than the current date is among them. Weekend folders (the
+    Saturday/Sunday videos) therefore never push Friday out before Monday's videos are made."""
+    out = [current_date]
+    for d in sorted((x for x in dates if x < current_date), reverse=True):
+        if len(out) >= keep and any(_is_weekday(x) for x in out[1:]):
+            break
+        out.append(d)
+    return set(out)
+
+
 def cleanup(current_date: str, keep: int = KEEP_DAYS, dry_run: bool = False) -> list:
     folders = day_folders()
     newer = sorted(d for d in folders if d > current_date)
     if newer:
         print(f"Cleanup skipped: {current_date} is older than existing day(s) {', '.join(newer)}")
         return []
-    keep_set = set(sorted(set(folders) | {current_date}, reverse=True)[:keep])
+    keep_set = keep_dates(set(folders) | {current_date}, current_date, keep)
     if not dry_run:  # the renderer's copies of old voice clips (VIDEO_ENGINE/public/runs/<date>)
         for run in (RUNS.iterdir() if RUNS.exists() else []):
             if run.is_dir() and DATE_RE.match(run.name) and run.name not in keep_set:

@@ -4,8 +4,10 @@
   python ENGINE/daily.py post <slot> [--date=YYYY-MM-DD] [--force]   posts it to YouTube + Instagram
   python ENGINE/daily.py status [--date=YYYY-MM-DD]                  what exists / what was posted today
 
-Slots: morning (overnight cues), closing (post-market), levels (next session).
-The date defaults to today in IST; weekends and NSE holidays are skipped (use --force to run anyway).
+Slots: morning (overnight cues), closing (post-market), levels (next session) on trading days;
+weekly (Saturday: the week in review) and weekahead (Sunday: what to watch next week).
+The date defaults to today in IST. Weekday slots skip weekends and NSE holidays; weekend slots
+run only on their own day (use --force to run anyway).
 
 Owner's decision (4 Dec 2026): videos post automatically at the scheduled time with no human
 approval, HOLD/PREVIEW statuses included. Claude never posts: it only writes and checks the script
@@ -27,7 +29,9 @@ sys.path.insert(0, str(ROOT / "ENGINE"))
 from social.package import day_dir, load_env  # noqa: E402
 
 IST = timezone(timedelta(hours=5, minutes=30))
-SLOTS = ("morning", "closing", "levels")
+WEEKDAY_SLOTS = ("morning", "closing", "levels")
+WEEKEND_SLOTS = {"weekly": 5, "weekahead": 6}  # slot -> weekday it runs on (Sat=5, Sun=6)
+SLOTS = WEEKDAY_SLOTS + tuple(WEEKEND_SLOTS)
 LOGS = ROOT / "logs"
 LOCK = LOGS / ".make.lock"
 WIN = sys.platform == "win32"
@@ -47,6 +51,13 @@ def nse_holidays() -> set:
 
 def is_trading_day(date_str: str) -> bool:
     return datetime.strptime(date_str, "%Y-%m-%d").weekday() < 5 and date_str not in nse_holidays()
+
+
+def runs_on(date_str: str, slot: str) -> bool:
+    """Weekday slots on trading days; each weekend slot only on its own weekday."""
+    if slot in WEEKEND_SLOTS:
+        return datetime.strptime(date_str, "%Y-%m-%d").weekday() == WEEKEND_SLOTS[slot]
+    return is_trading_day(date_str)
 
 
 class Log:
@@ -217,6 +228,8 @@ def post(date_str, slot, log) -> int:
 def status(date_str):
     print(f"{date_str} ({'trading day' if is_trading_day(date_str) else 'no session'})")
     for slot in SLOTS:
+        if not runs_on(date_str, slot):
+            continue
         p = paths(date_str, slot)
         posted = json.loads(p["posted"].read_text(encoding="utf-8")) if p["posted"].exists() else {}
         where = ", ".join(f"{k} {v.get('url')}" for k, v in posted.items()) or "not posted"
@@ -235,8 +248,8 @@ def main():
         return 1
     step, slot = args
     log = Log(date_str, slot)
-    if not is_trading_day(date_str) and not force:
-        log(f"SKIP {step}: {date_str} is a weekend or NSE holiday")
+    if not runs_on(date_str, slot) and not force:
+        log(f"SKIP {step}: {slot} does not run on {date_str}")
         return 0
     try:
         return make(date_str, slot, log, force) if step == "make" else post(date_str, slot, log)

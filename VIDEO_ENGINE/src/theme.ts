@@ -22,6 +22,8 @@ export const ACCENTS: Record<string, string> = {
   closing: "#3B82F6", // blue  - 4:30 PM closing bell
   levels: "#F59E0B", // amber - 8:00 PM levels to watch
   morning: "#14B8A6", // teal  - 8:00 AM global cues
+  weekly: "#8B5CF6", // violet - Saturday: the week in review
+  weekahead: "#EC4899", // pink - Sunday: what to watch next week
 };
 
 export const W = 1080;

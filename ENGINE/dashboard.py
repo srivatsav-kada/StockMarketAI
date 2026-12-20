@@ -33,12 +33,13 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from daily import IST, LOCK, LOGS, ROOT, SLOTS, USAGE, is_trading_day, nse_holidays, paths  # noqa: E402
+from daily import IST, LOCK, LOGS, ROOT, SLOTS, USAGE, is_trading_day, nse_holidays, paths, runs_on  # noqa: E402
 from social.package import load_env  # noqa: E402
 
 CRON_FILE = Path("/etc/cron.d/market-gossips")
 LINE = re.compile(r"^\[(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) IST\] (.*)$")
-TITLES = {"morning": "Morning (overseas)", "closing": "Closing bell", "levels": "Levels"}
+TITLES = {"morning": "Morning (overseas)", "closing": "Closing bell", "levels": "Levels",
+          "weekly": "Week in review (Sat)", "weekahead": "Week ahead (Sun)"}
 PLAN_LOG = LOGS / "plan_usage.jsonl"
 CREDENTIALS = Path.home() / ".claude" / ".credentials.json"
 PLAN_URL = "https://api.anthropic.com/api/oauth/usage"
@@ -141,7 +142,7 @@ def schedule() -> dict:
             hhmm = f"{int(m.group(2)):02d}:{int(m.group(1)):02d}"
             if m.group(3) == "make":
                 out[m.group(4)]["make"].append(hhmm)
-            else:
+            elif out[m.group(4)]["post"] is None:  # the first post line is the publish time; later ones are catch-up retries
                 out[m.group(4)]["post"] = hhmm
     for s in out.values():
         s["make"].sort()
@@ -205,8 +206,8 @@ def slot_state(date_str, slot, sched, msgs, now) -> dict:
     making = LOCK.exists() and any(m["text"].startswith(("Claude:", "Rendering")) for m in msgs[-3:]) \
         and not any(m["level"] in ("good", "failed", "critical") for m in msgs[-1:])
 
-    if not is_trading_day(date_str):
-        state, level, note = "No session", "info", "Weekend or NSE holiday"
+    if not runs_on(date_str, slot):
+        state, level, note = "No session", "info", "Not scheduled on this day"
     elif len(posted) >= 2:
         state, level, note = "Posted", "good", f"at {info['posted_at']}"
     elif posted:
@@ -302,6 +303,8 @@ def build(date_str) -> dict:
     sched = schedule()
     slots, messages, tails = [], [], {}
     for slot in SLOTS:
+        if not runs_on(date_str, slot):
+            continue
         msgs, tail = read_log(date_str, slot)
         tails[slot] = tail
         st = slot_state(date_str, slot, sched, msgs, now)

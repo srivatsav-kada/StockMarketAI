@@ -121,7 +121,11 @@ class Instagram:
                 return created["id"]
             except (InstagramError, requests.RequestException) as e:
                 last = e
-                if "ProcessingFailedError" not in str(e) and not isinstance(e, requests.RequestException):
+                # ProcessingFailedError (7 Dec) and OffsetInvalidError (HTTP 412, marked retriable by Instagram,
+                # 15 Dec 2026: the upload server forgot the first piece) both need a fresh container.
+                retriable = ("ProcessingFailedError" in str(e) or "OffsetInvalidError" in str(e)
+                             or isinstance(e, requests.RequestException))
+                if not retriable:
                     raise
                 print(f"instagram: upload attempt {attempt}/{UPLOAD_ATTEMPTS} failed ({str(e)[:80]}); "
                       + ("retrying" if attempt < UPLOAD_ATTEMPTS else "giving up"), flush=True)

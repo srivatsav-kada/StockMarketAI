@@ -1,0 +1,72 @@
+{
+  "video": { "id": "weekahead", "kicker": "WEEK AHEAD", "accent": "weekahead", "dateLabel": "SUN · 20 DEC 2026" },
+  "snapshot": "market_snapshot.json",
+  "voice": { "engine": "edge", "voice": "en-IN-PrabhatNeural", "rate": "+14%", "trail": 0.12 },
+  "max_seconds": 45,
+  "scene_gap": 0.12,
+  "allowed_numbers": [26000, 25],
+  "scenes": [
+    {
+      "type": "hook",
+      "narration": "A holiday-short week, and Nifty is stuck below 26,000. Here's what could break it out.",
+      "data": {
+        "headline": "Short week, **big test**",
+        "label": "NIFTY 50 · FRIDAY'S CLOSE",
+        "from": "@nifty.week_prev_close",
+        "value": "@nifty.close",
+        "change": "@nifty.week_change",
+        "changePct": "@nifty.week_change_pct"
+      }
+    },
+    {
+      "type": "reasons",
+      "narration": "Markets are shut on Thursday for Christmas. Wednesday brings the monthly expiry, and US data lands midweek.",
+      "data": {
+        "title": "Next week's **calendar**",
+        "items": [
+          { "cue": "Christmas", "text": "Thu 25 Dec: market holiday", "detail": "NSE closed" },
+          { "cue": "expiry", "text": "Monthly expiry", "detail": "Moved earlier because of the holiday (check NSE circular)" },
+          { "cue": "US", "text": "US economic data", "detail": "Can move global cues (cite the source)" }
+        ]
+      }
+    },
+    {
+      "type": "chart",
+      "narration": "On the chart, last week's high is the ceiling and last week's low is the floor.",
+      "data": {
+        "title": "The **weekly** map",
+        "close": "@nifty.close",
+        "change": "@nifty.week_change",
+        "changePct": "@nifty.week_change_pct",
+        "bars": "@nifty.bars[-10:]",
+        "levels": [
+          { "price": "@nifty.week_high", "label": "LAST WEEK'S HIGH", "kind": "resistance", "cue": "ceiling" },
+          { "price": "@nifty.week_low", "label": "LAST WEEK'S LOW", "kind": "support", "cue": "floor", "labelBelow": true }
+        ]
+      }
+    },
+    {
+      "type": "reasons",
+      "narration": "Quick idea: expiry weeks often see sharp swings, so a breakout before expiry can fade fast.",
+      "data": {
+        "title": "One **idea** for the week",
+        "items": [
+          { "cue": "expiry", "text": "Expiry-week swings", "detail": "Options positions unwind; moves can reverse quickly" }
+        ]
+      }
+    },
+    {
+      "type": "outro",
+      "narration": "Monday's pre-market update is at 7:30 AM. Follow so you're ready.",
+      "data": { "time": "MON 7:30 AM", "headline": "**Pre-market** cues", "sub": "Global cues · what to watch", "cta": "FOLLOW" }
+    }
+  ],
+  "publishing": {
+    "title": "Christmas Week: What Could Move Nifty Next? 🎄 #Shorts",
+    "description": "A holiday-short week with the monthly expiry and US data. Here's the calendar and last week's observed range.\n\n🗓️ <event list with dates and sources>\n🔴 Last week's high: <week_high>\n🟢 Last week's low: <week_low>\n\nThese are observed levels and scheduled events, not predictions.\n\n🔔 Pre-market cues Monday 7:30 AM. Follow The Market Gossips.\n\nEducational content only. Not investment advice or a buy/sell recommendation. We are not SEBI-registered advisers.\n\n#Nifty #StockMarketIndia #WeekAhead #NiftyExpiry #Shorts",
+    "instagram": "Christmas week: what could move Nifty? 🎄\n\n<calendar lines>\n<last week's high/low>\n\nPre-market cues Monday 7:30 AM 🔔 Follow @themarketgossips\nEducational only · Not investment advice · Not SEBI-registered\n\n#Nifty #StockMarketIndia #WeekAhead #NiftyExpiry #ShareMarket",
+    "hashtags": ["#Nifty", "#StockMarketIndia", "#WeekAhead", "#NiftyExpiry", "#Shorts"],
+    "pinned_comment": "What's your biggest question for next week's market? 👇 (Educational only · Not a buy/sell call)",
+    "status": "READY FOR HUMAN REVIEW"
+  }
+}

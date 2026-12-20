@@ -1,0 +1,73 @@
+{
+  "video": { "id": "weekly", "kicker": "WEEK IN REVIEW", "accent": "weekly", "dateLabel": "SAT · 19 DEC 2026" },
+  "snapshot": "market_snapshot.json",
+  "voice": { "engine": "edge", "voice": "en-IN-PrabhatNeural", "rate": "+14%", "trail": 0.12 },
+  "max_seconds": 45,
+  "scene_gap": 0.12,
+  "allowed_numbers": [26000],
+  "scenes": [
+    {
+      "type": "hook",
+      "narration": "Nifty touched 26,000 on Monday, and still lost ground for the week.",
+      "data": {
+        "headline": "Hit **26,000**, still ended lower",
+        "label": "NIFTY 50 · THIS WEEK",
+        "from": "@nifty.week_prev_close",
+        "value": "@nifty.close",
+        "change": "@nifty.week_change",
+        "changePct": "@nifty.week_change_pct"
+      }
+    },
+    {
+      "type": "chart",
+      "narration": "It tested the week's high early, slid to the week's low by Wednesday, then clawed part of it back.",
+      "data": {
+        "title": "The week on **one chart**",
+        "close": "@nifty.close",
+        "change": "@nifty.week_change",
+        "changePct": "@nifty.week_change_pct",
+        "bars": "@nifty.bars[-10:]",
+        "levels": [
+          { "price": "@nifty.week_high", "label": "WEEK HIGH", "kind": "resistance", "cue": "high" },
+          { "price": "@nifty.week_low", "label": "WEEK LOW", "kind": "support", "cue": "low", "labelBelow": true }
+        ]
+      }
+    },
+    {
+      "type": "movers",
+      "narration": "Reliance was the biggest drag among the heavyweights, while SBI held up best.",
+      "data": {
+        "title": "Week's **winners and losers**",
+        "items": [
+          { "name": "SBI", "cue": "SBI", "pct": "@SBI.week_change_pct" },
+          { "name": "HDFC Bank", "pct": "@HDFC Bank.week_change_pct" },
+          { "name": "Infosys", "pct": "@Infosys.week_change_pct" },
+          { "name": "Reliance", "cue": "Reliance", "pct": "@Reliance.week_change_pct" }
+        ]
+      }
+    },
+    {
+      "type": "reasons",
+      "narration": "The big story? Wall Street's swings set the tone almost every morning.",
+      "data": {
+        "title": "What **drove** the week",
+        "items": [
+          { "cue": "Wall", "text": "Global cues", "detail": "US market swings led India's opens (news reports)" }
+        ]
+      }
+    },
+    {
+      "type": "outro",
+      "narration": "Tomorrow at 6 PM: what to watch next week. Follow so you don't miss it.",
+      "data": { "time": "SUN 6 PM", "headline": "**Next week**, explained", "sub": "Events · levels · one idea", "cta": "FOLLOW" }
+    }
+  ],
+  "publishing": {
+    "title": "Nifty Hit 26,000 and Still Fell This Week 📉 #Shorts",
+    "description": "Nifty touched 26,000 on Monday but ended the week lower.\n\n📊 Nifty 50 this week: <close> (<week_change>, <week_change_pct>%)\n↕️ Week range: <week_low> – <week_high>\n\n<one line on the week's movers and why, with a cited source>\n\n🔔 Week ahead: Sunday 6 PM. Follow The Market Gossips.\n\nEducational content only. Not investment advice or a buy/sell recommendation. Data: NSE/BSE via Yahoo Finance.\n\n#Nifty #StockMarketIndia #WeeklyRecap #Reliance #Shorts",
+    "instagram": "Nifty hit 26,000… and still fell this week 📉\n\n<3–5 short lines with the week's numbers>\n\nWeek ahead: Sunday 6 PM 🔔 Follow @themarketgossips\nEducational only · Not investment advice\n\n#Nifty #StockMarketIndia #WeeklyRecap #ShareMarket #Reliance",
+    "hashtags": ["#Nifty", "#StockMarketIndia", "#WeeklyRecap", "#Reliance", "#Shorts"],
+    "pinned_comment": "Which stock surprised you most this week? 👇 (Educational only · Not a buy/sell call)",
+    "status": "READY FOR HUMAN REVIEW"
+  }
+}

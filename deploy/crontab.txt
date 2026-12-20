@@ -1,7 +1,8 @@
 # The Market Gossips: daily schedule. Don't install this file directly: run  bash deploy/install_cron.sh
 # It fills in __APP__ / __USER__ / __HOME__ and saves it as /etc/cron.d/market-gossips, so other apps on
 # this server keep their own schedule files and never overwrite this one.
-# The server clock must be Asia/Kolkata (setup_server.sh sets it). Mon-Fri; daily.py also skips NSE holidays.
+# The server clock must be Asia/Kolkata (setup_server.sh sets it). Weekday slots Mon-Fri (daily.py also skips
+# NSE holidays); weekend slots weekly (Sat) and weekahead (Sun) at the bottom.
 # "make" = Claude writes + checks the script, then it renders. It skips if the video already exists,
 # so the second make line is a free retry. "post" = upload to YouTube + Instagram, no approval step.
 
@@ -22,3 +23,22 @@ PATH=__HOME__/.local/bin:/usr/local/bin:/usr/bin:/bin
 0 17 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make levels >> logs/cron.log 2>&1
 0 19 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make levels >> logs/cron.log 2>&1
 0 20 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post levels >> logs/cron.log 2>&1
+
+# Instagram catch-up (20 Dec 2026): Instagram sometimes blocks or drops an upload (14-15 Dec 2026).
+# A second post run 40 minutes later posts only to the platform that is still missing (publish.py
+# never double-posts: each success is logged in <slot>_v2_posted.json).
+10 8 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post morning >> logs/cron.log 2>&1
+40 18 * * 1-5  __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post closing >> logs/cron.log 2>&1
+40 20 * * 1-5  __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post levels >> logs/cron.log 2>&1
+
+# Weekend videos (owner, 20 Dec 2026: no gaps on Saturday/Sunday; related content, not market updates).
+# Saturday: the week in review. make 8:00, retry 9:00, post 10:00 AM, catch-up 10:40
+0 8 * * 6      __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make weekly >> logs/cron.log 2>&1
+0 9 * * 6      __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make weekly >> logs/cron.log 2>&1
+0 10 * * 6     __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post weekly >> logs/cron.log 2>&1
+40 10 * * 6    __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post weekly >> logs/cron.log 2>&1
+# Sunday: the week ahead + one idea explained. make 3:30 PM, retry 4:30, post 6:00 PM, catch-up 6:40
+30 15 * * 0    __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make weekahead >> logs/cron.log 2>&1
+30 16 * * 0    __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make weekahead >> logs/cron.log 2>&1
+0 18 * * 0     __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post weekahead >> logs/cron.log 2>&1
+40 18 * * 0    __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post weekahead >> logs/cron.log 2>&1

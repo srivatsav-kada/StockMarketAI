@@ -15,9 +15,11 @@ English-language YouTube Shorts + Instagram Reels about the Indian stock market.
 | `closing` | 6:00 PM | blue | What moved today and why; teaser for 8 PM |
 | `levels` | 8:00 PM | amber | Observed levels to watch for next session (see compliance) |
 | `morning` | 7:30 AM | teal | US close, Asia open, crude, rupee, what it means for India |
+| `weekly` (Sat) | 10:00 AM | violet | The week in review: week change, range, movers, the one driver (owner, 20 Dec 2026) |
+| `weekahead` (Sun) | 6:00 PM | pink | Next week's scheduled events, last week's observed range, one related idea explained (levels compliance rules) |
 
 ## Server automation (owner decision, 4 Dec 2026)
-The AWS server (Ubuntu, `ssh gossips`, repo at `~/apps/StockMarketAI`; each future app gets its own `~/apps/<name>`) makes and posts all three videos with no human approval. `deploy/install_cron.sh` installs `deploy/crontab.txt` as `/etc/cron.d/market-gossips` (one file per app, so apps never overwrite each other's schedules; `--off` removes it). It runs `ENGINE/daily.py`, Mon–Fri, skipping NSE holidays:
+The AWS server (Ubuntu, `ssh gossips`, repo at `~/apps/StockMarketAI`; each future app gets its own `~/apps/<name>`) makes and posts all three videos with no human approval. `deploy/install_cron.sh` installs `deploy/crontab.txt` as `/etc/cron.d/market-gossips` (one file per app, so apps never overwrite each other's schedules; `--off` removes it). It runs `ENGINE/daily.py`: weekday slots Mon–Fri skipping NSE holidays, `weekly` on Saturday and `weekahead` on Sunday (snapshot = Friday's session plus `week_*` fields). Each post has a catch-up run 40 min later that posts only to a platform still missing (Instagram blocked/dropped uploads on 14–15 Dec 2026). Retention keeps weekend folders and Friday until Monday's videos are made.
 - `make <slot>` (morning 6:15, closing 4:10 PM, levels 5:00 PM; one retry each) runs headless `claude -p "/produce <slot> <date> unattended"` (see `.claude/commands/produce.md`), then renders.
 - `post <slot>` (7:30 AM, 6:00 PM, 8:00 PM) runs `publish.py --approve --override-status`.
 - Claude is denied `publish.py` during production; only the scheduled post step posts.
