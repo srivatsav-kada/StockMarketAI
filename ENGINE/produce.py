@@ -16,10 +16,12 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 
 from retention import cleanup
+from calendar_in import wrong_weekdays
 
 import edge_tts
 from mutagen.mp3 import MP3
@@ -38,6 +40,7 @@ PRONUNCIATION = {
     "DII": "D I I",
     "USD/INR": "dollar rupee",
     "GIFT Nifty": "Gift Nifty",
+    "P/E": "P E",
 }
 
 # Kokoro pronunciation dictionary (written form -> what the voice should say).
@@ -136,6 +139,52 @@ async def tts(text: str, out: Path, voice: str = VOICE, rate: str = RATE):
                 start = chunk["offset"] / 1e7
                 words.append({"text": chunk["text"], "start": round(start, 3), "end": round(start + chunk["duration"] / 1e7, 3)})
     return words
+
+
+# If the script's Edge voice gives no audio (Prabhat failed on and off on 21 Dec 2026), the whole video moves to the next one
+EDGE_BACKUPS = [("en-IN-PrabhatNeural", "+14%"), ("en-IN-NeerjaExpressiveNeural", "+10%"), ("en-US-BrianMultilingualNeural", "+12%")]
+
+
+def edge_takes(scenes, vo_dir: Path, voice: str, rate: str):
+    """All scenes in one Edge voice, 3 tries per clip, else the next voice. -> (word lists, voice, rate)"""
+    options = [(voice, rate)] + [o for o in EDGE_BACKUPS if o[0] != voice]
+    err = None
+    for v, r in options:
+        sets = []
+        for i, sc in enumerate(scenes, 1):
+            for attempt in range(3):
+                try:
+                    sets.append(asyncio.run(asyncio.wait_for(tts(sc["narration"], vo_dir / f"scene{i:02d}.mp3", v, r), 60)))
+                    break
+                except Exception as e:  # NoAudioReceived, network, timeout
+                    err = e
+                    time.sleep(3 * (attempt + 1))
+            else:
+                break
+        if len(sets) == len(scenes):
+            return sets, v, r
+        print(f"Edge voice {v} is not working ({type(err).__name__}): trying the next voice")
+    raise RuntimeError(f"no Edge voice works: {err}")
+
+
+def google_voice(scenes, vo_dir: Path, cfg: dict):
+    """The whole video in one Google (Gemini) take -> (arrays @24 kHz, word timings, info). Raises if unavailable."""
+    import soundfile as sf
+    shared = ROOT.parent / "_SHARED"
+    py = next((p for p in (shared / ".venv/bin/python", shared / ".venv/Scripts/python.exe") if p.exists()), None)
+    if py is None:
+        raise RuntimeError("_SHARED toolkit not installed")
+    job = vo_dir / "google_job.json"
+    job.write_text(json.dumps({"scenes": [s["narration"] for s in scenes], "voice": cfg.get("voice", "Charon"),
+                               "style": cfg["style"], "max_pause": cfg.get("max_pause", 0.22), "out": str(vo_dir)},
+                              ensure_ascii=False), encoding="utf-8")
+    (vo_dir / "google.json").unlink(missing_ok=True)
+    r = subprocess.run([str(py), str(ROOT / "ENGINE" / "google_voice.py"), str(job)], capture_output=True, text=True, timeout=600)
+    if r.returncode or not (vo_dir / "google.json").exists():
+        raise RuntimeError((r.stderr or r.stdout or "no output").strip().splitlines()[-1][:300])
+    res = json.loads((vo_dir / "google.json").read_text(encoding="utf-8"))
+    arrays = [sf.read(x["wav"], dtype="float32")[0] for x in res["scenes"]]
+    return arrays, [x["words"] for x in res["scenes"]], res
 
 
 def attach_punctuation(words, text):
@@ -282,6 +331,25 @@ def main():
     max_s = script.get("max_seconds", MAX_SECONDS if version else 999)
     tail = script.get("scene_gap", 0.2 if version else TAIL_PAD)
 
+    # One voice setting for every V2 video (ENGINE/voice.json); the script's own voice is the fallback
+    vfile = ROOT / "ENGINE" / "voice.json"
+    house = json.loads(vfile.read_text(encoding="utf-8")) if version and vfile.exists() else {}
+    google = None
+    if house.get("engine") == "gemini":
+        gdir = base / "04_VOICEOVER" / slot
+        gdir.mkdir(parents=True, exist_ok=True)
+        try:
+            google = google_voice(script["scenes"], gdir, house)
+            gtotal = sum(math.ceil((len(a) / 24000 + tail + sc.get("hold", 0)) * FPS) for a, sc in zip(google[0], script["scenes"])) / FPS
+            print(f"Google voice: {google[2]['model']} {house.get('voice')}, {gtotal:.1f}s")
+            if gtotal > max_s:
+                print(f"Google voice runs {gtotal:.1f}s (limit {max_s}s): using the {voice_cfg.get('engine')} voice instead")
+                google = None
+        except Exception as e:  # quota, network, key: the video must still be made
+            print(f"Google voice unavailable ({str(e)[:200]}): using the {voice_cfg.get('engine')} voice")
+        if google:
+            voice_cfg = {"engine": "gemini", "voice": house.get("voice")}
+
     # Number verification gate
     qa = base / "09_QUALITY_REPORT"
     qa.mkdir(parents=True, exist_ok=True)
@@ -292,6 +360,11 @@ def main():
               f"Voice: {voice_cfg}", f"Narration words: {words_total}", "",
               "## Number check", "| Scene | Number | Result |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in rows]
     report += ["", f"**{'FAIL: ' + str(len(bad)) + ' unverified number(s)' if bad else 'PASS: every spoken number traced to market data'}**"]
+    # Date check (21 Dec 2026: a posted video called Friday 25 Dec a Thursday): "Thu 25 Dec" must be a real Thursday
+    bad_dates = sorted(set(wrong_weekdays(json.dumps(script, ensure_ascii=False), date_str)))
+    report += ["", "## Date check", *(f"- {b}" for b in bad_dates), "FAIL: wrong weekday" if bad_dates else "PASS: every weekday matches its date"]
+    for b in bad_dates:
+        print("WRONG DATE:", b)
     if snap.get("warnings"):
         report += ["", "## Data warnings"] + [f"- {w}" for w in snap["warnings"]]
     print(f"Number check: {len(rows) - len(bad)}/{len(rows)} verified" + (f"  UNVERIFIED: {[b[1] for b in bad]}" if bad else ""))
@@ -306,7 +379,16 @@ def main():
     pub_dir.mkdir(parents=True)
 
     scenes, timings = [], []
-    if voice_cfg["engine"] == "kokoro":
+    if google:
+        import soundfile as sf
+        arrays, lufs, gain, peak = loudness_normalize(google[0])
+        report += ["", "## Audio", f"Google {google[2]['model']} {voice_cfg['voice']}, pauses tightened; {lufs:.1f} LUFS → -14 LUFS, peak {peak:.1f} dBFS"]
+        print(f"Audio: {lufs:.1f} LUFS -> -14 LUFS target, peak {peak:.1f} dBFS")
+        for i, (sc, a, words) in enumerate(zip(script["scenes"], arrays, google[1]), 1):
+            wav = vo_dir / f"scene{i:02d}.wav"
+            sf.write(wav, a, 24000, subtype="PCM_16")
+            timings.append((sc, wav, len(a) / 24000, words))
+    elif voice_cfg["engine"] == "kokoro":
         import soundfile as sf
         arrays, wordsets = [], []
         for sc in script["scenes"]:
@@ -325,9 +407,10 @@ def main():
         # Trim each clip just after its last spoken word, then normalise loudness across the video.
         import soundfile as sf
         arrays, wordsets = [], []
-        for i, sc in enumerate(script["scenes"], 1):
+        takes, v, r = edge_takes(script["scenes"], vo_dir, voice_cfg.get("voice", VOICE), voice_cfg.get("rate", RATE))
+        voice_cfg = {**voice_cfg, "voice": v, "rate": r}
+        for i, (sc, words) in enumerate(zip(script["scenes"], takes), 1):
             mp3 = vo_dir / f"scene{i:02d}.mp3"
-            words = asyncio.run(tts(sc["narration"], mp3, voice_cfg.get("voice", VOICE), voice_cfg.get("rate", RATE)))
             words = attach_punctuation(words, sc["narration"])
             a, sr = sf.read(mp3, dtype="float32")
             if a.ndim > 1:
@@ -362,7 +445,7 @@ def main():
         print(f"  scene {i:02d} {sc['type']:<11} {dur:5.1f}s  {len(words)} words")
 
     total = sum(s["durationInFrames"] for s in scenes) / FPS
-    gate_ok = total <= max_s and not bad
+    gate_ok = total <= max_s and not bad and not bad_dates
     report += ["", "## Duration", f"{total:.1f}s (limit {max_s}s): {'PASS' if total <= max_s else 'FAIL'}"]
     (qa / f"{slot}{suffix}_quality.md").write_text("\n".join(report), encoding="utf-8")
 
@@ -393,7 +476,7 @@ def main():
     )
 
     if not gate_ok:
-        print("QUALITY GATE FAILED: " + ("too long; cut the script, do not speed up the voice" if total > max_s else "unverified numbers"))
+        print("QUALITY GATE FAILED: " + ("too long; cut the script, do not speed up the voice" if total > max_s else "wrong weekday for a date" if bad_dates else "unverified numbers"))
         sys.exit(3)
     if skip_render:
         return

@@ -20,12 +20,12 @@
     },
     {
       "type": "reasons",
-      "narration": "Markets are shut on Thursday for Christmas. Wednesday brings the monthly expiry, and US data lands midweek.",
+      "narration": "Markets are shut on Friday for Christmas. Tuesday brings the weekly expiry, and US data lands midweek.",
       "data": {
         "title": "Next week's **calendar**",
         "items": [
-          { "cue": "Christmas", "text": "Thu 25 Dec: market holiday", "detail": "NSE closed" },
-          { "cue": "expiry", "text": "Monthly expiry", "detail": "Moved earlier because of the holiday (check NSE circular)" },
+          { "cue": "Christmas", "text": "Fri 25 Dec: market holiday", "detail": "NSE closed" },
+          { "cue": "expiry", "text": "Nifty weekly expiry", "detail": "Tuesdays; Bank Nifty has monthly expiry only (last Tuesday)" },
           { "cue": "US", "text": "US economic data", "detail": "Can move global cues (cite the source)" }
         ]
       }
@@ -63,7 +63,7 @@
   ],
   "publishing": {
     "title": "Christmas Week: What Could Move Nifty Next? 🎄 #Shorts",
-    "description": "A holiday-short week with the monthly expiry and US data. Here's the calendar and last week's observed range.\n\n🗓️ <event list with dates and sources>\n🔴 Last week's high: <week_high>\n🟢 Last week's low: <week_low>\n\nThese are observed levels and scheduled events, not predictions.\n\n🔔 Pre-market cues Monday 7:30 AM. Follow The Market Gossips.\n\nEducational content only. Not investment advice or a buy/sell recommendation. We are not SEBI-registered advisers.\n\n#Nifty #StockMarketIndia #WeekAhead #NiftyExpiry #Shorts",
+    "description": "A holiday-short week with the weekly expiry and US data. Here's the calendar and last week's observed range.\n\n🗓️ <event list with dates and sources>\n🔴 Last week's high: <week_high>\n🟢 Last week's low: <week_low>\n\nThese are observed levels and scheduled events, not predictions.\n\n🔔 Pre-market cues Monday 7:30 AM. Follow The Market Gossips.\n\nEducational content only. Not investment advice or a buy/sell recommendation. We are not SEBI-registered advisers.\n\n#Nifty #StockMarketIndia #WeekAhead #NiftyExpiry #Shorts",
     "instagram": "Christmas week: what could move Nifty? 🎄\n\n<calendar lines>\n<last week's high/low>\n\nPre-market cues Monday 7:30 AM 🔔 Follow @themarketgossips\nEducational only · Not investment advice · Not SEBI-registered\n\n#Nifty #StockMarketIndia #WeekAhead #NiftyExpiry #ShareMarket",
     "hashtags": ["#Nifty", "#StockMarketIndia", "#WeekAhead", "#NiftyExpiry", "#Shorts"],
     "pinned_comment": "What's your biggest question for next week's market? 👇 (Educational only · Not a buy/sell call)",

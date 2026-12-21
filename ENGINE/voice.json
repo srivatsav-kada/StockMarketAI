@@ -1,0 +1,7 @@
+{
+  "_comment": "Voice for every V2 video, whoever wrote the script (owner, 21 Dec 2026: Google voice). engine 'gemini' = Google Gemini TTS via ../_SHARED (key GEMINI_API_KEY* in _SHARED/.env, free tier ~10 takes a day); if it fails, is out of quota or runs past the time limit, the script's own Edge voice is used. Set engine to 'script' to go back to Edge Prabhat.",
+  "engine": "gemini",
+  "voice": "Charon",
+  "max_pause": 0.22,
+  "style": "Brisk and energetic, like a young Indian market reporter giving a quick, punchy update to friends, fluent Indian English, only tiny pauses:"
+}

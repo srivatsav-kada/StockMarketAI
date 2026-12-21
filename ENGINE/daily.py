@@ -35,7 +35,7 @@ SLOTS = WEEKDAY_SLOTS + tuple(WEEKEND_SLOTS)
 LOGS = ROOT / "logs"
 LOCK = LOGS / ".make.lock"
 WIN = sys.platform == "win32"
-CLAUDE_TIMEOUT_S = 40 * 60
+CLAUDE_TIMEOUT_S = 25 * 60  # longest real run so far is ~7 min; leaves time for the built-in writer
 RENDER_TIMEOUT_S = 30 * 60
 CLAUDE_TOOLS = "Bash Read Write Edit Glob Grep WebSearch WebFetch"
 CLAUDE_DENY = "Bash(*publish.py*)"  # posting belongs to the scheduled `post` step only
@@ -176,30 +176,67 @@ def paths(date_str, slot):
 
 
 # ---------- steps ----------
+def script_problem(p) -> str:
+    """Why this script can't be rendered, or '' if it's ready."""
+    missing = [k for k in ("script", "props", "quality", "md") if not p[k].exists()]
+    if missing:
+        return f"these are missing: {', '.join(missing)}"
+    if "FAIL" in p["quality"].read_text(encoding="utf-8").split("## Number check", 1)[-1]:
+        return f"quality report has a FAIL: {p['quality']}"
+    return ""
+
+
+def clear_checks(p):
+    """Remove an earlier attempt's outputs, so a failed writer can't pass on the old files."""
+    for k in ("props", "quality", "md"):
+        p[k].unlink(missing_ok=True)
+
+
+def claude_script(date_str, slot, log, p) -> bool:
+    env = {**load_env(), "CLAUDE_CODE_ENTRYPOINT": "daily-cron"}
+    prompt = f"/produce {slot} {date_str} unattended"
+    log(f"Claude: {prompt}")
+    try:
+        code = run_claude([claude_bin(), "-p", prompt, "--allowedTools", CLAUDE_TOOLS, "--disallowedTools", CLAUDE_DENY,
+                           "--permission-mode", "acceptEdits", "--max-turns", "120", "--output-format", "json"],
+                          log, date_str, slot, env)
+    except Exception as e:  # CLI missing, not executable...
+        log(f"WARN: Claude could not start ({e})")
+        return False
+    why = f"exit code {code}" if code else script_problem(p)
+    if why:
+        log(f"WARN: Claude unavailable or unfinished ({why})")
+    return not why
+
+
+def builtin_script(date_str, slot, log, p) -> bool:
+    log("Built-in writer: making the script from market data (no Claude)")
+    code = run([sys.executable, str(ROOT / "ENGINE" / "autowrite.py"), date_str, slot], log, timeout=20 * 60)
+    why = f"exit code {code}" if code else script_problem(p)
+    if why:
+        log(f"FAILED: built-in writer ({why})")
+    return not why
+
+
 def make(date_str, slot, log, force=False) -> int:
+    """Claude writes the script when it's available; otherwise the built-in writer does (owner, 21 Dec 2026).
+    WRITER=builtin in .env skips Claude completely."""
     p = paths(date_str, slot)
     if p["video"].exists() and not force:
         log(f"Already made: {p['video']} (use --force to remake)")
         return 0
     with make_lock(log):
-        env = {**load_env(), "CLAUDE_CODE_ENTRYPOINT": "daily-cron"}
-        if not env.get("CLAUDE_CODE_OAUTH_TOKEN") and not env.get("ANTHROPIC_API_KEY"):
-            log("WARN: no CLAUDE_CODE_OAUTH_TOKEN in .env; relying on an interactive `claude` login")
-        prompt = f"/produce {slot} {date_str} unattended"
-        log(f"Claude: {prompt}")
-        code = run_claude([claude_bin(), "-p", prompt, "--allowedTools", CLAUDE_TOOLS, "--disallowedTools", CLAUDE_DENY,
-                           "--permission-mode", "acceptEdits", "--max-turns", "120", "--output-format", "json"],
-                          log, date_str, slot, env)
-        if code != 0:
-            log(f"FAILED: Claude exited with code {code}")
-            return 1
-        missing = [k for k in ("script", "props", "quality", "md") if not p[k].exists()]
-        if missing:
-            log(f"FAILED: Claude finished but these are missing: {', '.join(missing)}")
-            return 1
-        quality = p["quality"].read_text(encoding="utf-8")
-        if "FAIL" in quality.split("## Number check", 1)[-1]:
-            log(f"FAILED: quality report has a FAIL: {p['quality']}")
+        if p["video"].exists() and not force:  # another run made it while this one waited
+            log(f"Already made: {p['video']}")
+            return 0
+        clear_checks(p)
+        ok = False
+        if load_env().get("WRITER", "").strip().lower() != "builtin":
+            ok = claude_script(date_str, slot, log, p)
+        if not ok:
+            clear_checks(p)
+            ok = builtin_script(date_str, slot, log, p)
+        if not ok:
             return 1
         p["video"].parent.mkdir(parents=True, exist_ok=True)
         log("Rendering")

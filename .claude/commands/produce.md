@@ -36,3 +36,7 @@ No one is watching and no one can answer.
 - If the data is stale or `build_morning.py` exits 2, stop: don't write a script from stale data. The scheduler retries later.
 - Every rule still applies: number check, why-claims backed by data or a cited source, levels compliance.
 - End with one line: `RESULT: OK <words> words, <seconds>s` or `RESULT: FAILED <reason>`.
+
+## Voice and dates (21 Dec 2026)
+- `ENGINE/voice.json` picks the voice (Google Gemini TTS) for every video; keep the script's Edge `voice` block as the fallback. Each changed narration costs one of ~10 free Google takes a day, so get the words right before running `produce.py`.
+- Check every weekday against `date -d <yyyy-mm-dd> +%A`; `produce.py` fails a wrong one. Expiries and holidays: `ENGINE/calendar_in.py`.

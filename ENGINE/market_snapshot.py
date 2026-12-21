@@ -61,6 +61,9 @@ STOCKS = {
 NSE_HOLIDAYS = {  # trading holidays still ahead in 2026 (verify against the NSE circular each year)
     "2026-11-24",  # Guru Nanak Jayanti
     "2026-12-25",  # Christmas
+    "2027-01-26",  # Republic Day (fixed date)
+    "2027-03-26",  # Good Friday (tentative: NSE circular for 2027 not out on 21 Dec 2026)
+    # Holi 2027 is NOT added: sources disagree (22 or 23 March). Add the rest from the NSE circular.
 }
 
 

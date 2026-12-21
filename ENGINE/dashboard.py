@@ -203,7 +203,7 @@ def slot_state(date_str, slot, sched, msgs, now) -> dict:
         d = re.search(r"## Duration\s*\n([\d.]+s)", p["quality"].read_text(encoding="utf-8"))
         info["duration"] = d.group(1) if d else ""
     last = msgs[-1]["text"] if msgs else ""
-    making = LOCK.exists() and any(m["text"].startswith(("Claude:", "Rendering")) for m in msgs[-3:]) \
+    making = LOCK.exists() and any(m["text"].startswith(("Claude:", "Built-in writer", "Rendering")) for m in msgs[-3:]) \
         and not any(m["level"] in ("good", "failed", "critical") for m in msgs[-1:])
 
     if not runs_on(date_str, slot):
@@ -254,8 +254,6 @@ def health(now) -> list:
         add("critical", "YouTube login missing: SECRETS/youtube_token.json")
     if not env.get("IG_ACCESS_TOKEN") or not env.get("IG_USER_ID"):
         add("critical", "Instagram token missing in .env (IG_ACCESS_TOKEN / IG_USER_ID)")
-    if not env.get("CLAUDE_CODE_OAUTH_TOKEN") and not env.get("ANTHROPIC_API_KEY"):
-        add("failed", "WARN no CLAUDE_CODE_OAUTH_TOKEN in .env: cron relies on the interactive claude login (run claude setup-token)")
     free_gb = shutil.disk_usage(ROOT).free / 1e9
     if free_gb < 3:
         add("critical", f"Disk almost full: {free_gb:.1f} GB free")
@@ -265,7 +263,12 @@ def health(now) -> list:
         add("failed", "WARN a make lock is over 2 hours old (logs/.make.lock); a run may have crashed")
     if now.month == 12 and not any(h.startswith(str(now.year + 1)) for h in nse_holidays()):
         add("failed", f"WARN NSE_HOLIDAYS has no {now.year + 1} dates yet (market_snapshot.py); add them before January")
-    if not out:
+    # Claude is optional since 21 Dec 2026: without it, ENGINE/autowrite.py writes the scripts
+    if env.get("WRITER", "").strip().lower() == "builtin":
+        add("good", "Scripts: built-in writer only (WRITER=builtin in .env)")
+    elif PLAN.get("error") and PLAN["error"] != "not checked yet":
+        add("good", f"Scripts: built-in writer takes over whenever Claude can't run (Claude: {PLAN['error']})")
+    if not any(m["level"] != "good" for m in out):
         add("good", f"Server checks OK: schedule on, logins present, {free_gb:.0f} GB free")
     return out
 
