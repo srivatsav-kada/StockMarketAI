@@ -261,8 +261,10 @@ def health(now) -> list:
         add("failed", f"WARN disk getting full: {free_gb:.1f} GB free")
     if LOCK.exists() and time.time() - LOCK.stat().st_mtime > 2 * 3600:
         add("failed", "WARN a make lock is over 2 hours old (logs/.make.lock); a run may have crashed")
-    if now.month == 12 and not any(h.startswith(str(now.year + 1)) for h in nse_holidays()):
-        add("failed", f"WARN NSE_HOLIDAYS has no {now.year + 1} dates yet (market_snapshot.py); add them before January")
+    yr = now.year + (now.month == 12)
+    n_hol = sum(h.startswith(str(yr)) for h in nse_holidays())
+    if yr >= 2027 and n_hol < 8:  # NSE usually closes on 13-16 weekdays a year
+        add("failed", f"WARN NSE_HOLIDAYS has only {n_hol} dates for {yr} (market_snapshot.py): add the full list from the NSE circular")
     # Claude is optional since 21 Dec 2026: without it, ENGINE/autowrite.py writes the scripts
     if env.get("WRITER", "").strip().lower() == "builtin":
         add("good", "Scripts: built-in writer only (WRITER=builtin in .env)")
