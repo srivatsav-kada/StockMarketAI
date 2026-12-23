@@ -37,3 +37,4 @@ _TO_DELETE/
 SECRETS/
 *.pem
 *_posted.json
+TEST_OUTPUT/

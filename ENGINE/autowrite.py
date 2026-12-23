@@ -326,28 +326,34 @@ def closing(date_str, snap):
 def morning(date_str, snap):
     m = snap["markets"]
     d = datetime.strptime(date_str, "%Y-%m-%d").date()
-    dow, ndq, brent, inr, gold, nif = m["dow"], m["nasdaq"], m["brent"], m["usdinr"], m.get("gold"), m["nifty"]
-    us_date = datetime.strptime(ndq["date"], "%Y-%m-%d").date()
+    # Yahoo sometimes misses a symbol: every block below works with whatever arrived (only Nifty is required)
+    dow, ndq, brent, inr, gold, nif = m.get("dow"), m.get("nasdaq"), m.get("brent"), m.get("usdinr"), m.get("gold"), m["nifty"]
+    us = [k for k in ("dow", "sp500", "nasdaq") if m.get(k)]
+    us_date = datetime.strptime(m[us[-1]]["date"], "%Y-%m-%d").date() if us else d - timedelta(days=1)
     when = "overnight" if us_date == d - timedelta(days=1) else f"on {us_date.strftime('%A')}"
     When = when[0].upper() + when[1:]
-    crude_ok = not crude_suspect(brent)
-    avg = (dow["change_pct"] + m["sp500"]["change_pct"] + ndq["change_pct"]) / 3
+    crude_ok = bool(brent) and not crude_suspect(brent)
+    avg = sum(m[k]["change_pct"] for k in us) / len(us) if us else 0.0
     S = []
-    p = ndq["change_pct"]
-    S.append({"key": "nasdaq", "score": abs(p) * 1.5, "focus": ("nasdaq", "NASDAQ COMPOSITE"), "variants": [
+    p = ndq["change_pct"] if ndq else 0.0
+    if ndq:
+      S.append({"key": "nasdaq", "score": abs(p) * 1.5, "focus": ("nasdaq", "NASDAQ COMPOSITE"), "variants": [
         (f"Nasdaq {'Drops' if p < 0 else 'Jumps'} {abs(p):.1f}%: Will Indian IT Follow?", f"US tech stocks {'dropped' if p < 0 else 'jumped'} {when}. Will Indian IT follow?", f"US tech **{'drops' if p < 0 else 'jumps'}**"),
         (f"US Tech {'Sells Off' if p < 0 else 'Rallies'}: Watch IT Stocks Today", f"Watch IT stocks today. The Nasdaq {rose(p)} {pct(p)} {when}.", "Watch **IT stocks** today")]})
-    S.append({"key": "wall_street", "score": abs(avg) * 1.6, "focus": ("dow", "DOW JONES"), "variants": [
+    if us:
+      S.append({"key": "wall_street", "score": abs(avg) * 1.6, "focus": ("dow", "DOW JONES"), "variants": [
         (f"Wall Street {'Slides' if avg < 0 else 'Climbs'}: Trouble or Relief for Nifty?" if avg < 0 else "Wall Street Climbs: Does Nifty Get a Boost?",
          f"Wall Street closed {'in the red' if avg < 0 else 'in the green'} {when}. Does Nifty care?", f"Wall Street in the **{'red' if avg < 0 else 'green'}**"),
         (f"{'Red' if avg < 0 else 'Green'} Screens in the US Before Nifty Opens", f"{'Red' if avg < 0 else 'Green'} screens across Wall Street {when}. Now it's India's turn.", "Now it's **India's turn**")]})
+    us_focus = ("nasdaq", "NASDAQ COMPOSITE") if ndq else ("dow", "DOW JONES") if dow else ("sp500", "S&P 500") if us else ("nifty", "NIFTY 50 · LAST CLOSE")
     if crude_ok:
         c = brent["change_pct"]
         S.append({"key": "crude", "score": abs(c) * 0.85 if abs(c) >= 1 else 0, "focus": ("brent", "BRENT CRUDE · $"), "variants": [
             (f"Oil {'Falls' if c < 0 else 'Jumps'} {abs(c):.1f}%: Why India Cares", f"Oil just {'fell' if c < 0 else 'jumped'} {pct(c)}. Here's why India cares.", f"Oil **{'falls' if c < 0 else 'jumps'}**"),
             (f"{'Cheaper' if c < 0 else 'Costlier'} Oil: {'Good' if c < 0 else 'Bad'} News for India?", f"{'Cheaper' if c < 0 else 'Costlier'} oil this morning. {'Good' if c < 0 else 'Bad'} news for India?", f"**{'Cheaper' if c < 0 else 'Costlier'}** oil")]})
-    r = inr["change_pct"]
-    S.append({"key": "rupee", "score": abs(r) * 4 if abs(r) >= 0.3 else 0, "focus": ("usdinr", "RUPEES PER US DOLLAR"), "variants": [
+    r = inr["change_pct"] if inr else 0.0
+    if inr:
+      S.append({"key": "rupee", "score": abs(r) * 4 if abs(r) >= 0.3 else 0, "focus": ("usdinr", "RUPEES PER US DOLLAR"), "variants": [
         (f"The Rupee {'Weakens' if r > 0 else 'Gains'}: What It Changes for You", f"The rupee just {'got weaker' if r > 0 else 'got stronger'}. One dollar is now {inr['close']:.2f}.", f"The rupee **{'weakens' if r > 0 else 'gains'}**"),
         (f"One Dollar = {inr['close']:.2f} Rupees", f"One dollar now costs {inr['close']:.2f} rupees.", "**Dollar** vs rupee")]})
     if gold:
@@ -355,7 +361,7 @@ def morning(date_str, snap):
         S.append({"key": "gold", "score": abs(g) * 1.2 if abs(g) >= 1 else 0, "focus": ("gold", "GOLD · $ PER OUNCE"), "variants": [
             (f"Gold {'Drops' if g < 0 else 'Jumps'} {abs(g):.1f}% Before the Market Opens", f"Gold {'dropped' if g < 0 else 'jumped'} {pct(g)}. That's a big move for gold.", f"Gold **{'drops' if g < 0 else 'jumps'}**"),
             (f"Why Everyone Is Watching Gold: {signed(g, 1)}%", f"Holding gold? It just {rose(g)} {pct(g)}.", "Holding **gold**?")]})
-    S.append({"key": "plain", "score": 0.5, "focus": ("nasdaq", "NASDAQ COMPOSITE"), "variants": [
+    S.append({"key": "plain", "score": 0.5, "focus": us_focus, "variants": [
         ("No Clear Signal From the US: Nifty Is on Its Own", "No clear signal from Wall Street. Nifty is on its own today.", "Nifty is **on its own**"),
         ("Three Numbers to Know Before Nifty Opens", "Three numbers to know before Nifty opens.", "**Three numbers** to know")]})
     story, vi, (title, line, head) = choose(S, "morning", date_str)
@@ -366,30 +372,41 @@ def morning(date_str, snap):
 
     asia = [k for k in ("nikkei", "kospi", "hangseng") if m.get(k, {}).get("date") == date_str]
     tiles = {"nikkei": "Nikkei 225", "kospi": "KOSPI", "hangseng": "Hang Seng"}
-    items = [{"name": "Dow Jones", "pct": "@dow.change_pct", "cue": "Dow"}, {"name": "S&P 500", "pct": "@sp500.change_pct"},
-             {"name": "Nasdaq", "pct": "@nasdaq.change_pct", "cue": "Nasdaq"}]
-    items += [{"name": tiles[k], "pct": f"@{k}.change_pct", **({"cue": "Asia"} if i == 0 else {})} for i, k in enumerate(asia)]
-    same = (dow["change_pct"] > 0) == (ndq["change_pct"] > 0)
+    names = {"dow": ("Dow Jones", "Dow"), "sp500": ("S&P 500", None), "nasdaq": ("Nasdaq", "Nasdaq")}
     said = lambda x: "was flat" if abs(x) < 0.05 else f"{rose(x)} {pct(x)}"  # noqa: E731
-    nar = f"{When}, the Dow {said(dow['change_pct'])}, {'and' if same else 'while'} the Nasdaq {said(ndq['change_pct'])}."
+    if dow and ndq:
+        same = (dow["change_pct"] > 0) == (ndq["change_pct"] > 0)
+        nar = f"{When}, the Dow {said(dow['change_pct'])}, {'and' if same else 'while'} the Nasdaq {said(ndq['change_pct'])}."
+    elif dow or ndq:
+        k = "dow" if dow else "nasdaq"
+        nar = f"{When}, the {names[k][1]} {said(m[k]['change_pct'])}."
+    else:
+        nar = ""
+    cues = {k for k in ("dow", "nasdaq") if m.get(k) and names[k][1] in nar}
+    items = [{"name": names[k][0], "pct": f"@{k}.change_pct", **({"cue": names[k][1]} if k in cues else {})} for k in us]
+    items += [{"name": tiles[k], "pct": f"@{k}.change_pct", **({"cue": "Asia"} if i == 0 else {})} for i, k in enumerate(asia)]
     if asia:
         ups = sum(m[k]["change_pct"] > 0 for k in asia)
         nar += f" Asia is {'higher' if ups == len(asia) else 'lower' if ups == 0 else 'mixed'} this morning."
-    scenes.append({"type": "movers", "narration": nar, "data": {"title": "Global **scoreboard**", "sub": "Latest session · % change", "items": items}})
+    if items and nar.strip():
+        scenes.append({"type": "movers", "narration": nar.strip(), "data": {"title": "Global **scoreboard**", "sub": "Latest session · % change", "items": items}})
 
     rup = "stronger" if r < -0.05 else "weaker" if r > 0.05 else "steady"
-    cur = {"label": "CURRENCY", "items": [{"name": "USD/INR", "value": "@usdinr.close", "pct": "@usdinr.change_pct", "cue": "rupee"},
-                                           {"name": "Dollar index", "value": "@dxy.close", "pct": "@dxy.change_pct", "cue": "at"}]}
+    cur_items = ([{"name": "USD/INR", "value": "@usdinr.close", "pct": "@usdinr.change_pct", "cue": "rupee"}] if inr else []) + \
+                ([{"name": "Dollar index", "value": "@dxy.close", "pct": "@dxy.change_pct", **({"cue": "at"} if inr else {})}] if m.get("dxy") else [])
+    cur = [{"label": "CURRENCY", "items": cur_items}] if cur_items else []
+    rupee_line = f"The rupee is {rup} at {inr['close']:.2f}." if inr else ""
     if crude_ok:
         c = brent["change_pct"]
         mv = "flat" if abs(c) < 0.05 else f"{rose(c, False)} {pct(c)}"
-        scenes.append({"type": "globalGrid", "narration": f"Crude is {mv}, near {brent['close']:.0f} dollars. The rupee is {rup} at {inr['close']:.2f}.",
-                       "data": {"title": "Crude **& rupee**", "groups": [{"label": "COMMODITIES", "items": [
-                           {"name": "Brent crude $", "value": "@brent.close", "pct": "@brent.change_pct", "cue": "Crude"},
-                           {"name": "Gold $", "value": "@gold.close", "pct": "@gold.change_pct", "decimals": 0, "cue": "near"}]}, cur]}})
-    else:
+        com = [{"name": "Brent crude $", "value": "@brent.close", "pct": "@brent.change_pct", "cue": "Crude"}]
+        if gold:
+            com.append({"name": "Gold $", "value": "@gold.close", "pct": "@gold.change_pct", "decimals": 0, "cue": "near"})
+        scenes.append({"type": "globalGrid", "narration": f"Crude is {mv}, near {brent['close']:.0f} dollars. {rupee_line}".strip(),
+                       "data": {"title": "Crude **& rupee**" if inr else "**Crude** oil", "groups": [{"label": "COMMODITIES", "items": com}] + cur}})
+    elif inr:
         scenes.append({"type": "globalGrid", "narration": f"The rupee is {rup} at {inr['close']:.2f} to the dollar.",
-                       "data": {"title": "Rupee **& dollar**", "groups": [cur]}})
+                       "data": {"title": "Rupee **& dollar**", "groups": cur}})
 
     take, it2 = [], []
     if crude_ok and abs(brent["change_pct"]) >= 0.3:
@@ -411,12 +428,12 @@ def morning(date_str, snap):
     q = pick(["Will Nifty end higher today?", "Green or red for Nifty today?", "Does Nifty hold up today?"], date_str)
     ans = "Comment green or red" if q.startswith("Green") else "Comment yes or no"
     scenes.append(outro(f"{q} {ans}. The full story drops at 7 PM.", "Higher or lower **today**?", f"{ans} · closing story at 7 PM", "7 PM"))
-    body = [line, "", f"🇺🇸 Dow {signed(dow['change_pct'])}% · S&P 500 {signed(m['sp500']['change_pct'])}% · Nasdaq {signed(ndq['change_pct'])}%"]
+    body = [line, ""] + (["🇺🇸 " + " · ".join(f"{names[k][0]} {signed(m[k]['change_pct'])}%" for k in us)] if us else [])
     if asia:
         body.append("🌏 " + " · ".join(f"{tiles[k]} {signed(m[k]['change_pct'])}%" for k in asia))
     if crude_ok:
         body.append(f"🛢️ Brent ${brent['close']:.2f} ({signed(brent['change_pct'])}%)")
-    body += [f"💱 USD/INR {inr['close']:.2f}", f"📊 Nifty's last range: {nif['low']:,.2f} – {nif['high']:,.2f}"]
+    body += ([f"💱 USD/INR {inr['close']:.2f}"] if inr else []) + [f"📊 Nifty's last range: {nif['low']:,.2f} – {nif['high']:,.2f}"]
     tags = {"nasdaq": ["#ITStocks", "#Nasdaq"], "crude": ["#CrudeOil", "#WallStreet"], "rupee": ["#Rupee", "#Dollar"], "gold": ["#Gold", "#WallStreet"]}
     pub = publishing(title, "\n".join(body), (["#NiftyExpiry"] if exp else []) + tags.get(story["key"], ["#WallStreet", "#GlobalMarkets"]), q)
     return wrap("morning", date_str, scenes, pub), story["key"], vi, title

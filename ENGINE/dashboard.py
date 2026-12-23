@@ -265,6 +265,18 @@ def health(now) -> list:
     n_hol = sum(h.startswith(str(yr)) for h in nse_holidays())
     if yr >= 2027 and n_hol < 8:  # NSE usually closes on 13-16 weekdays a year
         add("failed", f"WARN NSE_HOLIDAYS has only {n_hol} dates for {yr} (market_snapshot.py): add the full list from the NSE circular")
+    acc = ROOT / "logs" / "accounts.json"   # ENGINE/accounts_check.py, 5:40 AM and 3:40 PM
+    if acc.exists():
+        a = json.loads(acc.read_text(encoding="utf-8"))
+        for k in ("youtube", "instagram"):
+            r = a.get(k, {})
+            if r.get("ok") is False:
+                add("critical", r.get("msg", f"{k} login failed"))
+        age_h = (now.replace(tzinfo=None) - datetime.strptime(a["time"], "%Y-%m-%d %H:%M:%S")).total_seconds() / 3600
+        if age_h > 14:
+            add("failed", f"WARN login check last ran {age_h:.0f} h ago (accounts_check.py in cron)")
+    else:
+        add("failed", "WARN login check has not run yet (ENGINE/accounts_check.py)")
     # Claude is optional since 21 Dec 2026: without it, ENGINE/autowrite.py writes the scripts
     if env.get("WRITER", "").strip().lower() == "builtin":
         add("good", "Scripts: built-in writer only (WRITER=builtin in .env)")

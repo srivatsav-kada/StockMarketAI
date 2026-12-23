@@ -47,3 +47,15 @@ PATH=__HOME__/.local/bin:/usr/local/bin:/usr/bin:/bin
 25 17 * * 0    __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make weekahead >> logs/cron.log 2>&1
 0 18 * * 0     __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post weekahead >> logs/cron.log 2>&1
 40 18 * * 0    __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post weekahead >> logs/cron.log 2>&1
+
+# Last chances (22 Dec 2026, no-Claude operation): a late make if every earlier make failed, then a final post that
+# only fills in a platform still missing (publish.py never posts the same video twice). Login check before each day.
+40 5 * * *     __USER__  cd __APP__ && .venv/bin/python ENGINE/accounts_check.py >> logs/cron.log 2>&1
+40 15 * * *    __USER__  cd __APP__ && .venv/bin/python ENGINE/accounts_check.py >> logs/cron.log 2>&1
+0 9 * * 1-5    __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post morning >> logs/cron.log 2>&1
+5 20 * * 1-5   __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make closing >> logs/cron.log 2>&1
+30 20 * * 1-5  __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post closing >> logs/cron.log 2>&1
+10 11 * * 6    __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make weekly >> logs/cron.log 2>&1
+35 11 * * 6    __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post weekly >> logs/cron.log 2>&1
+5 19 * * 0     __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py make weekahead >> logs/cron.log 2>&1
+30 19 * * 0    __USER__  cd __APP__ && .venv/bin/python ENGINE/daily.py post weekahead >> logs/cron.log 2>&1
